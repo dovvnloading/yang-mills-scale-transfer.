@@ -57,6 +57,41 @@ liminf_(β→0+) inf_(even N≥16) t_N(β)/β⁴ ≥ 1/256.
 ```
 Here each t_N uses that torus's own exact Wilson measure and true coarse/fine exterior. This is a volume-uniform lower control at strong coupling for one named observable, not an upper bound on (X) or a weak-coupling obstruction. It does not establish H1, H2 or a physical mass gap.
 
+### 5. Candidate exact leading coefficient, including the discarded projection
+
+The one-loop lower bound above uses only H. The following direct expansion computes the complete order-two term of the fine-exterior conditional mean for the **same** witness and geometry. As in §4, the conditional integration arguments and Haar identities below are handwritten; Lean checks the finite support enumeration, oriented cycles, and exact basis arithmetic, not conditional probability theory.
+
+Write P_F and P_C for conditional expectations under the actual Wilson law and Q for conditioning on all coarse paths. Let D_F be the fine-interior part of the union of edges of the twelve plaquettes incident to the two missing links. It contains 17 links, touches 75 plaquettes, and its complement contains F. Its conditional Wilson density is the localized one in §4.
+
+The zero- and first-order terms of the numerator for W vanish because at least one of the two missing links is odd. In order two only the 36 candidate pairs need be examined. Exactly nine pass parity on D_F: each of the missing direction-1 links separately detours in one of the negative transverse directions (−0, −2, −3). For the other 27 pairs at least one odd integrated link remains, so their conditional Haar integral is identically zero. The factor 1/2 cancels the two orders in the Taylor expansion. All of the detour edges, and all W edges except the missing two, lie in F. The finite certificate verifies these nine pairs, the oriented reduced loops, and their distinct supports. Reduction removes consecutive inverse edges, in particular the cancellation when both detours choose the same direction.
+
+For each surviving pair, orient its two plaquette traces so that the missing link U occurs as U⁻¹ (the trace of an SU(2) element equals the trace of its inverse). With X(A)=tr(A)/2, independent uniform SU(2) Haar satisfies
+```
+∫ X(AU) X(U⁻¹B) dU = X(AB)/4.
+```
+For fixed unit quaternions A,B this follows from the degree-two Haar coordinate moments: the two traces are linear in U and the coordinate covariance is I/4. The exact signed-coordinate basis check in Lean verifies the bilinear identity on all signed basis pairs, not the Haar measure itself. Cyclicity of trace puts each missing link at the end of the W word; the corresponding plaquette trace contains no other missing link. Integration therefore replaces the link by its three-edge oriented detour and multiplies the trace by 1/4. Repeating for the second link yields H_jk/16, where H_jk is the normalized trace of the resulting reduced exterior loop, and j,k range independently over the three transverse directions. Any other D_F link does not occur in such a term. Hence
+```
+Eβ[W | complement of D_F] = β² T/16 + O(β³),
+T = Σ_(j,k) H_jk.
+```
+The error is uniform in the conditioned configuration and volume because |S_D_F| ≤ 75, the order-three numerator remainder has the bound in §4, and division by the conditional partition 1+O(β) preserves the order-two term. Since T is F-measurable, the tower property gives the same expansion for P_F W. By §4 P_C W=O(β³) uniformly, so u=P_F(W−P_C W)=β²T/16+O(β³) uniformly in L∞.
+
+To evaluate the norm of T under μβ, note that every reduced loop is nonempty and edge-simple. Each H_jk has product-Haar second moment 1/4 by integrating any one link. Distinct loops have distinct mod-two supports, so their mixed product has zero Haar expectation by a central sign flip on a symmetric-difference link. These nine loops together use 19 exterior links touching 89 plaquettes; condition on their complement and apply the localized density comparison to T². Since |T|≤9 and the conditional Haar second moment is the same for every complement,
+```
+||T||²_β = 9/4 + O(β).
+```
+No independence of the interacting exterior is asserted. The uniform L∞ expansion for u and the earlier ||g||²_β=1/4+O(β) now imply
+```
+t_N(β) = ||u||²_β / ||g||²_β = (9/256) β⁴ + O(β⁵).
+```
+All nine loops have at least one link outside **all** coarse straight paths, not just the untouched ones. For each loop choose such a link. At Haar, its conditional mean given all other links vanishes. In the Wilson law the six incident plaquettes give a uniform comparison with Haar for that one link, so the same mean is O(β). Q is measurable with respect to the complement of that link, and the tower property gives QH_jk=O(β) uniformly. Thus Qu=O(β³). Orthogonality of conditional expectation in L²(μβ) yields
+```
+||(I−Q)u||²_β / ||g||²_β
+ = t_N(β) − ||Qu||²_β / ||g||²_β
+ = (9/256) β⁴ + O(β⁵).
+```
+The intersection patterns, orientations, assignment by tail, and even-coordinate path test are unchanged on every even torus side N≥16 by the local geometry argument in §4. All local density comparisons have bounded plaquette counts. Both error terms above are therefore claimed uniform in N, and the ratio of the discarded projection to the full leakage tends to one for this witness as β→0+, uniformly. This is an analytic candidate **for one observable**, not the full (X) norm or a collective (D) estimate. It neither extends to weak coupling nor proves a mass gap. The earlier lower coefficient 1/256 is recovered from the single detour pair in direction −0; it is one of the nine orthogonal terms. An independent signed-coordinate (unwrapped) link implementation checks the 17/75 and 19/89 counts and all nine oriented trace replacements on 108 deterministic exact rational unit-quaternion exterior assignments (85 with nonzero target). Run `python research/check-nine-detours.py`. These are finite arithmetic spot checks, not a proof of the geometric generalization or interacting Haar integrals.
+
 ## Four-dimensional Gaussian diagnostic (not a Wilson proof)
 
 A separate model uses three independent components for each direction of a linear link field on the periodic N⁴ torus. Each component/direction has covariance (−Δ + m²)⁻¹; m=0 uses the zero-mean pseudoinverse. This is a gauge-fixed free-field surrogate, not the actual SU(2) measure or proof of its weak-coupling conditional laws. Straight-path coarse link values are exact sums along two fine links. Let p denote the coarse circulation in the 0,1 plane, one component; f=|p|² for three independent components. Condition on all unchanged coarse paths to define g=f−E[f|C], then project onto the fine exterior. No replacement of the true coarse exterior in this model by global centering.
@@ -81,6 +116,6 @@ Run `node research/gaussian-leakage.mjs` to reproduce all rows and validate the 
 ## Next attack
 
 1. Formalize the Haar sign argument, conditional expansion and moment calculation using appropriate measure-theory foundations; keep the Lean-checked finite certificate distinct from this handwritten proof.
-2. For the corner placement, construct gauge-invariant fine exterior witnesses in the actual 4D Wilson model. Investigate projecting on exterior cycles rather than gauge-fixed link values, then rigorously relate a fixed-volume weak-coupling limit to conditional moments. Treat the Gaussian data as a falsification heuristic only.
+2. For the corner placement, construct a gauge-invariant fine exterior witness H in the actual 4D Wilson model. Since C is contained in F, center both W and H against C: g=W−P_C W, h=H−P_C H. For nonzero variances, the exact finite-volume bound is t ≥ |Eβ[gh]|²/(Eβ[g²] Eβ[h²]). First establish the asymptotics of these three conditional moments at fixed even N, including the flat-holonomy and gauge modes, or identify a cancellation that makes this witness ineffective. A positive lower limit would obstruct small (X) for this geometry at fixed volume; uniformity in N and consequences for the scale transfer would still need separate work. Treat the Gaussian data as a falsification heuristic only, not evidence for those asymptotics.
 3. If (X) fails to become small, distinguish that from a failure of (D) or the full joint split. Seek a direct averaged energy estimate or a different blocking construction. The separate coarse-start hypothesis (H1) remains open.
 

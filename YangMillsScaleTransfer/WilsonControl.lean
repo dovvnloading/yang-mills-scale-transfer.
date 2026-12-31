@@ -209,5 +209,126 @@ theorem moment_fraction : (64 : Nat) * 64 = 4096 := by decide
 theorem leading_projection_fraction :
     (64 : Nat)^2 = 16*256 := by decide
 
-end YangMillsScaleTransfer.WilsonControl
 
+
+/-! Leading fine-exterior projection: finite support certificate.
+The oriented path operations are combinatorial; Haar integration and
+uniform estimates are explained separately in the research note. -/
+
+def localF : List Link := adjacentSupport.filter (fun e => fineInterior e.p)
+
+def fineLocalOK (pq : Plaquette × Plaquette) : Bool :=
+  !(oddEdges (W ++ edges pq.1 ++ edges pq.2)).any localF.contains
+
+def negativePlaquette (e : Link) (j : Nat) : Plaquette :=
+  ⟨shift e.p j (side-1), min j e.d, max j e.d⟩
+
+def detourDirs : List Nat := [0,2,3]
+def detourCases : List (Nat × Nat) :=
+  detourDirs.flatMap (fun j => detourDirs.map (fun k => (j,k)))
+def detourPairs : List (Plaquette × Plaquette) :=
+  detourCases.map (fun (j,k) => (negativePlaquette right0 j, negativePlaquette right1 k))
+
+theorem local_f_count : localF.length = 17 := by decide
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem local_f_plaquettes : (affected localF).length = 75 := by decide
+theorem local_f_hidden : localF.all (fun e => fineInterior e.p) = true := by decide
+theorem right_links_in_local_f :
+    W.filter (fun e => fineInterior e.p) = [right0,right1] ∧
+    localF.contains right0 = true ∧ localF.contains right1 = true := by decide
+theorem nine_fine_survivors :
+    (candidates.filter fineLocalOK).length = 9 ∧ detourPairs.length = 9 ∧
+    detourPairs.all ((candidates.filter fineLocalOK).contains) = true ∧
+    detourPairs.eraseDups.length = 9 := by decide
+
+structure OrientedLink where
+  e : Link
+  positive : Bool
+  deriving DecidableEq, BEq, Repr
+
+def forward (e : Link) : OrientedLink := ⟨e,true⟩
+def backward (e : Link) : OrientedLink := ⟨e,false⟩
+def startPoint (o : OrientedLink) : Point :=
+  if o.positive then o.e.p else shift o.e.p o.e.d 1
+def endPoint (o : OrientedLink) : Point :=
+  if o.positive then shift o.e.p o.e.d 1 else o.e.p
+
+def negDetour (e : Link) (j : Nat) : List OrientedLink :=
+  let p := shift e.p j (side-1)
+  [backward ⟨p,j⟩, forward ⟨p,e.d⟩, forward ⟨shift p e.d 1,j⟩]
+
+def detourWord (j k : Nat) : List OrientedLink :=
+  [forward (lk 0 0 0 0 0), forward (lk 1 0 0 0 0)] ++
+  negDetour right0 j ++ negDetour right1 k ++
+  [backward (lk 1 2 0 0 0), backward (lk 0 2 0 0 0),
+   backward (lk 0 1 0 0 1), backward (lk 0 0 0 0 1)]
+
+def reduceWord (os : List OrientedLink) : List OrientedLink :=
+  (os.foldl (fun acc o =>
+    match acc with
+    | [] => [o]
+    | x :: xs => if x.e == o.e && x.positive != o.positive then xs else o :: acc) []).reverse
+
+def detourLoop (jk : Nat × Nat) : List OrientedLink :=
+  reduceWord (detourWord jk.1 jk.2)
+
+def loopLinks (jk : Nat × Nat) : List Link := (detourLoop jk).map OrientedLink.e
+
+def closedWord (os : List OrientedLink) : Bool :=
+  match os with
+  | [] => false
+  | o :: rest => (os.zip (rest ++ [o])).all (fun (a,b) => endPoint a == startPoint b)
+
+theorem detours_closed :
+    detourCases.all (fun jk => closedWord (detourWord jk.1 jk.2) &&
+                              closedWord (detourLoop jk)) = true := by decide
+
+theorem detours_exterior_simple :
+    detourCases.all (fun jk =>
+      let es := loopLinks jk
+      !es.isEmpty && es.all (fun e => !(fineInterior e.p)) &&
+      es.eraseDups.length == es.length) = true := by decide
+
+theorem detour_lengths :
+    detourCases.map (fun jk => (loopLinks jk).length) =
+      [6,10,10,10,10,12,10,12,10] := by decide
+
+theorem detour_parity_matches :
+    detourCases.all (fun (j,k) =>
+      (oddEdges (W ++ edges (negativePlaquette right0 j) ++
+                      edges (negativePlaquette right1 k) ++ loopLinks (j,k))).isEmpty) = true := by decide
+
+theorem detour_supports_distinct :
+    detourCases.all (fun a => detourCases.all (fun b =>
+      a == b || !(oddEdges (loopLinks a ++ loopLinks b)).isEmpty)) = true := by decide
+
+def coarsePathLink (e : Link) : Bool :=
+  dirs.all (fun j => j == e.d || coord e.p j % 2 == 0)
+
+theorem each_detour_has_unretained_link :
+    detourCases.all (fun jk => (loopLinks jk).any (fun e => !(coarsePathLink e))) = true := by decide
+
+def exteriorDetourSupport : List Link := (detourCases.flatMap loopLinks).eraseDups
+theorem exterior_detour_count : exteriorDetourSupport.length = 19 := by decide
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem exterior_detour_plaquettes : (affected exteriorDetourSupport).length = 89 := by decide
+
+def conjugate (u : Quaternion) : Quaternion := ⟨u.r,-u.i,-u.j,-u.k⟩
+def traceContraction (a b : Quaternion) : Int :=
+  (units.map (fun u => (mul a u).r * (mul (conjugate u) b).r)).sum
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+/-- Finite basis check for the bilinear SU(2) trace contraction.
+Extension by bilinearity and identification with Haar are analytic. -/
+theorem trace_contraction_basis :
+    units.all (fun a => units.all (fun b =>
+      traceContraction a b == 2 * (mul a b).r)) = true := by decide
+
+-- Cross-multiply (9 / 4) / 16² / (1 / 4) = 9 / 256.
+theorem nine_detour_coefficient :
+    (9 : Nat) * 4 * 256 = 9 * (4 * 16^2) := by decide
+
+end YangMillsScaleTransfer.WilsonControl
