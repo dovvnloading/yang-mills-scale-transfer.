@@ -15,6 +15,7 @@ EOF
 cd "$tmp"
 printf 'theorem valid : True := True.intro\n' > GateProbe.lean
 mkdir GateProbe
+lake update
 lake check >positive.log 2>&1 || { cat positive.log; exit 1; }
 reject() {
   local expected=$1
