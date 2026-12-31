@@ -7,3 +7,5 @@ import YangMillsScaleTransfer.FibreGeometry
 import YangMillsScaleTransfer.NonlinearFibre
 
 import YangMillsScaleTransfer.LocalDefect
+
+import YangMillsScaleTransfer.AdaptiveDefect
