@@ -161,4 +161,13 @@ theorem neumann_left_endpoint : (481 : Nat) - 40/20 = 479 := by decide
 theorem neumann_right_endpoint : (40 : Nat) * 24 - 481 = 479 := by decide
 theorem neumann_tail_prefactor : (20 : Nat) * (481 - 479) = 40 := by decide
 
+-- The support of each local quadratic curl row has tails in a unit cell.
+theorem shared_plaquette_locality :
+    planes.all (fun (a,b) =>
+      (edges ⟨origin,a,b⟩).all (fun e => dirs.all (fun j => coord e.p j ≤ 1))) = true := by decide
+
+def collarCount (n : Nat) : Nat := (n+2)^4-n^4
+theorem collar_count_fixtures :
+    [4,8,16,32].map collarCount = [1040, 5904, 39440, 287760] := by decide
+
 end YangMillsScaleTransfer.FibreGeometry

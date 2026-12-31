@@ -140,7 +140,7 @@ In the canonical gauge, fine observations outside the enlarged cube depend on th
 ```
 min(1, 24 ·17424 n^4(n+1)^4 ·(480 sqrt(8))² ·(479/481)^(2 max(0,r−2))).
 ```
-The constants are loose, but a growing buffer r≈sqrt(n) gives summable loss for exponentially growing n. This establishes the mechanism for (X_buf) in the explicitly gauge-fixed linearized conditional model. Identifying the same sigma-algebras for the actual nonabelian interacting measure and bounding its conditional response remain substantial work. In particular the **aggregate (D_buf) estimate is not proved**, even for all nonlinear functions of this Gaussian model, and no assumption of global Gaussian convergence from the Wilson measure is being made.
+The constants are loose, but a growing buffer r≈sqrt(n) gives summable loss for exponentially growing n. This establishes the mechanism for (X_buf) in the explicitly gauge-fixed linearized conditional model. Identifying the same sigma-algebras for the actual nonabelian interacting measure and bounding its conditional response remain substantial work. The separate relative estimate (D_buf) is not proved; §5 obtains a direct collective bound in this Gaussian model instead. No global Gaussian convergence from the Wilson measure is assumed.
 
 ## 4. Next target for the genuine measure
 
@@ -155,3 +155,65 @@ If such a bound is possible with summable ε and buffer fractions, §1 allows a 
 
 `python research/check-fibre-geometry.py` (NumPy, SciPy) independently enumerates complete periodic arrays at N=4,6,8; each maximum unweighted multiplicity is 8 and maximum weighted overlap is 20. It checks the nonabelian inequality on exact integer signed-coordinate unit-quaternion assignments (not a Wilson-law sample), and computes a numerical diagnostic of the linearized fibre Hessians. Observed extremal eigenvalues were approximately [0.117604,15.08013], [0.129379,15.08013], and [0.117604,15.08013] respectively at 720,3645,11520 free coordinates. These are numerical checks, not certified spectral extrema; the analytic interval [1/20,24] is the claimed volume-uniform geometric result.
 
+
+## 5. Refinement: a boundary-shell score controls the collective response
+
+The preceding Gaussian argument left the aggregate (D_buf) estimate unproved. In the explicitly gauge-fixed additive Gaussian model, there is a direct substitute: use the covariance score and its **exact boundary-shell support** instead of controlling normalized correlations between the w_x. This gives the needed collective bound for all L² functions in that model.
+
+Use the same proper relative conditional Gaussian model as in §3. Split fibre variables into near z_N (free-link tails in the enlarged cube) and far z_F. For inner coarse perturbations v let B=DᵀE_inner; its support lies in the near set for buffer r≥2. Partition K into near and far blocks. Given v, the response M of the far mean is −(K⁻¹ B)_F and covariance Γ_F=β⁻¹(K⁻¹)_FF. Eliminating the near variables in K(K⁻¹B)=B yields
+```
+Γ_F⁻¹ = β(K_FF−K_FN K_NN⁻¹ K_NF),
+Γ_F⁻¹ M = β K_FN K_NN⁻¹ B_N.
+```
+Because K is a shared-plaquette operator, each row of K_FN vanishes unless the far free edge shares a plaquette with some near free edge. The score matrix therefore has exactly this localized row support. The far observation's conditional covariance can be long range, but it does not spread the support of its inverse-weighted mean response.
+
+Condition on the fixed coarse exterior G_x. Write Σ for the proper relative inner coarse covariance and denote the observed far vector by Y. The conditional prediction u_x(Y,G_x)=E[g_x|Y,G_x] has the Gaussian differentiation identity
+```
+∇_Y u_x = Γ_F⁻¹ M Cov(v,g_x|Y,G_x).
+```
+For bounded g_x, differentiate the normalized Gaussian likelihood; its log-derivative is Γ_F⁻¹ M(v−E[v|Y,G_x]). For arbitrary L² data use truncation and the derivative bound below on differences, then close the weak gradient in Gaussian Sobolev space. Since the posterior covariance is ≤Σ, Cauchy–Schwarz in the posterior law gives
+```
+||Σ^(-1/2) Cov(v,g_x|Y,G_x)||² ≤ Var(g_x|Y,G_x).
+```
+If the conditional Gaussian has support on a relative affine subspace, use its proper coordinates (or inverse on its range). Taking expectations with the bounds in §3,
+```
+E ||∇u_x||² ≤ (24β)² ||M||² ||Σ|| · ||g_x||²
+            ≤ 576 β A_n m_r² ||g_x||²,
+A_n = 17424 n^4(n+1)^4,
+m_r = 480 sqrt(8) (479/481)^max(0,r−2).
+```
+The gradient is with respect to canonical free fibre variables (with V fixed, the observed coordinates differ from fibre noise only by a deterministic shift).
+
+For a fixed coarse configuration, w_x=(I−Q)u_x is centered in the Gaussian fibre and has the same z-gradient as u_x. Every possible gradient component lies in the one-site exterior collar of the enlarged fine cube: shared plaquette tails differ by at most one in each coordinate. For a torus with n'+2≤N, the number of translated such collars containing a fixed link tail is at most
+```
+B_n' = (n'+2)^4 - n'^4.
+```
+This counts only collar memberships, not all far exteriors. Let W=Σ_x w_x. The Gaussian Poincaré inequality given V (covariance β⁻¹K⁻¹≤20/β), pointwise Cauchy–Schwarz on each coordinate and the score estimate give
+```
+||W||² ≤ (20/β) E ||Σ_x ∇w_x||²
+       ≤ (20/β) B_n' Σ_x E ||∇u_x||²
+       ≤ B_score S0,
+B_score = 11520 B_n' A_n m_r².
+```
+No bound on normalized orientations of arbitrarily small residuals or total-torus number of overlapping exteriors is required.
+
+This direct collective bound is exactly the quantity needed in the proof of §1. Using ε≤min(1,24 A_n m_r²) from the Gaussian conditional information estimate, C_F≤480 from Gaussian fibre coercivity, and fixed α∈(0,1), Young's inequality gives
+```
+E'_n'(f) ≥ (1−α) Φ(f)
+  + [1 − ε − C_F B_score/(α n'^4)] (2n/n')^4 E_c_n(Ff).
+```
+Thus with r≈sqrt(n) for exponentially growing n, both the losses in the bracket and the geometric buffer fractions are summable, after sufficiently large n for positivity. In the stated additive conditional model it gives a full buffered split mechanism, without a separately assumed (D_buf) inequality. The model is explicitly gauge-fixed: fine exterior observations are the canonical fine links, coarse perturbations are relative gauge coordinates with zero exterior values, and H_x fixes all coarse values and the far free coordinates. Since the reference lift at far links depends only on fixed outer coarse values, these identifications hold within this model. A global Gaussian gauge choice that makes exterior observations depend on inner gauge variables is not covered by this result.
+
+This is still **not** the physical free-field mass gap: the uniform positive coarse-start hypothesis in the required physical limit is separate and generally fails for an unconfined massless Gaussian field. It is not a proof for the interacting Wilson law or the iterated pushed-forward measures.
+
+### What carries over directly to a fresh Wilson input
+
+There is an exact finite-volume *support* fact that holds before linearization. Fix F_x and the coarse products G_x outside the inner coarse cube. The length-two coarse paths are edge-disjoint. For each fixed product path already fully outside, the constraint is redundant; for each such path fully inside, use its Haar fibre parametrization; for a straddling fixed path the one unknown link is determined by the product and the other (exterior) link. Unfixed inner coarse paths lie entirely within the enlarged fine cube. All unused edges have product Haar reference. Disintegration of the product Haar reference along these disjoint paths, followed by the Wilson density reweighting, shows the conditional law of fine interior variables depends on the exterior fine links only through (i) the exterior links of plaquettes meeting the interior and (ii) the exterior segment of a straddling fixed coarse path. Both lie in a one-site collar. The conditional prediction of a coarse function centered against G_x therefore has that locality for a fresh Wilson specification. This fact alone supplies no decay of its sensitivity to the collar.
+
+An interacting analogue of the above derivative method would suffice: a uniform averaged fibre gradient Poincaré bound and a small averaged boundary-score norm controlling the gradients of the conditional predictions. For a collar link, differentiating the local conditional Wilson density gives a conditional covariance with its local action score (including differentiation of any explicitly substituted inside link for a straddling fixed path). The coarse outside values are held fixed and the unfixed inner coarse paths are within the buffer. This is the genuine interaction derivative to control; unconditional plaquette moments do not on their own bound the response for every L² observable, especially on rare large-field configurations. After a canonical gauge choice the collar support may expand by a fixed amount due to the short tree paths, preserving its surface-order overlap. Actual recursively pushed-forward laws need not be local Wilson specifications; even this support statement then needs a quasi-local replacement.
+
+### Remaining issues
+
+The Gaussian score calculation avoids the separate normalized discarded-response assumption, but neither its uniform sensitivity bound nor the needed fibre Poincaré estimate has been established for the actual interacting law. Coarse-start and physical reconstruction remain separate.
+
+The score computation has an independent small numerical control (`python research/check-shell-score.py`). For N=8, 11,520 free fibre indices with a width-four inner update (720 near, 10,800 far), the direct Schur score and the shell expression agree to 6.4×10⁻¹⁴ absolute tolerance, and all 7,875 structurally noncollar far rows are exactly zero by sparse support. The translated collar count for width four is 1,040. This is not a numerical test of the interacting law or the all-functions inequality; it independently checks the finite matrix support and Schur identity. Lean checks local plaquette tail locality and the collar count at named sizes in addition to the previous finite geometry.
