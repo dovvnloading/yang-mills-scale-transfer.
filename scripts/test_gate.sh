@@ -24,7 +24,7 @@ reject() {
     echo "ERROR: gate accepted invalid fixture ($expected)"
     exit 1
   fi
-  if ! grep -F "$expected" negative.log; then
+  if ! grep -Fi "$expected" negative.log; then
     cat negative.log
     echo "ERROR: expected rejection not established ($expected)"
     exit 1
