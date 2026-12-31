@@ -5,3 +5,5 @@ import YangMillsScaleTransfer.WilsonControl
 import YangMillsScaleTransfer.FibreGeometry
 
 import YangMillsScaleTransfer.NonlinearFibre
+
+import YangMillsScaleTransfer.LocalDefect

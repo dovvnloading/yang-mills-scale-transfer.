@@ -32,6 +32,7 @@ Code and formalizations are licensed under Apache 2.0 (see LICENSE).
 
 - [Buffered energy transfer and linearized fibre coercivity](research/buffered-transfer.md) (exact path geometry, handwritten buffered split and Gaussian fibre controls).
 - [Nonlinear Wilson fibre coercivity with explicit bad-field defect](research/nonlinear-fibre.md) (finite certificate and draft analytic restricted and defective bounds).
+- [Local exceptional-region energy and weighted defect](research/local-defect.md) (global-cap obstruction, collared region estimates and precise negative control).
 
 ## Contribution attribution
 
