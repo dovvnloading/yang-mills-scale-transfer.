@@ -1,6 +1,8 @@
 # Yang–Mills Scale Transfer
 
-Research infrastructure for rigorous multiscale investigations of the four-dimensional Yang–Mills mass gap. No proof of the mass gap is claimed.
+Research infrastructure for rigorous multiscale investigations of the four-dimensional Yang–Mills mass gap. **No proof of the mass gap is claimed.**
+
+[Research status and verification boundaries](research/STATUS.md) distinguishes finite Lean proofs, exact executable certificates, numerical diagnostics, and unformalized analytic research. The latter remain explicitly research drafts even when archived on `main`.
 
 ## Proof acceptance policy
 
@@ -8,7 +10,8 @@ Research infrastructure for rigorous multiscale investigations of the four-dimen
 - All project Lean files belong to the `YangMillsScaleTransfer` library; recursive globs include unimported submodules. The layout check rejects Lean files outside that library and precompiled proof artifacts.
 - CI runs on every push and pull request, without path filters. The required check should be **Lean proof gate** on protected `main`, with pull requests required, strict status checks, no administrator bypass, and force pushes disabled.
 - Disposable positive/negative fixtures test a valid theorem, an unimported module containing a proof placeholder, a custom axiom, and a type-invalid proof.
-- A green check verifies the formal declarations as written, not whether they model the intended physics or establish the Clay problem. Mathematical statement review and explicit hypotheses remain essential.
+- A green check verifies the formal declarations as written and the required executable checks. It does not validate the handwritten probability or spectral arguments, certify the numerical diagnostics as mathematical bounds, or establish the Clay problem.
+- Research notes are accepted into the repository as clearly labeled drafts with explicit assumptions and known gaps. Only the statements actually checked by Lean are designated formal proofs. No independent mathematical review is implied by merging a research draft.
 
 ## Local verification
 
@@ -26,9 +29,17 @@ The initial theorem is a proof-pipeline smoke test only. Keep conjectures and ex
 
 Code and formalizations are licensed under Apache 2.0 (see LICENSE).
 
-## Research notes
+## Research notes (analytic drafts unless stated otherwise)
 
 - [Exterior leakage: first four-dimensional control](research/exterior-leakage.md) (finite Lean certificate, handwritten analysis, and separate free-field diagnostic).
+
+- [Nonperturbative conditional Wilson variance](research/conditional-variance.md) (finite Lean certificate, handwritten single-link probability argument, separate numerical diagnostic).
+- [Matching variance scale on a growing dyadic torus](research/weak-variance-window.md) (partition comparison and reflected real trace-deficit sources; explicit boundary correction).
+- [Relative-cube weak-coupling leakage test](research/local-weak-leakage.md) (candidate handwritten relative Laplace argument and exact rational response certificate).
+- [Buffered energy transfer and linearized fibre coercivity](research/buffered-transfer.md) (exact path geometry, handwritten buffered split and Gaussian fibre controls).
+- [Nonlinear Wilson fibre coercivity with explicit bad-field defect](research/nonlinear-fibre.md) (finite certificate and draft analytic restricted and defective bounds).
+- [Local exceptional-region energy and weighted defect](research/local-defect.md) (global-cap obstruction, collared region estimates and precise negative control).
+- [Adaptive block growth and boundary-uniform excess-field tail](research/adaptive-defect.md) (local reset estimate, shell selection, conditional bound and protected-core TV comparison).
 
 ## Contribution attribution
 
