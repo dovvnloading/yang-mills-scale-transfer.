@@ -1,1 +1,27 @@
-# yang-mills-scale-transfer.
+# Yang–Mills Scale Transfer
+
+Research infrastructure for rigorous multiscale investigations of the four-dimensional Yang–Mills mass gap. No proof of the mass gap is claimed.
+
+## Proof acceptance policy
+
+- Lean is pinned to a released toolchain. `lake check --paranoid` builds, exports and independently rechecks the library through the bundled kernels, accepting only the standard Lean axioms.
+- All project Lean files belong to the `YangMillsScaleTransfer` library; recursive globs include unimported submodules. The layout check rejects Lean files outside that library and precompiled proof artifacts.
+- CI runs on every push and pull request, without path filters. The required check should be **Lean proof gate** on protected `main`, with pull requests required, strict status checks, no administrator bypass, and force pushes disabled.
+- Disposable positive/negative fixtures test a valid theorem, an unimported module containing a proof placeholder, a custom axiom, and a type-invalid proof.
+- A green check verifies the formal declarations as written, not whether they model the intended physics or establish the Clay problem. Mathematical statement review and explicit hypotheses remain essential.
+
+## Local verification
+
+Install [elan](https://github.com/leanprover/elan) and Python 3.11+ on Linux (or WSL2), with bubblewrap and user namespaces enabled. From the repository root:
+
+```sh
+bash scripts/verify.sh
+bash scripts/test_gate.sh
+git config core.hooksPath .githooks
+```
+
+The optional local pre-commit hook checks the staged snapshot, not unstaged edits. Git hooks are local and can be bypassed; the GitHub protected-branch check is the authoritative gate. Never bypass a failed check or weaken the verification configuration to accept a proof.
+
+The initial theorem is a proof-pipeline smoke test only. Keep conjectures and exploratory notes clearly marked as such; do not insert assumed axioms or unfinished proofs in the accepted library.
+
+Code and formalizations are licensed under Apache 2.0 (see LICENSE).
