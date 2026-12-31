@@ -25,3 +25,11 @@ The optional local pre-commit hook checks the staged snapshot, not unstaged edit
 The initial theorem is a proof-pipeline smoke test only. Keep conjectures and exploratory notes clearly marked as such; do not insert assumed axioms or unfinished proofs in the accepted library.
 
 Code and formalizations are licensed under Apache 2.0 (see LICENSE).
+
+## Research notes
+
+- [Exterior leakage: first four-dimensional control](research/exterior-leakage.md) (finite Lean certificate, handwritten analysis, and separate free-field diagnostic).
+
+## Contribution attribution
+
+For substantive Codex-assisted commits, include the GitHub co-author trailer `Co-authored-by: Codex <codex@openai.com>`; preserve it when squashing the corresponding pull request. Credit actual contributions only. This does not confer repository access or imply independent mathematical review.
