@@ -3,3 +3,5 @@ import YangMillsScaleTransfer.Bootstrap
 import YangMillsScaleTransfer.WilsonControl
 
 import YangMillsScaleTransfer.ConditionalVariance
+
+import YangMillsScaleTransfer.WeakVarianceWindow
