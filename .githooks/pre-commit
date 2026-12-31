@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Verify precisely the staged snapshot, not the working directory.
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+git archive "$(git write-tree)" | tar -xf - -C "$tmp"
+cd "$tmp"
+bash scripts/verify.sh

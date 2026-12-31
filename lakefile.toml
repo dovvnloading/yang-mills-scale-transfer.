@@ -1,0 +1,7 @@
+name = "YangMillsScaleTransfer"
+version = "0.1.0"
+defaultTargets = ["YangMillsScaleTransfer"]
+
+[[lean_lib]]
+name = "YangMillsScaleTransfer"
+globs = ["YangMillsScaleTransfer.*"]
