@@ -1,11 +1,9 @@
 import YangMillsScaleTransfer.Bootstrap
-
 import YangMillsScaleTransfer.WilsonControl
-
+import YangMillsScaleTransfer.ConditionalVariance
+import YangMillsScaleTransfer.WeakVarianceWindow
+import YangMillsScaleTransfer.RelativeResponse
 import YangMillsScaleTransfer.FibreGeometry
-
 import YangMillsScaleTransfer.NonlinearFibre
-
 import YangMillsScaleTransfer.LocalDefect
-
 import YangMillsScaleTransfer.AdaptiveDefect
