@@ -31,6 +31,7 @@ Code and formalizations are licensed under Apache 2.0 (see LICENSE).
 - [Exterior leakage: first four-dimensional control](research/exterior-leakage.md) (finite Lean certificate, handwritten analysis, and separate free-field diagnostic).
 
 - [Buffered energy transfer and linearized fibre coercivity](research/buffered-transfer.md) (exact path geometry, handwritten buffered split and Gaussian fibre controls).
+- [Nonlinear Wilson fibre coercivity with explicit bad-field defect](research/nonlinear-fibre.md) (finite certificate and draft analytic restricted and defective bounds).
 
 ## Contribution attribution
 
