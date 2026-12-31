@@ -106,6 +106,57 @@ theorem unique_joint_pair :
     candidates.filter jointOK =
       [(⟨⟨1,0,0,0⟩,0,1⟩,⟨⟨1,1,0,0⟩,0,1⟩)] := by decide
 
+/-- Local integration region for the conditional numerator. Every link is
+outside untouched coarse paths. -/
+def adjacentSupport : List Link :=
+  ((incident right0 ++ incident right1).flatMap edges).eraseDups
+
+def localC : List Link :=
+  adjacentSupport.filter (fun e => !(coarseExteriorLink e))
+
+def patchSupport : List Link :=
+  ([0,1].flatMap fun x => [0,1].flatMap fun y =>
+    edges ⟨⟨x,y,0,0⟩,0,1⟩).eraseDups
+
+/-- Local integration region for the joint moment; includes the full patch. -/
+def localJ : List Link := (adjacentSupport ++ W ++ H ++ patchSupport).eraseDups
+
+def affected (es : List Link) : List Plaquette :=
+  (es.flatMap incident).eraseDups
+
+theorem c_region_is_hidden :
+    localC.all (fun e => !(coarseExteriorLink e)) = true := by decide
+
+theorem c_region_covers_missing :
+    localC.contains right0 && localC.contains right1 = true := by decide
+
+theorem joint_region_covers_loops :
+    (W ++ H ++ patchSupport).all localJ.contains = true := by decide
+
+theorem local_c_count : localC.length = 26 := by decide
+theorem local_j_count : localJ.length = 37 := by decide
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem local_c_plaquettes : (affected localC).length = 108 := by decide
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem local_j_plaquettes : (affected localJ).length = 144 := by decide
+
+/-- Verify parity cancellation using only the conditional integration set,
+not by integrating the entire torus. -/
+def conditionalLocalOK (pq : Plaquette × Plaquette) : Bool :=
+  !(oddEdges (W ++ edges pq.1 ++ edges pq.2)).any localC.contains
+
+def jointLocalOK (pq : Plaquette × Plaquette) : Bool :=
+  !(oddEdges (W ++ H ++ edges pq.1 ++ edges pq.2)).any localJ.contains
+
+theorem local_conditional_cancellation :
+    candidates.filter conditionalLocalOK = [] := by decide
+
+theorem local_unique_joint_pair :
+    candidates.filter jointLocalOK =
+       [(⟨⟨1,0,0,0⟩,0,1⟩,⟨⟨1,1,0,0⟩,0,1⟩)] := by decide
+
 /-- Signed coordinate quaternion points. Their first and second moments
 agree with uniform measure on the unit 3-sphere; the finite sums below
 are exact. The measure-equivalence argument is presently informal. -/

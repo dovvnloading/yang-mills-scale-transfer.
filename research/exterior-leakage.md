@@ -10,12 +10,12 @@ Status: finite combinatorial and arithmetic certificates checked in Lean 4.37.0.
 
 **Setting.** Take the 4-torus of fine side N=16, coarse side 8, b=2, fine cube side 4, coarse cube side 2. A positive link is assigned to a cube by its tail. The fine cube starts at (2,0,0,0). Straight coarse paths multiply successive two links starting at all-even sites. Let μβ have density exp(β S)/Z relative to product normalized SU(2) Haar, with S = Σp tr(U_p)/2 over the unoriented elementary positive plaquettes. This specifies the coupling convention. W is the normalized fundamental trace around the 2×2 square in the (0,1) plane at the origin, H the trace around its left 1×2 strip; loops have the usual inverse links on the reverse edges. The Lean file uses unoriented supports only for mod-two parity. The two right boundary links have tails (2,0,0,0), (2,1,0,0) and direction 1. They are the only links of W outside untouched coarse paths, and H belongs to the fine exterior.
 
-**Claim (finite volume):** for this named W,
+**Claim (local strong-coupling lower control):** the following fixed-lattice estimate can in fact be made uniform over even fine torus sides N ≥ 16, by the local conditional argument in §4. For this named W at N=16,
 ```
 liminf_(β→0+) ||Eβ[g|F]||² / (β⁴ ||g||²) ≥ 1/256,
 g = W − Eβ[W|C].
 ```
-In particular, leakage is nonzero for sufficiently small positive coupling. This is a lower control at strong coupling, not a uniform or weak-coupling estimate and not a contradiction of the existing strong-coupling upper bound.
+In particular, leakage is nonzero for sufficiently small positive coupling. This is a lower control at strong coupling, not a weak-coupling or mass-gap estimate and not a contradiction of the existing strong-coupling upper bound. The finite certificate uses N=16; uniformity in N rests on the separate handwritten locality argument below.
 
 ### 1. Taylor coefficients and parity
 
@@ -39,7 +39,23 @@ Eβ[W H]=β²/64+O_N(β³). Since |H|≤1 and Eβ[W|C]=O_N(β³), Eβ[gH] has th
 ```
 ||Eβ[g|F]||² / ||g||² ≥ Eβ[gH]² / (||g||² Varβ(H)).
 ```
-The quotient on the right divided by β⁴ tends to 1/256. All limiting statements here have fixed N. For a volume-uniform bound one needs estimates not supplied by the elementary Taylor argument.
+The quotient on the right divided by β⁴ tends to 1/256. The global Taylor argument alone is volume-dependent. The next section replaces it by a conditional expansion involving at most 144 plaquettes.
+
+### 4. Uniformity in the volume by local conditioning
+
+A global expansion in S would have a remainder growing with N. Instead, integrate a **fixed finite set of links** while conditioning on its complement. Let D_C contain every link in the union of the plaquettes incident to either missing right boundary link **except** those belonging to an untouched coarse path. Let D_J be that full union together with the supports of W and H and all four plaquettes of the 2×2 patch. Both contain the two missing links. The coarse exterior C is measurable with respect to the complement of D_C. The Lean certificate checks exactly 26 links in D_C and 37 in D_J, and 108 and 144 incident plaquettes respectively.
+
+For D equal to either set, the Wilson conditional law of its links given all complementary links is the Haar product on D reweighted by exp(β S_D), divided by its conditional partition, where S_D sums only plaquettes touching D. Exterior-only action terms cancel. Thus |S_D| ≤ M_D ≤ 144, independent of volume or exterior configuration. Under Haar integration on D_C the same parity cancellation as in §1 is valid: every candidate pair has at least one odd link in D_C. Order zero or one fails on a missing right link. Conditional numerator for W is O(β³), uniformly in exterior data. Conditional expectation given C is then O(β³) by the tower property. Under Haar integration on D_J every candidate's entire support is integrated; the single surviving joint pair has all its factors inside D_J. Its moment is exactly 1/64 for each exterior configuration. Hence Eβ[WH | complement of D_J] = β²/64+O(β³), uniformly; integration preserves this expansion. W² and H² have Haar conditional means 1/4 for each exterior configuration (their complete supports are in D_J), so their actual expectations are 1/4+O(β) uniformly. The global mean of H is O(β) by the same argument, hence Varβ(H) = 1/4+O(β). Also ||g||² = Eβ[W²]−||Eβ[W|C]||² = 1/4+O(β).
+
+For specificity the conditional numerator Taylor remainder through order two is bounded by (|β|M_D)³ exp(|β|M_D)/6 and the conditional denominator lies in [exp(−|β|M_D), exp(|β|M_D)]. These bounds justify the uniform O terms without any independence assumption about the exterior under the interacting measure.
+
+For even N≥16 the local incidence pattern is identical to N=16: all relevant link and plaquette coordinates before periodic reduction lie in a fixed neighborhood with coordinate span strictly less than 16 (indeed between −2 and 4); reducing modulo such an even N preserves equality, parity of transverse coordinates, and membership in the cube with tails in [2,6)×[0,4)³. Therefore the same local sets, parity tests and counts apply; formalization of this general-N argument is deferred. The independent implementation checked N=16,18,20,24,32.
+
+Combining the uniform estimates with §3 gives the stronger handwritten conclusion:
+```
+liminf_(β→0+) inf_(even N≥16) t_N(β)/β⁴ ≥ 1/256.
+```
+Here each t_N uses that torus's own exact Wilson measure and true coarse/fine exterior. This is a volume-uniform lower control at strong coupling for one named observable, not an upper bound on (X) or a weak-coupling obstruction. It does not establish H1, H2 or a physical mass gap.
 
 ## Four-dimensional Gaussian diagnostic (not a Wilson proof)
 
