@@ -171,3 +171,20 @@ theorem collar_count_fixtures :
     [4,8,16,32].map collarCount = [1040, 5904, 39440, 287760] := by decide
 
 end YangMillsScaleTransfer.FibreGeometry
+
+namespace YangMillsScaleTransfer.FibreGeometry
+
+/-- In shifted fine coordinates, an arbitrary tail in an inner coarse
+2-cell is inside the enlarged cube. This covers both link-tail parities
+and both fine-origin phases in every coordinate, without fixed-size enumeration.
+Periodic reduction can be applied to the represented interval afterward. -/
+theorem inner_cell_tail_in_buffer (n r i p w : Nat)
+    (hi : i < n) (hp : p ≤ 1) (hw : w ≤ 1) (hr : 1 ≤ r) :
+    2*i+p+w+r < 2*n+2*r := by omega
+
+/-- The same tail is at least r-1 sites from either endpoint. -/
+theorem inner_cell_tail_margin (n r i p w : Nat)
+    (hi : i < n) (hp : p ≤ 1) (hw : w ≤ 1) (hr : 1 ≤ r) :
+    r-1 ≤ 2*i+p+w+r ∧ 2*i+p+w+r+(r-1) < 2*n+2*r := by omega
+
+end YangMillsScaleTransfer.FibreGeometry

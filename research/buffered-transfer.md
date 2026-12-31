@@ -12,10 +12,10 @@ We take two concrete steps: (i) use a buffer and coarser conditioning to formula
 
 Let μ' be a gauge-invariant fine measure on a fine torus of side N=2L, c the straight length-two coarse path product map, μ_c=c_*μ', Q=P_{σ(c)}, and g=Qf, k=f−g. Retain the paper's normalized fine cube form `E'_n'(f)=n'^(-4) Σ_x ||f−P_{F_x}f||²`, where F_x is the fine exterior of a cube of side n'. Let n≥2 be the inner coarse cube side and r≥1 an integer buffer. Take n'=2n+2r, with the appropriate torus separation conditions as in the paper.
 
-For each fine origin x, write it uniquely as x=2y−w−r·1 modulo N, where y ranges over all coarse origins and w∈{0,1}⁴. Let G_x be the information of the coarse paths outside the inner coarse cube of side n at y. Every fine tail of a path originating in the inner cube lies within the enlarged fine cube, with at least r−1 fine lattice spacings of buffer in each coordinate. In contrast to (X) in Theorem 114, we need not require G_x⊂F_x: instead use
+For each fine origin x, write it uniquely as x=2y−w−r·1 modulo N, where y ranges over all coarse origins and w∈{0,1}⁴. Let G_x be the information of the coarse paths outside the inner coarse cube of side n at y. Every fine tail of a path originating in the inner cube lies within the enlarged fine cube, with at least r−1 fine lattice spacings of buffer in each coordinate. In contrast to (X) in Theorem 114, we need not require G_x⊂F_x: instead allow an additional conditioning field `A` (common to both tests). For the canonical gauge interface below take `A=σ(T)`; one may also take the trivial field for an unaugmented physical test. Use
 ```
-J_x = F_x ∨ G_x,
-H_x = F_x ∨ σ(c) = J_x ∨ σ(c).
+J_x = F_x ∨ G_x ∨ A,
+H_x = F_x ∨ σ(c) ∨ A = J_x ∨ σ(c).
 g_x = g−P_G_x g.
 u_x = P_J_x g_x,  w_x=(I−Q)u_x,
 S0 = Σ_x ||g_x||² = (2n)^4 E_c_n(Ff).
@@ -114,7 +114,7 @@ The same inequality extends to every square-integrable f by Gaussian homogeneous
 ```
 Var_G(f) ≤ 480 Φ_G(f).
 ```
-This constant is uniform in the torus and cube size. It is a rigorous consequence of the linearized fibre coercivity for the stated Gaussian block updates; no volume-dependent loss is required for this model. The interacting SU(2) fibre has curvature/nonlinearity and the true exterior conditioning, for which the proof has not been carried over.
+This constant is uniform in the torus and cube size. It is a rigorous consequence of the linearized fibre coercivity for the stated Gaussian block updates; no volume-dependent loss is required for this model. The interacting SU(2) fibre has curvature/nonlinearity; §6 explains why the canonical update is a sufficient test for the physical cube form without equating the unaugmented exterior fields. The coercivity estimate has not been carried over.
 
 An additional Gaussian check makes the use of this estimate concrete. For additive block variables V and free fibre coordinates z, using the reference lift above the action is ||D z+E V||²/2, with E the curl of R(V). Each coarse link is repeated on eight fine edges and the full curl has norm at most sqrt(24); consequently ||DᵀE||≤24 sqrt(8). Conditional on V, z is Gaussian with mean −K⁻¹DᵀE V and covariance β⁻¹K⁻¹. For inner coarse V perturbations relative to fixed exterior V, the matrix DᵀE is supported near the inner cube. If the fine observations are far enough from that support (distance ℓ), the response M of their mean to V_inner has operator norm at most 480 sqrt(8) (479/481)^ℓ.
 
@@ -136,17 +136,17 @@ Here D_c is the coarse curl, applied to the perturbation. Every coarse plaquette
 ```
 Minimizing the fine quadratic energy over z shows that the conditional coarse Schur precision on these relative inner coordinates is at least [17424 n^4(n+1)^4]⁻¹ I. Thus β||Σ||≤17424 n^4(n+1)^4, independently of N. Any flat/global gauge degeneracies of an unconditional additive Gaussian are immaterial in this proper conditional model: the relative coarse perturbation with zero exterior and relative gauge fixed has no zero curl except zero, by this inequality. The exterior is held fixed throughout.
 
-In the canonical gauge, fine observations outside the enlarged cube depend on the far fibre noise and mean response, plus reference coarse values that are fixed in the conditional problem. The fine-link reference changes on the inner block footprint, and DᵀE extends that support by at most one plaquette step. For buffer width r as in §1 the free exterior index set is separated from this support by at least max(0,r−2) steps in the shared-plaquette graph. Thus in this specified relative additive Gaussian model the squared per-cube conditional correlation is bounded by
+In the additive canonical model, the far free coordinates in the test discussed in §6 differ from the deviation coordinates by the reference lift R(V), whose exterior values are fixed by G_x. Thus far observations in this model depend on the far fibre noise and mean response, plus these fixed values. The fine-link reference changes on the inner block footprint, and DᵀE extends that support by at most one plaquette step. For buffer width r as in §1 the free exterior index set is separated from this support by at least max(0,r−2) steps in the shared-plaquette graph. Thus in this specified relative additive Gaussian model the squared per-cube conditional correlation is bounded by
 ```
 min(1, 24 ·17424 n^4(n+1)^4 ·(480 sqrt(8))² ·(479/481)^(2 max(0,r−2))).
 ```
-The constants are loose, but a growing buffer r≈sqrt(n) gives summable loss for exponentially growing n. This establishes the mechanism for (X_buf) in the explicitly gauge-fixed linearized conditional model. Identifying the same sigma-algebras for the actual nonabelian interacting measure and bounding its conditional response remain substantial work. The separate relative estimate (D_buf) is not proved; §5 obtains a direct collective bound in this Gaussian model instead. No global Gaussian convergence from the Wilson measure is assumed.
+The constants are loose, but a growing buffer r≈sqrt(n) gives summable loss for exponentially growing n. This establishes the mechanism for (X_buf) in the explicitly gauge-fixed linearized conditional model. The augmented observation-field interface is exact for gauge-invariant laws (see §6); bounding the conditional response under the actual nonabelian interacting measure remains substantial work. The separate relative estimate (D_buf) is not proved; §5 obtains a direct collective bound in this Gaussian model instead. No global Gaussian convergence from the Wilson measure is assumed.
 
 ## 4. Next target for the genuine measure
 
-The local path-reordering estimate is valid for SU(2) before linearization, and it supplies a natural canonical fibre coordinate system with a uniformly coercive quadratic Hessian at a flat background. The next real task is to obtain an **averaged** analogue of this conditional Gaussian localization for the interacting fibres of the actual blocked laws in the scaling window. Weak-coupling small local plaquette moments by themselves do not give uniform conditional convexity over rare large-field or topological sectors. A proof must account for these sectors and the exact augmented conditioning, as well as the collective discarded response. The paper's coarse-start hypothesis remains independent.
+The local path-reordering estimate is valid for SU(2) before linearization, and it supplies a natural canonical fibre coordinate system with a uniformly coercive quadratic Hessian at a flat background. The next real task is to obtain an analogue of this conditional Gaussian localization with an L² operator bound for the interacting fibres of the actual blocked laws in the scaling window. Weak-coupling small local plaquette moments by themselves do not give uniform conditional convexity over rare large-field or topological sectors. A proof must account for these sectors and the exact augmented conditioning, as well as the collective discarded response. The paper's coarse-start hypothesis remains independent.
 
-If such a bound is possible with summable ε and buffer fractions, §1 allows a scale transfer without demanding that the unbuffered worst-case leakage vanish. The conditional estimates, not the elementary algebra, are the central difficulty.
+If such a bound is possible with summable ε and buffer fractions, §1 allows a scale transfer without demanding that the unbuffered worst-case leakage vanish. The conditional estimates, not the elementary algebra, are the central difficulty. In particular, the fibre inequality for all L² tests requires control in almost every coarse sector, not merely an average of the fibre constants (see §6).
 
 
 ## Verification
@@ -217,3 +217,108 @@ An interacting analogue of the above derivative method would suffice: a uniform 
 The Gaussian score calculation avoids the separate normalized discarded-response assumption, but neither its uniform sensitivity bound nor the needed fibre Poincaré estimate has been established for the actual interacting law. Coarse-start and physical reconstruction remain separate.
 
 The score computation has an independent small numerical control (`python research/check-shell-score.py`). For N=8, 11,520 free fibre indices with a width-four inner update (720 near, 10,800 far), the direct Schur score and the shell expression agree to 6.4×10⁻¹⁴ absolute tolerance, and all 7,875 structurally noncollar far rows are exactly zero by sparse support. The translated collar count for width four is 1,040. This is not a numerical test of the interacting law or the all-functions inequality; it independently checks the finite matrix support and Schur identity. Lean checks local plaquette tail locality and the collar count at named sizes in addition to the previous finite geometry.
+
+
+## 6. Audit correction: exact canonical-to-physical energy interface
+
+The unaugmented physical exterior need not be identical to the canonical
+exterior. This matters because fixing only physical exterior links and
+fixing canonical links are different operations. The sufficient energy
+bound in §1 does not need that identity.
+
+Write `T` for the full collection of transporters along the anchored
+trees, with `T=1` at anchors; `V` for the coarse straight-path products;
+and `z` for the 45 canonical free links in each two-cell. The
+coordinate map is invertible: in canonical variables put identity on
+tree edges, the corresponding V on each of the four straight-path
+crossing pivots, and z on every free edge; apply
+
+```
+U_e = T_tail(e)^(-1) U'_e T_head(e).
+```
+
+This recovers the original links, including edges across periodic seams.
+For any gauge-invariant law, the gauges equal to identity at anchors act
+by independent right translations on T, leaving V,z unchanged. To see
+the factorization, integrate an arbitrary bounded test of T,V,z against
+independent Haar gauges at nonanchors; by invariance of the law and Haar
+translation, the result is the integral against product Haar T times
+the marginal law of V,z. No density or conditional independence of the
+interacting free coordinates is required. Invariant f depends only on
+(V,z), so T is irrelevant to conditional predictions expressed in those
+coordinates.
+
+Let Z_out denote the free canonical links whose tails lie outside the
+enlarged cube. Every fine tail in a complete two-cell of an inner
+coarse origin is inside the enlarged cube: in shifted coordinates each
+component is 2i+p+w+r with 0≤i<n, p,w∈{0,1}, 1≤r, which belongs to
+[0,2n+2r) and has margin at least r−1. The two general arithmetic
+lemmas in FibreGeometry.lean check this without fixing n or r. Apply
+periodic reduction to this lifted interval.
+
+Any exterior canonical crossing pivot therefore uses a coarse product
+in G_x. With T given, even exterior physical links crossing the cube
+boundary can be recovered from G_x,Z_out. Conversely T and F_x recover
+every canonical free exterior value. Consequently the correct augmented
+fields are exactly
+
+```
+J*_x = F_x ∨ G_x ∨ σ(T) = σ(G_x,Z_out,T),
+H*_x = F_x ∨ σ(V) ∨ σ(T) = σ(V,Z_out,T),
+u*_x = E[g_x | J*_x],   w*_x = (I−Q)u*_x.
+```
+
+Use A=σ(T) in §1 from the start. Conditional variance against J* is no
+larger than against the original F_x. The fibre and collective response
+estimates may now be proved entirely in (V,z), with T dropping out.
+This is an exact sufficient test for the original physical cube energy,
+not an equality of the original and augmented cube energies. In
+particular, a collective norm bound for the starred responses is not
+a bound for the sum of the original unaugmented responses. We use
+starred predictions throughout this application. The Gaussian results
+in §§3 and 5 apply to the corresponding canonical test in their
+explicit proper relative additive model; they do not establish any
+interacting conditional estimate.
+
+For a fresh Wilson input, product Haar on the original U becomes
+product Haar in (T,V,z): order tree transporters by depth and use
+Haar-preserving translations along their incoming links, then translate
+the other links by fixed T; the pivot is V itself. The Wilson action is
+just the same sum of elementary plaquette deficits in the canonical
+links, independent of T. Thus, given G_x and Z_out, the remaining
+variables (V_inner,z_near) have a local density, obtained by retaining
+only plaquettes containing a variable-dependent canonical link. Any
+far free coordinate in such a plaquette lies in the one-site collar
+since all inner coarse pivots are inside the enlarged cube. Hence
+u*_x has exact collar support for this fresh specification. For
+differentiable bounded tests, differentiation in a unit tangent
+direction of a collar link yields the conditional covariance of g_x
+with the local log-density score −β ∂S; g_x has no explicit dependence
+on the free variable. The normalization subtracts the mean of this
+score. This support and score identity are exact, but they give no
+decay across the buffer by themselves. Recursively blocked densities
+may be nonlocal.
+
+### Rare-sector acceptance control
+
+The starred fibre form and Var(f|V) both disintegrate over V.
+For any gauge-invariant measurable coarse event E with positive
+probability, localization by 1_E commutes with Q and H*. If f is a
+test, its localized squared terms are the original fibre integrands
+restricted to E. Thus an all-L² inequality implies an essentially
+uniform conditional inequality over the admissible coarse sectors
+(with due regard to the invariant test class); the small probability
+of E alone cannot control a test normalized on E. An average of
+per-sector Poincaré constants is insufficient. One must prove the
+operator inequality, control localization by another energy, or justify
+a smaller test class. This is not a counterexample for Wilson.
+
+To independently exercise the interface, run
+`python research/check-canonical-bridge.py`. It reconstructs exact
+noncommuting signed-coordinate quaternions in both directions on
+periodic tori, including all sixteen phases and mixed seam origins;
+it also verifies that nonanchor gauge translations preserve (V,z)
+while changing the physical exterior. A finite two-bit negative
+control exhibits normalized variance one and zero single-coordinate
+heat-bath form on a rare sector, even as its probability tends to zero.
+The audit run at N=6,8,10 exercised 112 phase/size configurations and 2,427,904 exact exterior-link reconstructions; the rare-sector control passed at probabilities 1/2, 1/100 and 1/1,000,000. Neither test samples Wilson or certifies analytic conditional mixing.
