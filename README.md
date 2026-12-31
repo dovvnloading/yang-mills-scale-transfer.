@@ -34,6 +34,8 @@ Code and formalizations are licensed under Apache 2.0 (see LICENSE).
 
 - [Matching variance scale on a growing dyadic torus](research/weak-variance-window.md) (partition comparison, reflected real trace-deficit sources, explicit boundary correction).
 
+- [Relative-cube weak-coupling leakage test](research/local-weak-leakage.md) (candidate handwritten relative Laplace argument and exact rational response certificate).
+
 ## Contribution attribution
 
 For substantive Codex-assisted commits, include the GitHub co-author trailer `Co-authored-by: Codex <codex@openai.com>`; preserve it when squashing the corresponding pull request. Credit actual contributions only. This does not confer repository access or imply independent mathematical review.

@@ -5,3 +5,5 @@ import YangMillsScaleTransfer.WilsonControl
 import YangMillsScaleTransfer.ConditionalVariance
 
 import YangMillsScaleTransfer.WeakVarianceWindow
+
+import YangMillsScaleTransfer.RelativeResponse
