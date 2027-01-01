@@ -1,0 +1,33 @@
+{
+  "id": "off-path-dense-transport",
+  "status": "review_ready",
+  "kind": "new_estimate",
+  "paths": [
+    "research/off-path-dense-transport.md",
+    "research/check-off-path-dense-transport.py"
+  ],
+  "artifact_sha256": {
+    "research/off-path-dense-transport.md": "72dc48bb381c62d5e549e5a5fb6730018d5f4ccfebf82eb414087c1353c5525d",
+    "research/check-off-path-dense-transport.py": "340973dc8f6c88066c34e3ac48b986a830f65f92052acdbe7a3fff668fd4d2ac"
+  },
+  "target": "For the actual off-path W marginal on the existing diagonal, bound the normalized W block energy on the entire dense straight-segment product algebra (all directions, all off-grid transverse offsets, not just one sparse coarse grid), including its cross term with arbitrary centered residuals. Determine whether an arbitrarily slow W mode can carry nonvanishing variance in this algebra and whether fixed local raw packets can be recovered from it.",
+  "existing_repo_check": "aligned-jump-residual treats only products of the sparse removed-path geometry, which are not W-measurable; its W residual is still unrestricted. No estimate in the repository handles the O(L^4/b) dense W path products jointly, including their shared plaquettes, or identifies the actual W slow-mode sector orthogonal to them. Existing deep smoothing concerns sparse coarse laws, not this geometry.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7",
+      "locator": "Theorems 160, 161 and Lemma 163; printed pp. 86\u201387",
+      "known": "Known one-link product smoothing and sparse grid conditional independence. The one-path argument conditions on all other links.",
+      "delta": "Reuse one-path smoothing sequentially for a dense W family whose paths do share plaquettes, without claiming their interiors are jointly independent. Apply it to the actual W exterior rather than an auxiliary marginal."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1508.06025",
+      "locator": "Polyanskiy\u2013Wu Theorem 1 and equation (9)",
+      "known": "Conditional expectation contraction from chi-square divergence.",
+      "delta": "Apply to the dense W path family and normalized W heat baths to control collective coupling of arbitrary residual tests and give quantitative slow-mode exclusion."
+    }
+  ],
+  "advance": "A positive bound on every test measurable in this dense algebra, and removal of its variance from any candidate low-energy W mode, with a quantitative test of whether local curvature information is in the remaining residual. Does not claim this algebra spans the W variables.",
+  "falsification": "Check overlapping plaquette dependence (cannot assert joint independence), raw-path ownership and exact count, all-L\u00b2 projection cross factor including ambient volume, positivity of comparison coefficients on the existing diagonal, and local packet exclusion for paths with too few free edges.",
+  "validation": "Exact source geometry on L=12,16; 84,924 dense paths, 5,552,064 hits and 517,632 faces, including shared-plaquette controls; 2,800 exact rational dependent-law checks of single-coordinate bounds, conditional L2 contraction, interference, aggregate split and packet dual contraction; complete observed product rejects small-projection assumption. Local Lean build (23 jobs) passed. Handwritten actual conditional density proof, not a formal measure proof.",
+  "limitations": "Not a full W gap. Handwritten probability argument; finite exact controls are not a formal measure proof."
+}

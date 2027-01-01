@@ -26,4 +26,5 @@ python3 research/check-deep-latent-split.py
 python3 research/check-diagonal-physical-transfer.py
 python3 research/check-aligned-jump-residual.py
 python3 research/check-diagonal-reflection-interpolation.py
+python3 research/check-off-path-dense-transport.py
 lake check --paranoid
