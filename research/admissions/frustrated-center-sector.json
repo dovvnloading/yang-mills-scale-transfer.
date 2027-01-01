@@ -1,0 +1,39 @@
+{
+  "id": "frustrated-center-sector",
+  "status": "review_ready",
+  "kind": "obstruction",
+  "paths": [
+    "research/frustrated-center-sector.md",
+    "research/check-frustrated-center-sector.py"
+  ],
+  "artifact_sha256": {
+    "research/frustrated-center-sector.md": "f59119176e3555d3a0b4f8c9aa0c8970155431f5cc57edec0a7417b7ad1e2714",
+    "research/check-frustrated-center-sector.py": "3ed467b3f452c7abd862d52fc7a5d1be155fef904ee8aa813880dc4f0ab0ffad"
+  },
+  "target": "Find an explicit family of fixed straight-blocked SU(2) coarse sectors whose actual unrestricted canonical fibre cannot concentrate near any center-valued reference. At each N divisible by eight compare a lower bound for every center-valued admissible field with an explicit noncentral Wilson lift, derive an extensive energy advantage and conditional positive-density noncentrality, then extend to an open positive-marginal-mass neighborhood. No spectral gap claim without actual Rayleigh quotient.",
+  "existing_repo_check": "Coarse-cap obstruction shows global calm coarse data vanishes in large volume, but does not quantify the fine state inside a particular rough sector. The fixed-sector perturbation argument gives a means of extending a witness to positive marginal mass. Repaired palindrome relies on local small deviations from the straight reference; test explicit frustrated coarse fields rather than try to tune that premise.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=260",
+      "locator": "Bhattacharjee et al. v7, Theorem 476 and Lemma 479, constant-curvature configurations",
+      "known": "Abelian constant-curvature fields on periodic tori furnish bad coarse labels and critical-point obstructions to other rarity estimates.",
+      "delta": "Use a standard constant-flux field only as a trial lift for fixed center-valued coarse products; prove a quantitative lower bound for every center-valued lift via mixed-face parity accounting, then an actual conditional noncentrality estimate. No claim of novelty for constant curvature."
+    },
+    {
+      "url": "https://arxiv.org/abs/hep-lat/9610005",
+      "locator": "Del Debbio et al., Center Dominance and Z2 Vortices in SU(2) Lattice Gauge Theory, abstract and center projection construction",
+      "known": "Nearest-center projection in a chosen gauge is an established lattice gauge diagnostic.",
+      "delta": "Use nearest-center rounding in the repository's exact anchored canonical fibre, where tree and pivot values are already central so rounding stays in the fixed fibre. Compare energies rigorously, not the string tension or maximal-center-gauge model."
+    },
+    {
+      "url": "https://arxiv.org/pdf/hep-lat/9303003",
+      "locator": "SU(2) lattice background magnetic-field study, discussion of unstable modes and section 6",
+      "known": "Nonabelian constant magnetic backgrounds can possess unstable modes in unconstrained models.",
+      "delta": "The explicit exact quaternion jet direction here is entirely in the fixed V* straight-path fibre, preserves tree and pivots, and gives a negative second variation on one parity cell plus a cube-local version. It eliminates the trial as a candidate metastable well, not as a useful energy upper bound."
+    }
+  ],
+  "advance": "Construct explicit rough fixed sectors with an extensive energy separation from the center-valued subspace; refute replacing the coarse-good premise by calm fine fields around the central reference on those sectors. The resulting actual conditional endpoint noncentral density and conjugation symmetry give a volume-proportional sum of orientation-component variances, not a coherent mode or slow test. Exact constrained descent from center reference and a noncommuting negative curvature direction of the constant-flux trial reject both stationary candidates as metastable minima even under sufficiently large local cube perturbations. Exploratory period-two relaxation gives a candidate with negative longer-period Bloch directions; exact rational 4×4×2×2 construction certifies a period-expanded trial with action density <81/320 and drop >1/10 per parity cell from its rational period-two precursor. This directs the search away from a small-cell variational minimum as a full-lattice proof.",
+  "falsification": "Reject if the abelian trial does not preserve exact coarse products across periodic seams, if a mixed fine plaquette is counted more than twice in transverse parity constraints, if rounding changes a coarse pivot, if partition-function comparison is nonuniform in N, or if energy/variance is treated as proof of slow mixing.",
+  "validation": "Exact 34,816 prism wall multiplicity checks, 69,632 center parity constraints on randomly generated fixed-product central fields, 435,200 exact modular trial flux and coarse-product rows on N=8 and N=16, exhaustive 4,096 transverse labelings on the four-torus (minimum 12), rational action-gap, partition ball and noncentral count arithmetic. These are structural and arithmetic checks, not Gibbs sampling or a spectral-gap measurement. Exact Q(sqrt 2) product-jet control of 96 plaquettes gives cell action 16−8√2, first derivative zero, second derivative 24−18√2<−1 for the explicit noncommuting fixed-fibre direction. This is exact arithmetic (the direction was motivated by floating-point search); no numerical spectral gap claim. Period-expanded trial exact 384-face rational evaluations at zero and both ±1/16, checking unit norm, strict energy brackets, and equal signs. Six numerical coordinate minimization restarts and finite Bloch scan are explicitly exploratory only; exact witness does not certify their optimum.",
+  "limitations": "No actual low Rayleigh quotient or uniform mixing estimate, no claim of ground-state characterization, no Lean proof or mass-gap claim. Neither reference nor trial is a true minimizer; no characterization of the remaining low-energy manifold. Small-field instability at these fields does not yield a Rayleigh test."
+}
