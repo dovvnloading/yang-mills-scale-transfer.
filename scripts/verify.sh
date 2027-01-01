@@ -24,4 +24,5 @@ python3 research/check-flux-boundary-repair.py
 python3 research/check-deep-exterior-information.py
 python3 research/check-deep-latent-split.py
 python3 research/check-diagonal-physical-transfer.py
+python3 research/check-aligned-jump-residual.py
 lake check --paranoid

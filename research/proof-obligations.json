@@ -175,10 +175,11 @@
         "F",
         "LAW"
       ],
-      "statement": "Σ||u_x||²≤ε S0 for arbitrary coarse L² under actual unrestricted law, with summable loss. Handwritten candidate deep-stage local X with conditional surface/interior chi-square, coarse-only energy and summable loss for input depth b>=A k²; shallow levels and aggregate D remain.",
+      "statement": "Σ||u_x||²≤ε S0 for arbitrary coarse L² under actual unrestricted law, with summable loss. Handwritten candidate deep-stage local X with conditional surface/interior chi-square, coarse-only energy and summable loss for input depth b>=A k²; shallow levels and aggregate D remain. Selected diagonal direct raw length-b aligned X now controlled via full path conditional smoothing.",
       "evidence": [
         "research/restricted-buffered-collective.md",
-        "research/deep-exterior-information.md"
+        "research/deep-exterior-information.md",
+        "research/aligned-jump-residual.md"
       ],
       "stop_condition": "Must cover rough test concentration and chart-label disclosure."
     },
@@ -191,10 +192,11 @@
         "X",
         "F"
       ],
-      "statement": "Volume-independent joint sum bound on generated discarded responses in same actual law with summable normalized loss. Deep product-conditioned joint inequality pays within-W,V fluctuations and conditional coarse form with normalized near-unit prefactor; remaining latent defect is ell variance and its averaged W-conditioned coarse energy. Absorption still open.",
+      "statement": "Volume-independent joint sum bound on generated discarded responses in same actual law with summable normalized loss. Deep product-conditioned joint inequality pays within-W,V fluctuations and conditional coarse form with normalized near-unit prefactor; remaining latent defect is ell variance and its averaged W-conditioned coarse energy. Absorption still open. Selected diagonal collective cross paid by exponentially small raw X beating polynomial normalized cube count; leaves ordinary coarse-centered raw residual.",
       "evidence": [
         "research/restricted-buffered-collective.md",
-        "research/deep-latent-split.md"
+        "research/deep-latent-split.md",
+        "research/aligned-jump-residual.md"
       ],
       "stop_condition": "Individual TV, incompatible charts and bulk overlap insufficient."
     },
@@ -208,10 +210,11 @@
         "X",
         "D"
       ],
-      "statement": "Actual split with bounded fibre coefficient and summable coarse loss, or valid replacement. Alternative selected-diagonal JUMP target: one raw-to-length-b(k) map b~k² with uniformly positive fibre and coarse coefficients; no near-unit product needed if one jump, unproved.",
+      "statement": "Actual split with bounded fibre coefficient and summable coarse loss, or valid replacement. Alternative selected-diagonal JUMP target: one raw-to-length-b(k) map b~k² with uniformly positive fibre and coarse coefficients; no near-unit product needed if one jump, unproved. Aligned JUMP coarse term and cross controlled; remaining RESIDUAL ordinary aligned raw gap on ker Q, equivalent in purpose (with a buffer) to gap of explicit finite-range W marginal after eliminating independent path interiors.",
       "evidence": [
         "research/buffered-transfer.md",
-        "research/diagonal-physical-transfer.md"
+        "research/diagonal-physical-transfer.md",
+        "research/aligned-jump-residual.md"
       ],
       "stop_condition": "Abstract algebra with open premises not a proof."
     },
