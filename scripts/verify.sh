@@ -17,4 +17,5 @@ python3 research/check-repaired-palindrome.py
 python3 research/check-coarse-cap-obstruction.py
 python3 research/check-frustrated-center-sector.py
 python3 research/check-spectral-certificate-interface.py
+python3 research/check-frustrated-ground-state.py
 lake check --paranoid

@@ -1,0 +1,43 @@
+{
+  "id": "frustrated-equilibrium-probe",
+  "status": "review_ready",
+  "kind": "new_estimate",
+  "paths": [
+    "research/frustrated-equilibrium-probe.cpp",
+    "research/frustrated-equilibrium-probe.md",
+    "research/frustrated-equilibrium-probe.csv",
+    "research/check-frustrated-ground-state.py"
+  ],
+  "artifact_sha256": {
+    "research/frustrated-equilibrium-probe.cpp": "19707f4889270f2be638f4f1dd020442d67a44a28eedb70923d24cb8ceaa34e4",
+    "research/frustrated-equilibrium-probe.md": "93c463d5871fca4616bd633515a8dda9fb21c00ea76d40690e42e1bbea826b7b",
+    "research/frustrated-equilibrium-probe.csv": "8ab6bc6f1d7df8ef537c3c8cef7f39a0072d7f507cb7da84fe5de6f958b5202a",
+    "research/check-frustrated-ground-state.py": "b9f15e1ec46b1362f11b3d657c7a23d6563365271c35ef1a484b96200dfdd2e2"
+  },
+  "target": "Diagnostic for F-COARSE: on the true fixed central coarse V* Wilson free-link law, measure the normalized gauge-invariant staggered structure factor E[(16F/N^4)^2] at multiple N and beta, starting from disordered and both opposite exact period-expanded trial fields. The true equilibrium limit is NOT claimed from finite trajectories. Check staples against direct action differences and the exact SU(2) conditional distribution. Furthermore, prove the exact full nonabelian fixed-V* global minimum action by a tile/prism angle inequality with a saturating checkerboard Abelian field, and a volume-uniform upper bound on the equilibrium normalized staggered second moment tending to zero as beta tends to infinity.",
+  "existing_repo_check": "The prior spectral-certificate interface proves a conditional Rayleigh obstruction given nonvanishing structure factor; exact opposite trial amplitudes and negative Hessian directions do not determine actual order. No actual-law equilibrium diagnostics exist in that note.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=68",
+      "locator": "v7 Remark 123, Theorem 114",
+      "known": "The fibre Poincare estimate is a sufficient split input; the weak-coupling estimates remain open.",
+      "delta": "Test a particular explicit frozen coarse sector of the actual canonical law that might falsify the uniform fibre bound, not a new heat-bath algorithm."
+    },
+    {
+      "url": "https://arxiv.org/pdf/math-ph/0610025",
+      "locator": "v2 Sections 5.3 and 6.2",
+      "known": "Chessboard estimates can establish phase coexistence for reflection-positive systems with controlled bad-block weights.",
+      "delta": "The conditioned, frustrated gauge law is not established reflection-positive with an applicable order variable; actual trajectory evidence helps select an interface/order target but cannot replace that theorem."
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=260",
+      "locator": "v7 Theorem 476, Lemma 479 and Remark 482",
+      "known": "Constant-curvature critical fields obstruct first-order chessboard defect detection; criticality does not give the minimum of this frozen straight-product sector.",
+      "delta": "A checkerboard flux with transverse interpolation saturates a global nonabelian angle lower bound on this specific constrained fibre, unlike an unconstrained constant-curvature critical point."
+    }
+  ],
+  "advance": "Determine whether the previously chosen staggered observable merits a serious analytic interface-energy attack or whether it fails to organize the low-energy states sampled by unconstrained fine-coordinate updates. Exact minimizer energy and a uniform weak-coupling scalar order exclusion would replace the numerical hypothesis with an actual law inequality. The new question is orientational rigidity, not more scalar staggering.",
+  "falsification": "Reject any equilibrium inference if starts disagree or drift, any kernel with incorrect single-link action, movement of a frozen pivot, wrong order observable, or a restricted ansatz. At beta=0 the order square should be consistent with independent Haar fields, not extensive order. Reject unless every positive transverse edge is counted correctly, the field preserves all fixed coarse products including holonomies and seams, and the action lower bound applies to arbitrary noncommuting fields rather than only Abelian trials.",
+  "validation": "Exact integer angle construction and canonical gauge checks on N=8 at three angle pairs and N=16 at one pair: 466,944 fine plaquette phase rows, 19,456 coarse edge checks, 155,648 unique shared lateral faces and 92,416 fixed links, invalid-period control. Rational lower and upper comparisons of analytic minimum pass. Twenty-six actual free-link heat-bath trajectories produce 1,486 rows; six 100,000-draw moment controls against quadrature, 5,200 direct action/staple perturbations, coarse/fixed-link and unit checks. Opposite initial order decays in these finite runs; action bias across starts prevents equilibrium inference. Analytic (MIN) and (STOP) do not use trajectories. No new Lean theorem.",
+  "limitations": "Handwritten analytic bound and geometry certificates, not kernel-verified measure theory. The actual equilibrium bound suppresses only beta-independent scalar normalized order as beta→infinity, not finite-beta order or vanishing-amplitude slow modes. No all-L2 fibre gap or counterexample, orientation rigidity, effective action, or mass gap. Numerical trajectories finite and mixing unproved."
+}
