@@ -10,4 +10,5 @@ python3 research/check-nonlinear-fibre.py
 python3 research/check-local-defect.py
 python3 research/check-adaptive-defect.py
 python3 research/check-restricted-buffered-score.py
+python3 research/check-clean-collar-block-coupling.py
 lake check --paranoid
