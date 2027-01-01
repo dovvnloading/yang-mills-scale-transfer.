@@ -82,6 +82,41 @@ Here the E events and coefficients are to be derived from the actual influence c
 
 This makes a real difference from charging each affected cell the whole f². On a product law the sum of individual heat-bath energies can be as large as the number of cells times the union energy (take a product of mean-zero signs). The orthogonal increment sum has exactly the layer energy and no factor of the number of cells. The missing estimate is **LOCAL-ERROR itself**: we must derive this localization from the actual joint transport/conditional projection and time ordering, not infer it from the algebra or from typical-state coupling. If it cannot be derived, choose another all-L² route. This gives an explicit first theorem to pursue rather than a request for generic rare-event absorption.
 
+### A repair comparison that survives event selection
+
+The expose/repair ordering needs a stronger condition than geometric containment. Work at fixed V, one color layer, exterior H, and its genuine conditional product law. Let the cells be revealed in order, with increments d_a as above. If a deterministic witness E is wholly supported in a strictly later cell and P(E|H)≤p, independence gives E[d_a² 1_E]≤p E[d_a²]. This cannot be inferred for the current or an earlier revealed cell: even for independent cells, d_a=1_E times an independent fair sign has all its energy on E (the sign can live in the current cell alongside the witness). Two opposed reveal dependencies cannot both use the later-cell rule. Track the actual exposure of every witness, not just its spatial location.
+
+There is an exact alternative for same-layer **common-prefix paired refreshes**. Given H and the previously revealed cells, draw a pair (X_a,Y_a) of current cell values by any conditionally exchangeable coupling with the actual single-cell conditional law as each marginal. The pair may depend on all earlier randomness, provided exchangeability and the marginal law hold conditional on that enlarged past. Continue the original reveal with X_a. Write F_(a−1) for this past (including H) and define
+```
+e_a=d_a(H,X_<a,X_a)−d_a(H,X_<a,Y_a).
+```
+Both residuals have the same unconditional squared norm, equal to ||d_a||²; the past may influence the coupling but not its marginals. Hence Σ E[e_a²]≤4||(I−Q_i)g_i||². If an exceptional indicator W_a is a symmetric function of the two current draws given the past (for instance, a fixed repair witness occurs in at least one draw), W_a e_a is antisymmetric and has conditional mean zero. The selected increments remain orthogonal even though the indicator was determined after drawing the cell:
+```
+E |Σ_a W_a e_a|² = Σ_a E[W_a² e_a²] ≤ 4||(I−Q_i)g_i||².   (PAIR)
+```
+No factor of the number of cells and no small-event premise is needed in this case. The same bound holds for predictable W_a with |W_a|≤1 by conditional mean-zero. This is ordinary martingale orthogonality, applied here to exactly the cell increments of the stationary Wilson layer. It is not a statement about arbitrary pairs having different repair exteriors or different prefixes.
+
+For nonsymmetric post-selection, a separate useful sufficient criterion is an actual conditional budget. Set b_a=E[W_a e_a|F_(a−1)], M_a=W_a e_a−b_a, p_a=E[W_a²|F_(a−1)] (|W_a|≤1). If Σ_a p_a≤B almost surely, conditional Cauchy–Schwarz gives
+```
+E|Σ_a b_a|² ≤ B Σ_a E[e_a²],
+E|Σ_a M_a|² = Σ_a E[M_a²] ≤ Σ_a E[e_a²],
+||Σ_a W_a e_a||² ≤ 4(1+√B)^2 ||(I−Q_i)g_i||².             (BUDGET)
+```
+Indeed |b_a|≤√(p_a E[e_a²|F_(a−1)]), and the weighted sum is bounded by Cauchy–Schwarz pathwise before integration. This uses standard martingale transforms and compensators, not a novel inequality. A per-cell conditional probability bound q does not by itself give uniform B when the number of cells grows; the budget must be demonstrated in the actual comparison filtration. Symmetric selection avoids this drift altogether.
+
+Adverse control: take n independent fair signs X_a, Y_a=−X_a, g_i=Σ X_a and W_a=1_(X_a=1). Then e_a=2X_a, E|Σ W_a e_a|²=n²+n, but layer dissipation=n. Thus even exact identical marginals and common prefix do not justify post-selected orthogonality. Symmetric selection or explicit control of the compensator is necessary.
+
+**Next construction, not a claimed sweep theorem:** make the annular influence error a sum of these common-prefix paired residual differences (or another valid L² localization). Use a deterministic containing repair cell from the 16-offset cover; record its layer, fixed exterior, common prefix, actual history-conditioned marginals and the event-selection symmetry. If the two endpoints genuinely share the repair exterior, their exterior projection cancels. If they have different prefixes/exteriors, that cancellation or conditional exchangeability may fail; the annulus coupling alone does not give (PAIR). A selection based on later revealed results is not adapted and needs another argument. For each layer require a uniform coefficient in (PAIR) or (BUDGET) after all influence-pair aggregation, and only then sum layers (there are at most 81t). The missing operator decomposition and temporal ordering are still F-LAYOUT/F-SWEEP; this narrows the admissible construction without treating a typical-state screen as an all-L² proof.
+
+### Quantitative conversion of a rough-sector obstruction into an essential-uniform obstruction
+
+For a later attempted falsification of F, a single fixed coarse sector with a certified small cube Rayleigh quotient need not be rebuilt on a positive-mass set from scratch. The common canonical free-link coordinates in buffered-transfer allow one to compare the two variances and every cube energy as projection minima. For sectors V,V′ let b=osc_z β(S(V′,z)−S(V,z)). The positive density ratio of μ_(V′) to μ_V on the common product Haar space has upper and lower bounds U,L with U/L=exp(b) (use essential extrema). For any nonconstant f in L², the variance infimum over constants and each cube energy infimum over functions of the same exterior z both lie between L and U times their counterparts. Thus
+```
+exp(−b) R_V(f) ≤ R_(V′)(f) ≤ exp(b) R_V(f),
+R_V(f)=Φ_m(f|V)/Var_(μ_V)(f).
+```
+This is the bounded-density perturbation argument applied to the cube conditional form, not a new general Poincare principle. In the canonical representation changing V at fixed z changes only coarse-path pivot links; each pivot is in at most six plaquettes and normalized SU(2) trace is 1-Lipschitz in its quaternion chordal displacement, even for inverses. Telescoping plaquette products gives b≤12β Σ_pivot d_chord(V,V′). The open ball of summed pivot displacement < log(2)/(12β) therefore retains a Rayleigh quotient within factor two. Its coarse marginal mass is positive because the Wilson coarse density is positive against product Haar. A sequence of certified point-sector quotients tending to zero at admissible sizes would refute the essential-uniform F even if these neighborhoods have vanishingly small mass. No such Wilson witness is established here; this comparison supplies only the continuity step, does not eliminate coarse roughness, and cannot turn a toy discrete or numerical example into a refutation.
+
 ### Research tasks that can close this interface
 
 1. **Repair layout and actual dynamics.** Choose a finite family of shifted/color sweeps. For every influence pair, locate the deterministic containing repair update C_j (the disjoint-witness enclosure of overspoiled-annulus §6) inside a block of a designated layer, away from that repair block's outer boundary when the tail proof needs margin. Track the time at which a collar was last refreshed, any later overwritten fields, and which conditioning sigma algebra survives. Prove all layer kernels have their original stationary law. A redraw of the halo while restoring its old coordinates without the correct joint law is not allowed.

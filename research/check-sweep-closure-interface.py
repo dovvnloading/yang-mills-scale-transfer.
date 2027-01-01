@@ -112,8 +112,92 @@ def projection_and_rare_bottleneck():
     print(f"projection comparison and rare-state adverse control: exact Rayleigh quotient {energy/var}")
 
 
+def exposure_and_selected_pair_controls():
+    # Rare current or previously exposed coordinate, independent sign.
+    p=F(1,1000)
+    law={(b,x):(p if b else 1-p)/2 for b,x in product((0,1),(-1,1))}
+    energy=sum(w*(b*x)**2 for (b,x),w in law.items())
+    require(energy==p and sum(w*(b*x)**2*b for (b,x),w in law.items())==energy,
+            "exposed witness can hold the entire martingale energy")
+    require(sum(w*b*x for (b,x),w in law.items())==0,"current-cell increment not centered")
+    require(all(sum(w*b*x for (bb,x),w in law.items() if bb==b)==0 for b in (0,1)),
+            "earlier-cell witness increment not centered")
+    # An independent future witness does factor out.
+    future=sum(w*(b*x)**2*p for (b,x),w in law.items())
+    require(future==p*energy,"future-cell rarity factor")
+
+    # Interaction test, actual conditional expectation increments on product signs.
+    # g= X0 + 2 X0 X1 + 3 X1 X2 + 4 X2, so residuals depend on the common prefix.
+    vals=list(product((-1,1),repeat=3))
+    g=lambda z:z[0]+2*z[0]*z[1]+3*z[1]*z[2]+4*z[2]
+    def projection(prefix):
+        rem=[g(prefix+t) for t in product((-1,1),repeat=3-len(prefix))]
+        return F(sum(rem),len(rem))
+    def increments(x,y):
+        return [projection(x[:a]+(x[a],))-projection(x[:a]+(y[a],)) for a in range(3)]
+    total=F(0);diag=F(0);diss=sum(F(g(x)**2,len(vals)) for x in vals)
+    for x,y in product(vals,repeat=2):
+        e=increments(x,y)
+        # Symmetric in the current pair, depends on prior original sign as well.
+        w=[int(x[a]+y[a]==0 and (a==0 or x[a-1]==1)) for a in range(3)]
+        selected=[w[a]*e[a] for a in range(3)]
+        total+=F(sum(selected)**2,len(vals)**2)
+        diag+=F(sum(t*t for t in selected),len(vals)**2)
+        for a in range(3):
+            # Swap just current pair (past fixed).
+            xs=x[:a]+(y[a],)+x[a+1:];ys=y[:a]+(x[a],)+y[a+1:]
+            require(increments(xs,ys)[a]==-e[a],"paired difference not antisymmetric")
+    require(total==diag and total<=4*diss,"symmetric post-selection loses orthogonality")
+    # Non-symmetric selection creates coherent drift, even with same marginals.
+    for n in (1,2,4,8):
+        moment=sum(F((2*sum(x==1 for x in z))**2,2**n) for z in product((-1,1),repeat=n))
+        require(moment==n*n+n,"non-symmetric post-selection control")
+    # BUDGET: four independent anti-coupled pairs, additionally selected with an
+    # independent fair coin. Conditional p_a=1/4, hence total B=1.
+    n=4;total=mart=drift=diag=F(0)
+    for z in product(product((-1,1),(0,1)),repeat=n):
+        prob=F(1,4**n);e=[2*x for x,u in z];w=[int(x==1 and u) for x,u in z]
+        selected=[a*b for a,b in zip(w,e)]
+        b=F(1,2);m=[s-b for s in selected]
+        total+=prob*sum(selected)**2;mart+=prob*sum(m)**2
+        drift+=prob*(n*b)**2;diag+=prob*sum(a*a for a in e)
+    require(diag==4*n and mart==3 and drift==4 and total==7,"conditional budget exact moments")
+    require(total<=4*diag and mart<=diag and drift<=diag,"conditional budget bound")
+    print("paired repair: exposed/future exact controls; 64 common-prefix pair rows; coherent drift n²+n; finite conditional budget")
+
+
+def sector_density_comparison_control():
+    # Exact shared sample space and fixed coordinate partitions; not a Wilson gap test.
+    states=list(product((0,1),repeat=3))
+    raw={x:F(1+sum(x)) for x in states}
+    tilt={x:F(1+x[0]+2*x[1]) for x in states}
+    z=sum(raw.values());z2=sum(raw[x]*tilt[x] for x in states)
+    mu={x:raw[x]/z for x in states};nu={x:raw[x]*tilt[x]/z2 for x in states}
+    ratios=[nu[x]/mu[x] for x in states];L,U=min(ratios),max(ratios)
+    def energy(law,f,seen):
+        g=defaultdict(lambda:[F(0),F(0)])
+        for x,w in law.items():
+            a=g[tuple(x[i] for i in seen)];a[0]+=w;a[1]+=w*f[x]
+        return sum(law[x]*f[x]**2 for x in states)-sum(b*b/a for a,b in g.values())
+    count=0
+    for values in product((-1,0,1),repeat=len(states)):
+        if len(set(values))==1:continue
+        f=dict(zip(states,values));v=energy(mu,f,());v2=energy(nu,f,())
+        require(L*v<=v2<=U*v,"variance density comparison")
+        E=E2=F(0)
+        for seen in ((0,),(1,),(2,),(0,1)):
+            a,b=energy(mu,f,seen),energy(nu,f,seen)
+            require(L*a<=b<=U*a,"conditional projection density comparison")
+            E+=a;E2+=b
+        require(L/U*E/v<=E2/v2<=U/L*E/v,"Rayleigh quotient density comparison")
+        count+=1
+    print(f"sector density comparison: {count} exact nonconstant tests; projection minima and quotient bounds")
+
+
 if __name__=="__main__":
     translated_cell_controls()
     balanced_repair_cover()
     conditional_product_control()
     projection_and_rare_bottleneck()
+    exposure_and_selected_pair_controls()
+    sector_density_comparison_control()
