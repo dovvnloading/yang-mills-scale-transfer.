@@ -48,3 +48,5 @@ Code and formalizations are licensed under Apache 2.0 (see LICENSE).
 ## Contribution attribution
 
 For substantive Codex-assisted commits, include the GitHub co-author trailer `Co-authored-by: Codex <codex@openai.com>`; preserve it when squashing the corresponding pull request. Credit actual contributions only. This does not confer repository access or imply independent mathematical review.
+
+The live [proof closure program](research/PROOF_PROGRAM.md) and [obligation ledger](research/proof-obligations.json) distinguish analytic candidates from formally closed results. The ledger checks metadata consistency, not mathematical truth.

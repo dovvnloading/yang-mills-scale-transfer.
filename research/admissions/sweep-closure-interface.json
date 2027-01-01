@@ -1,0 +1,43 @@
+{
+  "id": "sweep-closure-interface",
+  "status": "review_ready",
+  "kind": "necessary_integration",
+  "paths": [
+    "research/sweep-closure-interface.md",
+    "research/check-sweep-closure-interface.py",
+    "research/PROOF_PROGRAM.md",
+    "research/proof-obligations.json"
+  ],
+  "artifact_sha256": {
+    "research/sweep-closure-interface.md": "715c39678f506e9b0c8591e6300a1392c0c615c0814eedf962dde6fbef3d6496",
+    "research/check-sweep-closure-interface.py": "b3bd071bed22c0ec5708c037d2f7c909587f367132ab2c5ee9e161ee1853f931",
+    "research/PROOF_PROGRAM.md": "f4c40f96e3f1ecd175056d569bcd62e2343e56da958ba7ab0533fa077b68e047",
+    "research/proof-obligations.json": "02281577ae9e7296a5ffb94c81c65d4b9f7161a305fe9d922bc002fd9d5b287a"
+  },
+  "target": "Specify a fixed-length colored shifted block sweep of the actual normalized canonical Wilson cube heat-bath form and a concrete all-L² dissipative comparison through which conditional annular transport and its weighted exceptions could close F. Track all remaining theorem obligations, formalization dependencies and stop conditions; do not replace the real law with a symbolic surrogate.",
+  "existing_repo_check": "The current one PR has an analytic annular transport bound and weighted overspoiled-band defect under explicit local assumptions. It has no L² comparison joining them; nonlinear-fibre section 3 gives a restricted tensorization only. Existing Lean modules establish finite geometry and arithmetic, not measure-theoretic F.",
+  "prior_art": [
+    {
+      "url": "https://arxiv.org/abs/1410.5688",
+      "locator": "Gao, Quantum union bounds for sequential projective measurements, Theorem 1",
+      "known": "Sequential orthogonal projection loss is bounded by four times the summed individual projection losses; the Hilbert-space argument is standard.",
+      "delta": "Use this existing comparison rather than assert a new projection theorem. Instantiate it on a fixed number of shifted, noninteracting canonical fibre heat-bath layers; prove the normalized translated cube energy comparison and specify the exact exceptional dissipation interface."
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=62",
+      "locator": "Bhattacharjee et al. v7, Theorem 114 and Remark 123",
+      "known": "The abstract split is implied by separate fibre, exterior and collective bounds. Uniform weak coupling inputs and recursively blocked law remain open.",
+      "delta": "The sole active mathematical target is F in the actual unrestricted canonical fibre, not the abstract split. Explicitly identify its two open requirements: weighted sweep dissipation and arbitrary coarse sectors."
+    },
+    {
+      "url": "https://arxiv.org/abs/math/0610188",
+      "locator": "Hayes/Vigoda, Coupling with the stationary distribution, main warm-start conditions",
+      "known": "High-probability distance decrease can yield mixing under additional warm-start hypotheses. Typical-state contraction is not automatically an unrestricted L² spectral gap.",
+      "delta": "Use as a warning and possible technique, not a substitute for the required all-functions contraction. The comparison must charge exceptional paths to actual Dirichlet dissipation."
+    }
+  ],
+  "advance": "Provides a candidate operational target that absorbs a weighted energy error into F without adding a factor of N/m, plus an explicit dependency graph for actual Lean formalization. The auxiliary operator is not claimed to contract yet. Exact 16-offset balanced covering gives fixed auxiliary layout coverage for local repairs; orthogonal layer residuals identify a volume-independent place to charge exceptional errors, while explicitly leaving the LOCAL-ERROR estimate unproved.",
+  "falsification": "Reject if same-color blocks interact, if translated partition averaging incurs an ambient-volume loss, if the sweep comparison depends on the number of lattice blocks, if rare states are excluded instead of charged, or if a kernel-checked claim is merely an implication with the desired result assumed.",
+  "validation": "70 exact shifted cell phases, 252 separated pairs, normalized factor <=16; 63,490 balanced repair-cover seed/width cases; four exact product conditional slices, union tensorization and orthogonal cell residual identity; sequential noncommuting projection check and rare-state Rayleigh quotient 1/9900. Ledger DAG consistency and negative cases for unresolved closure and cycle pass. Source-checked Mathlib v4.37.0 tagged conditional expectation and kernel APIs. No new Lean theorem or closure claim.",
+  "limitations": "The proposed sweep contraction is open, as is extension across rough coarse sectors. Mathlib dependency is a planned isolated validation step, not yet admitted to the required gate. No new general projection theorem, Lean proof of F, or continuum conclusion is claimed. Deterministic repair coverage does not establish time ordering, bounded exceptional charge, LOCAL-ERROR, or actual sweep contraction. All 16 ledger obligations remain unclosed."
+}
