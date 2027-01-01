@@ -1,0 +1,33 @@
+{
+  "id": "diagonal-physical-transfer",
+  "status": "review_ready",
+  "kind": "necessary_integration",
+  "paths": [
+    "research/diagonal-physical-transfer.md",
+    "research/check-diagonal-physical-transfer.py"
+  ],
+  "artifact_sha256": {
+    "research/diagonal-physical-transfer.md": "834a411284ddbdbc8c825467fcce9caf116e2fdd37046e04f9882e952964d5b7",
+    "research/check-diagonal-physical-transfer.py": "a0d2efbdc0122254747b49990ca9299c5fb5425de140c6e9630de3d15602eb83"
+  },
+  "target": "Conditional alternative to fixed-cutoff infinite-volume transfer: on a selected simultaneous cutoff/volume diagonal, prove intermediate actual straight-path marginal BP via known density smoothing, and direct finite-torus raw BP-to-physical covariance via colored local conditional projections and the published detectability lemma, with L2 prefactor independent of support size. Establish that a single raw-to-length-b jump with b of order k^2 and merely uniform positive split constants suffices, if a compatible continuum OS-dense local approximation family exists.",
+  "existing_repo_check": "The roadmap requires all deep effective-law transfer and uniform terminal BP on unbounded tori; recent deep-X and latent-product work does not resolve the global posterior defect. No current repo argument connects a single selected-torus raw BP to continuum spectral support directly.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7",
+      "locator": "v7 Theorem 64/66, Theorem 101, Corollary 166 and discussion immediately following, Theorem 161, Proposition 669",
+      "known": "Finite-volume coarsest smoothing, conditional upward transfer and spectral criterion; authors explicitly suggest simultaneous cutoff/volume removal after Corollary 166 but leave replacement continuum link open.",
+      "delta": "Use the known smoothing at an intermediate b on the selected diagonal, not on all tori. Replace fixed-cutoff infinite-volume transfer-matrix step by support-size-free local covariance estimate on actual raw tori and spectral support of specified continuum limit."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1602.01210",
+      "locator": "Anshu–Arad–Vidick Lemma 2, Corollary 3 and Section IV",
+      "known": "Detectability lemma for a finite family of orthogonal projections with bounded noncommutation, and polynomial acceleration of the resulting approximate ground-state operator.",
+      "delta": "Use known projection contraction and polynomial idea on actual gauge-invariant heat-bath subspace. Derive bounded-degree strict classical support propagation and conditional covariance identity, with proper normalized raw BP and diagonal limiting assumptions."
+    }
+  ],
+  "advance": "Removes deep collective and fixed-cutoff uniform terminal BP requirements for one explicitly conditional route. Reduces remaining transfer to either O(log k) shallow steps or a single direct raw-to-intermediate split with uniformly positive coefficients, not near-unit products.",
+  "falsification": "Reject if projection layers interact via a shared Wilson plaquette, support can propagate within a layer, normalized all-origin domination fails, finite-time torus wrap changes the limit, or covariance prefactor diverges with cutoff. Explicitly require OS-dense family and compatible nontrivial continuum, not one loop or lattice spectrum claim.",
+  "validation": "50832 exact containment corners; 80154 periodic separated offsets; 5616 neighbor offsets, adverse mod-two coloring; 756 rational Chebyshev interval controls and normalization rejection; correlated binary Gibbs exact pairing and collar identity, nonlocal update negative; 15 exact dyadic matched-width and cutoff-volume arithmetic checks. Local Lean build 23 jobs passed. Analytic statements are not kernel formalized.",
+  "limitations": "Only conditional on selected-torus raw BP (direct split or shallow transfers unproved) and a compatible nontrivial continuum with the stated local approximants. Does not prove infinite-volume BP at fixed cutoff, finite-torus physical Hamiltonian gap, existence, all limits, other groups, or full mass gap."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "spacetime-curvature-score",
+  "status": "review_ready",
+  "kind": "new_estimate",
+  "paths": [
+    "research/spacetime-curvature-score.md",
+    "research/check-spacetime-curvature-score.py"
+  ],
+  "artifact_sha256": {
+    "research/spacetime-curvature-score.md": "49c6e121fc9ee7db7ab49353822207f20ce385c36ea1f5144ad6804970786f07",
+    "research/check-spacetime-curvature-score.py": "23fcf10acdfa4ea44417a2f47c2bc5ef7b28f99ce8701ef79729f098b2e037b9"
+  },
+  "target": "On the same actual isotropic Wilson tori and good weak-coupling windows as curvature-score-relaxation, extend positive normalized W energy from L time-profile scalar-score directions to a subspace of dimension at least L^4/64 by symmetrizing the scalar on all faces of a four-dimensional unit cell. Use arbitrary signed spacetime profiles with spatial momenta strictly within the parity-sampling band, all temporal momenta, then project to W and center against dense H. No change to the Wilson law or coupling window.",
+  "existing_repo_check": "curvature-score-relaxation bounds time profiles of total scalar action; one-orientation variance cannot be bounded from total susceptibility by PSD alone. The intended cell scalar must be reflection-symmetric in each axis simultaneously. Dense W conditional projection and previous one-link covariance and deficit estimates are reused.",
+  "prior_art": [
+    {
+      "url": "https://bib-pubdb1.desy.de/record/396349/files/7611148.pdf",
+      "locator": "Luscher DESY 76/54 sections IIB-IIC, Propositions 1-2 (CMP 54, 1977)",
+      "known": "Positive self-adjoint Wilson transfer operator and trace construction.",
+      "delta": "Simultaneously step-symmetric hypercube score allows the same scalar covariance to squeeze each of four momentum coordinates to zero via complex-adjoint insertions, rather than using only time profiles or separate anisotropic susceptibilities."
+    },
+    {
+      "url": "https://github.com/dovvnloading/yang-mills-scale-transfer./blob/6685929b44d8515db49aaa3dbcfa856acc7d7554/research/curvature-score-relaxation.md",
+      "locator": "Sections 1-4, isotropic weak-coupling windows and W temporal score",
+      "known": "Extensive scalar susceptibility on a positive-measure subset, conditional safe temporal-link variance for time profiles, and dense-centered projection.",
+      "delta": "Use the same susceptibility, not an unproved orientation inequality or new anisotropic law. Handle arbitrary signed spatial variation through exact band-limited parity sampling of weighted staples, and actual deficit errors."
+    },
+    {
+      "url": "https://github.com/dovvnloading/yang-mills-scale-transfer./blob/47b65dbd3449f849f7fc4a72b75d325327ae3eb8/research/conditional-variance.md",
+      "locator": "Sections 1-3, uniform covariance eigenvalue lower bound",
+      "known": "Uniform SU(2) one-link covariance floor with asymptotic infimum times beta squared at least 1/24.",
+      "delta": "Apply it to signed, nonparallel weighted staple vectors at independent odd-transverse links, not just the common temporal action coefficient."
+    }
+  ],
+  "advance": "Volume-dimensional positive block energy bound inside the actual curvature-bearing W residual, on the same isotropic good windows. No assumption about absolute covariance or separate orientation susceptibility. Full nonlinear W gap, cross terms and prescribed beta remain open.",
+  "falsification": "Check cell-face ownership and reflection in each axis, complex adjoint insertion, finite cyclic trace and true coincident-step variance; verify exact parity sample norm, reject Nyquist aliases, signed weighted-staple error and no incident I links; check all volume factors in dense projection. No claim a positive transfer gap is established.",
+  "validation": "L=8,12,16: 90,368 cells, 361,472 exact all-axis face-reflection checks, 542,208 faces (four owners each), 11,296 safe temporal links and 50,176 normalized block hits; signed coefficient sums and absent I incidence checked. 5,360 exact sampling pairs including Nyquist and orientation cancellation adverse; 432 exact complex cyclic/profile comparisons with transpose-versus-adjoint adverse. Handwritten conditional-law argument, not formal measure verification. Local Lean build passed (23 jobs).",
+  "limitations": "Handwritten actual-law candidate; restricted linear scalar subspace, selected coupling windows. Not a full W gap or physical mass gap and not formal measure verification."
+}

@@ -46,3 +46,17 @@ The existing Actions workflow separately runs the three deliberate invalid-proof
 4. Address the independent coarse-start hypothesis, continuum construction and physical spectral interpretation.
 
 The prior unbuffered leakage witness may motivate the buffered alternative; it is not a counterexample to every scale transfer.
+
+## Active milestone — restricted nonlinear collective response
+
+See [roadmap](ROADMAP.md) and the [admitted candidate](restricted-buffered-collective.md): a direct exterior posterior-score estimate for a common restricted chart, deriving an all-L² collective response with collar overlap. The conditional identities and finite geometric fixtures are checked, but the general analytic argument is a research draft. The restricted law is not the unrestricted or iterated Wilson law. Prior-art checks and one-active-PR workflow are required by [research policy](RESEARCH_POLICY.md).
+
+Same-PR review refinement: §6 of the admitted note derives a local defective X estimate on the full fresh Wilson law, with the calm window limited to a two-tail padding and the distant exterior unrestricted. Exact chart-label and normalization controls are recorded. The local weighted defect and collective chart-interface terms are not absorbed; this does not settle unrestricted X or D.
+
+The same review applies the already-known cap estimate to the padded local window: the selected single scaled product box is eventually too rare on the illustrative doubling-scale trajectories. This is a stop condition for that box, not an obstruction to every chart decomposition or physical theory.
+
+Same-PR step 2 refinement: [clean-collar block coupling](clean-collar-block-coupling.md) supplies a candidate unrestricted updated-block transport estimate under a clean frozen collar and local coarse-curvature budget, from clipped reset growth and conditional joint coupling. It meets the one-link erasure budget on sufficiently large moderate polylogarithmic cubes. Neither rough-collar coupling nor the actual large-cube normalization is closed.
+
+Same-PR follow-through: §§5–6 of clean-collar block coupling replace the whole-block union correction by successive locally eligible Markov separators with skipped rough bands, even at widths with log(m+1)≤β^p. A separate weighted penalty controls overspoiled annuli on a locally coarse-good sector via disjoint update neighborhoods. The remaining F proof must combine the deterministic coupling and weighted exceptional penalty in an all-L² comparison and cover rough coarse configurations.
+
+**Closure scaffold:** [the proof program](PROOF_PROGRAM.md) maps every required theorem and formalization dependency. [Sweep comparison](sweep-closure-interface.md) derives a normalized energy adapter and a deterministic balanced repair-cover geometry using known projection/conditional product results; the LOCAL-ERROR/SWEEP inequality and rough-coarse extension are open. The actual Mathlib proof layer is planned, not installed; all existing six-kernel checks remain unchanged.

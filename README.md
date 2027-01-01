@@ -4,6 +4,10 @@ Research infrastructure for rigorous multiscale investigations of the four-dimen
 
 [Research status and verification boundaries](research/STATUS.md) distinguishes finite Lean proofs, exact executable certificates, numerical diagnostics, and unformalized analytic research. The latter remain explicitly research drafts even when archived on `main`.
 
+## Research admission
+
+Read [AGENTS.md](AGENTS.md), [research policy](research/RESEARCH_POLICY.md), the [prior-art map](research/PRIOR_ART.md), and [roadmap](research/ROADMAP.md) before deriving new mathematical results. New research artifacts require a fresh admission record mapped to their exact contents, with the intended contribution and limitations described. CI enforces record coverage, not novelty itself.
+
 ## Proof acceptance policy
 
 - Lean is pinned to a released toolchain. `lake check --paranoid` builds, exports and independently rechecks the library through the bundled kernels, accepting only the standard Lean axioms.
@@ -44,3 +48,5 @@ Code and formalizations are licensed under Apache 2.0 (see LICENSE).
 ## Contribution attribution
 
 For substantive Codex-assisted commits, include the GitHub co-author trailer `Co-authored-by: Codex <codex@openai.com>`; preserve it when squashing the corresponding pull request. Credit actual contributions only. This does not confer repository access or imply independent mathematical review.
+
+The live [proof closure program](research/PROOF_PROGRAM.md) and [obligation ledger](research/proof-obligations.json) distinguish analytic candidates from formally closed results. The ledger checks metadata consistency, not mathematical truth.

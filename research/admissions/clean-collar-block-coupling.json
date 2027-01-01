@@ -1,0 +1,45 @@
+{
+  "id": "clean-collar-block-coupling",
+  "status": "review_ready",
+  "kind": "necessary_integration",
+  "paths": [
+    "research/clean-collar-block-coupling.md",
+    "research/check-clean-collar-block-coupling.py"
+  ],
+  "artifact_sha256": {
+    "research/clean-collar-block-coupling.md": "5f0517f3f060838dfb6c32cbe329dc4561a576473601adad19b3ac784e730242",
+    "research/check-clean-collar-block-coupling.py": "39679feda04784a9294bd9b6603e105d2cf0f4324ec89c167d66728030d6777a"
+  },
+  "target": "For full fresh canonical SU(2) Wilson conditional updates on cube blocks and arbitrary perforated subsets, at fixed V and sufficiently clean local frozen collar and small local reference curvature budgets, establish expected Hamming influence O((1+log beta)^4) plus a vanishing full-block truncation error for two exteriors differing in one free link, independent of ambient volume. Derive the quantitative acceptance budget for the actual overlapping cube heat-bath form F. Follow-up: avoid the full-block union correction at exponentially growing widths using successive locally screened annuli; allow ineligible rough annuli to be skipped while establishing a quantitative joint transport cost on the actual block. Derive a weighted conditional energy penalty for too many spoiled annuli when all their local coarse-curvature budgets hold, using disjoint deterministic dirty-witness update bands rather than assuming independent defects.",
+  "existing_repo_check": "Adaptive-defect sections 1–4 prove arbitrary-boundary excess tails for interior seeds with a full growth neighborhood; section 6 proves total variation for one protected central set. They do not control full-block transport or seeds immediately at the block boundary. Nonlinear-fibre sections 4 and 6 supply the local chart covariance on arbitrary slices; restricted-buffered-collective supplies the mixed-score method, but neither couples the full unrestricted block.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=270",
+      "locator": "Bhattacharjee et al. v7, Theorems 483/485, Lemma 489, and Section IX and XIII",
+      "known": "Good-window and mixed log-kernel derivative decay, label kernels, and block Dobrushin–Shlosman motivation are already established or discussed in this work.",
+      "delta": "Reuse this method and the existing canonical local Hessian. Target the full-block one-link Hamming transport with clipped reset growth under a precise clean collar and a beta-dependent chart large enough for conditional mass. No novelty claim for the general covariance or mixing criteria."
+    },
+    {
+      "url": "https://web.stanford.edu/~montanar/TEACHING/Stat375/papers/weitz1.pdf",
+      "locator": "Weitz, Combinatorial criteria for uniqueness of Gibbs measures, Theorem 2.7 and Sections 3.4, 4.2",
+      "known": "Block influence criteria compare the effect of one site on whole-block updates with the weight of updates erasing the initial disagreement. Coupled update and path-coupling mechanisms are standard.",
+      "delta": "Use the established criterion, not a new mixing theorem. Supply the concrete Wilson-fibre transport estimate for the named conditionally clean blocks; distinguish it from the missing supremum over arbitrary collars."
+    },
+    {
+      "url": "https://arxiv.org/abs/math/0701886",
+      "locator": "Ollivier, Ricci curvature of Markov chains on metric spaces, Wasserstein contraction framework",
+      "known": "Continuous transportation contraction provides an alternative to measuring exact Hamming disagreements. It requires a uniform estimate in the chosen metric.",
+      "delta": "The fixed-width Gaussian control distinguishes the metrics. We do not claim a chordal contraction from absolute TV truncation error; the present clean-collar candidate uses growing-block Hamming coupling."
+    },
+    {
+      "url": "https://projecteuclid.org/journals/annals-of-probability/volume-22/issue-2/Disagreement-Percolation-in-the-Study-of-Markov-Fields/10.1214/aop/1176988728.pdf",
+      "locator": "van den Berg and Maes, Disagreement Percolation in the Study of Markov Fields, section 1 and Markov-field coupling framework",
+      "known": "Disagreement cluster couplings use conditional independence after a common separating boundary; this general screening principle is not new.",
+      "delta": "Prove a uniform conditional joint TV bound for each eligible annular separator of the actual fresh Wilson fibre via existing local mixed-score and clipped reset estimates. Bound whole-block disagreement by the first successful separator, and allow skipped dirty annuli without a full-block chart restriction."
+    }
+  ],
+  "advance": "Remove the restriction on updated fine variables from a full-block one-boundary-link influence estimate on clean collared blocks. Replace a central-TV argument whose strip cost is too large with a dimension-four polylogarithmic Hamming transport cost. Identify the precise remaining rough-collar obstruction to F. Sequential eligible separator coupling eliminates the full-block union error on widths with log(m+1)≤β^p and at least K eligible candidates, even with skipped rough bands. Conditional rarity of too many dirty bands converts to a weighted penalty in the actual cube energy on a coarse-good neighborhood; it is not yet an L² spectral-gap comparison. Correct the coarse-budget implication: J_d=2400k(s) need not dominate J=4800k(a), so require both neighborhoods or their maximum explicitly.",
+  "falsification": "Reject if a clipped reset fails at a boundary because fixed exterior deviations are omitted; if arbitrary common revealed pins can invalidate the conditional Hessian; if coupling individual marginals is mistaken for joint coupling; if a chart truncation error is multiplied by ambient volume rather than updated volume, or if the block influence budget is asserted for rough collars. Reject if successive annular TV estimates condition on prior rough pins within the new local growth window, if agreement on a separator does not disconnect the plaquette interactions, if the failure bound is not uniform in previous histories, or if the number of skipped annuli is assumed small based on rarity alone. For the weighted penalty, disjoint enlarged witness update neighborhoods, not just separator sites, are essential; reject any independence assumption or assertion that weighted rarity alone proves spectral gap. Reject inference of the clipped coarse budget from the smaller threshold alone.",
+  "validation": "Exact 8,348 clipped support rows (7,802 frozen) and nonzero clean exterior rational Wilson reset gain 12000008/1000001; dirty boundary reset gain −12. Six exact growth arithmetic cases. Exact conditional joint coupling counterexample: zero separate marginal TVs but cost one; both joint laws preserved. Five rational Gaussian row solves give positive shifts and absolute sum ≤1/3. Analytic estimates remain handwritten and prior general machinery is reused. Annular extension: 526,412 exact plaquette rows for Markov separators, 162 prior-pin band controls, exact sequential history-dependent failure with five eligible attempts and four skipped rings, 378 disjoint periodic witness rows and rational correlated conditional product and rare-concentrated-test inequality. New radius guard in check-repaired-palindrome.py uses a smaller dyadic threshold with shorter unclipped growth radius, exposing the invalid previous implication.",
+  "limitations": "The direct clean-collar block estimate is improved by eligible sequential annuli and supports log(m+1)≤β^p. Sparse skipped annuli are allowed with a quantitative cost; arbitrary collars still need a weighted L² comparison to combine deterministic transport with the overspoiled-band penalty. Coarse-good premises remain; no uniform full F, X, D, recursively blocked-law results, new Lean theorem or physical mass-gap proof. Analytic claims need review."
+}

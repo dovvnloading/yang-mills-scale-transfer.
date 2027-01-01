@@ -1,0 +1,33 @@
+{
+  "id": "joint-frustrated-sector-charge",
+  "status": "review_ready",
+  "kind": "new_estimate",
+  "paths": [
+    "research/joint-frustrated-sector-charge.md",
+    "research/check-joint-frustrated-sector-charge.py"
+  ],
+  "artifact_sha256": {
+    "research/joint-frustrated-sector-charge.md": "685cfafe047808cc498522753425f738553d3c6fa52e6023df539d724fae9b36",
+    "research/check-joint-frustrated-sector-charge.py": "3d979181b1b9f6d8140a917a662bb99450b1203b8d567ee2cb90de6626a5e04b"
+  },
+  "target": "On the actual fresh raw SU(2) Wilson law and its straight coarse pushforward, let E be the conjunction of all coarse 12 plaquette caps of chordal radius r=log(2)/(12 beta) around -I, containing the previous orientation-obstruction localization. Prove uniform fine and coarse exterior conditional cap probability q^K via disjoint raw perimeters. Derive actual fine/coarse split on tests supported on E with near-unit constants, and glue the complement with a non-extensive small cross energy loss: conditional support of E requires every exterior witness, and each complement state has a violated perimeter that only O(m^4) cubes can touch. No new gap for fixed-V fibres is sought. Complement split and recursively induced laws remain open. Extend the same narrow-cap sector charge to every actual straight-path pushforward, including width m=4,n=2, by original raw path ownership. Obtain a length-independent summable gluing loss under physical width tuning, and an explicit BP induction conditional on the remaining complement estimate. No uniform complement estimate is assumed.",
+  "existing_repo_check": "Orientation obstruction yields small physical fibre form because V is held fixed; it never bounds the joint fine Dirichlet form that changes V. Adaptive-defect gives weighted excess under fixed V and coarse allowance, not a split that charges the obstructing sector. Coarse-cap obstruction gives a lower violation count, not this conditional upper cap bound or cross-term support.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=62",
+      "locator": "Theorem 114, F/X/D and split; Corollary 74 proof, p.43, Appendix K Theorem 682; Corollary 102 (physical widths), Lemma 128 (composition), Theorems 160–161 (single-link smoothing)",
+      "known": "The actual raw one-link SU(2) conditional law is von Mises–Fisher; a fibre gap plus information and almost-orthogonality are sufficient, not necessary, for the integrated split.",
+      "delta": "Use the exact one-link density for anti-concentration in a conjunction of central caps, then pay the rare frozen-sector obstruction using actual joint updates with near-unit localized split coefficients and volume-free gluing. Reuse composition and single-link smoothing; prove that the sector charge, unlike the uniform complement split, survives every actual marginal by conditioning on a raw link owned by the updated stage path."
+    },
+    {
+      "url": "https://randall.math.gatech.edu/r-factor.pdf",
+      "locator": "Madras and Randall, State Decomposition Theorem 1.1 and Section 4",
+      "known": "State decomposition combines restriction and projection chain gap estimates, requiring overlap/projection control.",
+      "delta": "Do not invoke a generic gap-decomposition theorem as progress. Our actual cap-conjunction property yields a local exterior-support bound for P_C f_E and cross terms against the complement without counting the number of all cubes. Both fine and coarse projection energies have controlled cross terms."
+    }
+  ],
+  "advance": "The exact sector that refuted sector-uniform short-width F can be handled in a genuine alternative joint split, including cross terms with arbitrary complement-supported tests, so no blanket removal of the rough sector is required. The same localized sector cost is inherited at every actual straight-path marginal, with no fresh Wilson premise, and has uniform O(beta^(-3/4)) unabsorbed total cost. A conditional BP induction explicitly separates complement/start margin from the charge.",
+  "falsification": "Reject if conditioning on coarse exterior fixes the chosen raw witness, disjoint witness iteration assumes independence, cap around a point is confused with the entire large-curvature set, or cross-term support counts all cubes rather than those touching a violated witness. Check normalized fine/coarse volume factors and adverse high-concentration cap fixtures. Reject path collisions, exterior dependence on a marked raw link, wrong blocking direction or smallest-width packing, and any claim that summability of additive losses alone implies a positive BP bound without a complement/start margin.",
+  "validation": "Exact periodic geometry: 422,656 disjoint fine perimeter witnesses across 1,536 cubes; 181,248 disjoint coarse witnesses across 1,024 cubes with exclusive raw path ownership; 195,345 violated-witness origin memberships. Exact rational quaternion cap-isometry check on 192 signed perimeter positions and six negative raw staples with other perimeter edges positive, rational cap constant. Correlated finite model: 165 exact joint projection/LOCAL-SPLIT and JOINT implication controls, 165 active/inactive local conjunction checks, conditional q_f=q_c=1/21 without independence, deliberate parity-overlap failure. These test the geometry/algebra, not the analytic Wilson inequalities, which are handwritten. New exact controls: 2,592 periodic cube/depth packs including m=4/n=2, 1,924,560 raw ownership rows, 64,152 witness mark/composition controls, 72 BP coefficient checks and outside-mark negative. Prefix recurrence and geometric sum checked rationally.",
+  "limitations": "Scoped cap conjunction only, not all rough configurations. Actual tower cap gluing has summable loss but complement H-SPLIT and uniform terminal BP/product margin remain open. Known single-link smoothing is cited, not re-proved. No full F, split, physical mass gap or new Lean theorem."
+}

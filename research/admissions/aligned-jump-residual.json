@@ -1,0 +1,33 @@
+{
+  "id": "aligned-jump-residual",
+  "status": "review_ready",
+  "kind": "new_estimate",
+  "paths": [
+    "research/aligned-jump-residual.md",
+    "research/check-aligned-jump-residual.py"
+  ],
+  "artifact_sha256": {
+    "research/aligned-jump-residual.md": "3609e910ffce79b8b361feb55c5d6b70c7790926c7e3b02609152669347214c1",
+    "research/check-aligned-jump-residual.py": "3988a245d1eae4f0a4df6d728932e226fec3059505d2b3afa09ddd09d4d4f8fd"
+  },
+  "target": "On the selected simultaneous cutoff/volume diagonal, for a direct raw-to-b(k) straight-path map, pay the entire coarse term and collective cross term by actual aligned raw cube updates. Show a uniform aligned raw energy bound on the coarse-centered subspace suffices for the physical JUMP, with no fixed-V fibre condition. Identify the residual off-path W marginal as a finite-range law and compare its actual block BP to raw BP using exact conditional elimination of path interiors and a one-cell buffer.",
+  "existing_repo_check": "Diagonal criterion reduces transfer to JUMP; deep X and latent estimates concern input that is already a deep marginal and do not handle the raw-to-long-path jump. Earlier narrow/rough-sector terms and fixed-V obstruction are not a proof for freely changing V. The target is complete coarse and aggregate-response removal on selected tori, not all-tori D.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7",
+      "locator": "v7 Theorem 114, Lemma 163, Theorem 160, Corollary 166 and discussion, Theorem 164",
+      "known": "F/X/D sufficient abstract split, product conditional path interiors, local smoothing, bounded-volume coarse BP, and unresolved collective covariance.",
+      "delta": "Use raw aligned b-cell updates to avoid partial paths. On the actual chosen diagonal, full interior path density and volume count give negligible collective cross term directly against ordinary raw energy of coarse-centered tests, not a fixed-V gap. Identify exact residual local off-path marginal and its relation to raw block BP with enlarged updates."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1508.06025",
+      "locator": "Polyanskiy–Wu Theorem 1 and Eq. (9)",
+      "known": "Chi-square contraction and conditional expectation operator bound.",
+      "delta": "Apply known bridge to actual full length-b product densities with real raw exterior; do not claim a new generic contraction theorem."
+    }
+  ],
+  "advance": "Discharge coarse information and collective cross response for the selected-diagonal direct jump, leaving one explicit centered raw residual bound. Show exactly why coarse Haar smoothing cannot pay the off-path marginal, and give a local sufficient/necessary comparison with its block gap.",
+  "falsification": "Reject partial path updates hidden in exterior, incorrect normalization of b-grid cube counts, global volume penalty not paid on selected sequence, identification of W as independent of V without density estimate, or assuming W marginal BP. Verify exact conditional factorization and variance comparison with all remaining path-interior coordinates held fixed.",
+  "validation": "6192 exact raw path tails, 2304 GRID inclusion corners, 237456 interior staple rows and 5424 enlarged-cover corners with partial-path rejection; 128 exact dependent-law conditional elimination fixtures and omitted affected-interior rejection; 256 exact aligned projection cross identities. Local Lean build 23 jobs passed. Conditional Gibbs estimates are handwritten, not kernel formalized.",
+  "limitations": "Conditional analytic result on selected SU(2) raw Wilson tori; residual W/block gap remains open. Does not prove full JUMP, uniform all-volume F/D, compatible continuum, or mass gap."
+}

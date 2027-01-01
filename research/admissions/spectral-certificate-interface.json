@@ -1,0 +1,39 @@
+{
+  "id": "spectral-certificate-interface",
+  "status": "review_ready",
+  "kind": "necessary_integration",
+  "paths": [
+    "research/spectral-certificate-interface.md",
+    "research/check-spectral-certificate-interface.py"
+  ],
+  "artifact_sha256": {
+    "research/spectral-certificate-interface.md": "0a9c877abee30859a12ed8cab297edaa54dc390d3a296b400762afdf323a8649",
+    "research/check-spectral-certificate-interface.py": "3e4596257c3b18d580e941100779918bb3005771868c4ea014839378f2d6629f"
+  },
+  "target": "For the actual fixed-V canonical SU(2) fibre and normalized translated cube Dirichlet form, derive an exact block-endpoint low-temperature indicator Rayleigh exponent, a finite-parameter entropy-aware bound, and a two-sided finite-label approximation of the entire L2 spectral gap with an explicit density error. Provide an exact rational variational certificate protocol for the true conditional law, not approximate trajectories or a center-only surrogate.",
+  "existing_repo_check": "Frustrated-center-sector gives true energy obstructions and local descents, but not a Rayleigh quotient. The sweep note gives bounded perturbation in V only. No existing bridge licenses a finite-dimensional spectral test on a discretized group as upper/lower evidence for the actual continuous conditional heat-bath gap.",
+  "prior_art": [
+    {
+      "url": "https://link.springer.com/article/10.1007/s10955-015-1334-6",
+      "locator": "Cirillo et al., Metastability for General Dynamics with Rare Transitions, section 2.2",
+      "known": "Communication heights for non-Metropolis dynamics include transition energy costs, not just maximal energy along a geometric path.",
+      "delta": "Compute actual continuous Wilson block heat-bath endpoint flow with shared exterior and its conditional minimum, yielding the precise indicator Rayleigh exponent and finite-volume prefactor. Not a new general metastability theorem."
+    },
+    {
+      "url": "https://randall.math.gatech.edu/r-factor.pdf",
+      "locator": "Madras and Randall, Markov Chain Decomposition for Convergence Rate Analysis, Theorem 1.1",
+      "known": "Partition decompositions relate mixing/gap to restriction and projection chains.",
+      "delta": "Use exact invariant label projection and product within-bin conditional law for piecewise constant Wilson density. The normalized cube gap equals the discrete label gap (not a product lower bound), with a two-sided density comparison to the actual continuous fibre."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1202.1510#page=23",
+      "locator": "Menz and Schlichting 2014, Theorem 3.2, Holley-Stroock perturbation",
+      "known": "Bounded density perturbation compares Poincare constants by the exponential oscillation factor.",
+      "delta": "Apply projection minima to both continuum and finite Haar-bin cube heat baths, with explicit Wilson chordal Lipschitz bound, so discrete spectral certificates have stated multiplicative uncertainty."
+    }
+  ],
+  "advance": "Moves rough-sector testing to a precisely certifiable quantity instead of evaluating an action Hessian or simulating unproven mixing. Need an actual size/coupling-uniform certificate or actual small-quotient sequence after this adapter. Explicit invariant staggered plaquette order parameter for V*: exact opposite period-expanded trial amplitudes, exact zero equilibrium mean by coarse translation, independent of pivot values, and a direct exterior-predictor normalized Rayleigh upper bound conditional on a structure-factor lower estimate.",
+  "falsification": "Reject if endpoint pairing changes frozen exterior, conditional normalizers are omitted, finite-bin law is mistaken for true Wilson, internal within-bin slow tests are omitted, or a fixed-N asymptotic is extrapolated to growing N/m without explicit entropy/mesh control.",
+  "validation": "Exact 4-label and 16-expanded-state rational PSD gap certificates at 1/2 with unequal within-bin masses, orthogonal internal residual energy; exact rare-basin endpoint-height controls at five temperatures, whole-cube control; an actual two-free-link frozen-exterior Wilson center-representative action check (11 incident plaquettes, energies 22,10,10,2), rational label-gap interval only, not full fibre. Exact rational staggered trial in frustrated-center checker confirms amplitude >12/25 per supercell and opposite sign under period shift. No equilibrium variance measurement. Exact even-anchor support check across 256 faces confirms no coarse pivot dependence of the invariant staggered test.",
+  "limitations": "Finite-parameter certificate interface, not an actual proof of the full spectral gap or its failure. Exact state space grows exponentially; no scalability claim. Upper witnesses are for the chosen test class; unrestricted canonical upper bounds alone need not refute an invariant-only statement. No new Lean theorem. The fixed-V staggered variance lower bound is genuinely open; existence of the two trial signs does not prove long-range order."
+}

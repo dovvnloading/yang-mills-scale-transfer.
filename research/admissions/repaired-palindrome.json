@@ -1,0 +1,51 @@
+{
+  "id": "repaired-palindrome",
+  "status": "review_ready",
+  "kind": "necessary_integration",
+  "paths": [
+    "research/repaired-palindrome.md",
+    "research/check-repaired-palindrome.py"
+  ],
+  "artifact_sha256": {
+    "research/repaired-palindrome.md": "0753f814e3aa9b80847b25804d5bfae53d744ce9593243ee7b14d873ef1c9b8a",
+    "research/check-repaired-palindrome.py": "451c3418faab387dcbe0f3f6b3d018b40ecccfc77d46aafeb0e8b35404cc1b72"
+  },
+  "target": "At fixed globally locally coarse-good V at large beta, prove a volume-uniform L2 variance inequality for the actual unrestricted canonical Wilson fine fibre, at translated cube sizes m >= 16b where log(beta)^6 <= b <= ceil(beta). Construct actual stationary palindromic heat baths; couple from arbitrary fine states rather than stationarity; lift the small repair/medium block comparison to normalized target cubes without a size ratio.",
+  "existing_repo_check": "Clean-collar and annular estimates bound transport only for eligible exterior configurations, and weighted dirty-band penalty has no all-L2 comparison. Sweep interface gives coverage but no overwrite control, paired repair only for common-prefix representations. This alternative uses a finite deterministic temporal cleanliness induction and genuine worst-case contraction of a reversible macro-kernel.",
+  "prior_art": [
+    {
+      "url": "https://web.stanford.edu/~montanar/TEACHING/Stat375/papers/weitz1.pdf",
+      "locator": "Weitz, Combinatorial criteria for uniqueness of Gibbs measures, Theorem 2.7, Section 3.4",
+      "known": "Block influence criteria and path coupling yield contraction of Gibbs updates under appropriate uniform influence estimates.",
+      "delta": "Use known path coupling, not a new generic criterion. The missing Wilson application is a reversible multi-update kernel that first cleans local fields from arbitrary fine-state inputs, prevents overwrite from undoing the cleaning, and confines the initially changed link in a small region before medium-cell updates."
+    },
+    {
+      "url": "https://arxiv.org/abs/1410.5688",
+      "locator": "Gao, Quantum union bounds for sequential projective measurements, Theorem 1",
+      "known": "Sequential projection norm loss bounded by four times the sum of the initial individual projection energies.",
+      "delta": "Apply known projection estimate to a palindromic actual Wilson kernel with medium/small layers, assigning independent auxiliary cells to a fixed set of target-width cover groups before applying monotonicity; no width-ratio loss."
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=270",
+      "locator": "Bhattacharjee et al. v7, Theorem 485, Lemma 489",
+      "known": "Restricted small-field charts admit spatial decay of covariance and mixed directional posterior scores.",
+      "delta": "Reuse these chart techniques and the repository's clipped reset estimates in a genuine stationary unrestricted macro-kernel; no novelty claim for the local analytic ingredients. Need a separate treatment of rough coarse V."
+    },
+    {
+      "url": "https://faculty.cc.gatech.edu/~vigoda/NonMarkovian.pdf",
+      "locator": "Hayes and Vigoda, A Non-Markovian Coupling for Randomly Sampling Colorings, §§5–6",
+      "known": "Burn-in giving local regularity followed by path coupling is established for coloring dynamics.",
+      "delta": "Here the fixed-depth Wilson heat-bath repair has a deterministic finite propagation cone and shrinking-ball conditional control from arbitrary states; the palindrome is positive reversible and its loss compared to the exact normalized cube form. Do not claim general novelty."
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=68",
+      "locator": "Bhattacharjee et al. v7, Theorem 118 and Remark 123",
+      "known": "The fibre variance inequality is proved for Wilson measures in the single-link influence regime 18c<1. Uniform weak coupling split remains open.",
+      "delta": "Candidate at large beta on globally locally coarse-good fixed sectors in the specific canonical straight-path fibre; not the strong coupling proof and not uniform over all coarse sectors."
+    }
+  ],
+  "advance": "Candidate all-L² contraction on the globally locally coarse-good regime: uniform conditional fine-field cleanliness after a finite independent-of-volume repair schedule even from arbitrary configurations; worst-case Hamming neighbor contraction of the reversible palindrome; non-extensive comparison from medium auxiliary cells to arbitrarily wide target normalized cube forms. If validated, F-LAYOUT and F-SWEEP have a scoped solution; F-COARSE remains.",
+  "falsification": "Fails if the small repair schedule allows arbitrary later frozen collars at the claimed protected seed; if pair marginals or reversibility fail; if any step uses a whole-lattice union bound, a large width factor, or stationarity-only path coupling; or if actual coarse data fail the explicit allowance.",
+  "validation": "Exact 6,375 temporal seed/shift cases, 12 separated pair cases, 144 final refreshes near boundaries; 19,548 cross-width containment cases, four bad-shift counts, 1,192 cluster erasure/order controls; 16-state correlated-ring exact heat-bath matrices and 3,855 indicator tests including nonreversible forward adverse control and group-energy comparison; product-sign negative controls; exact adverse clipped-vs-unclipped radius guard. These validate interface geometry and finite operator identities, not actual nonlinear Wilson analytic inputs or asymptotic gap. Source-level comparison to cited literature, no novelty assertion.",
+  "limitations": "Handwritten analytic candidate. Assumes the earlier local clipped-reset and nonlinear chart estimates, globally locally coarse-good V, asymptotic beta and m in the stated range. No Lean theorem or claim of full F."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "curvature-score-relaxation",
+  "status": "review_ready",
+  "kind": "new_estimate",
+  "paths": [
+    "research/curvature-score-relaxation.md",
+    "research/check-curvature-score-relaxation.py"
+  ],
+  "artifact_sha256": {
+    "research/curvature-score-relaxation.md": "ab1d72dd4c2e0e1889c25265e6ae6f015ec45021908ecd409b55b4efc5b8693c",
+    "research/check-curvature-score-relaxation.py": "c84f6d9c451c9427ec3ff3ad75a6f7cff7ab87dc8446929a4253887bb06df596"
+  },
+  "target": "In actual periodic SU(2) Wilson tori on the existing geometric diagonal, obtain a uniform normalized W block-energy lower bound for the entire L-dimensional time-smeared scalar action score sector projected to W and centered against dense H transport, at couplings in a quantified positive-measure subset of [B_k,2B_k] with B_k growing linearly in k. Do not presume prescribed physical tuning or a full W gap.",
+  "existing_repo_check": "PR #3 conditional-variance sections 1-2 establish the one-link spherical covariance bound; weak-variance-window section 2 establishes finite-volume partition sandwich. Dense transport leaves local curvature in its orthogonal complement and provides a conditional projection bound. No prior repository estimate establishes coercivity for all time profiles of projected total slice action on the actual W law.",
+  "prior_art": [
+    {
+      "url": "https://bib-pubdb1.desy.de/record/396349/files/7611148.pdf",
+      "locator": "Luscher DESY 76/54, sections IIB-IIC, Propositions 1-2; published CMP 54 (1977) 283\u2013292",
+      "known": "Positive self-adjoint Wilson transfer matrix and finite periodic trace construction.",
+      "delta": "Apply the positive operator to distinct-step derivatives with their half-spatial slice terms, obtaining a bound on arbitrary signed time profiles from the total energy susceptibility; not a claim of a physical transfer gap."
+    },
+    {
+      "url": "https://github.com/dovvnloading/yang-mills-scale-transfer./blob/47b65dbd3449f849f7fc4a72b75d325327ae3eb8/research/weak-variance-window.md",
+      "locator": "Section 2, arbitrary-side periodic/open gauge-fixed partition sandwich",
+      "known": "Exact upper and lower partition comparisons with a surface-count correction.",
+      "delta": "Reuse the partition ratio without the dyadic chessboard step, and derivative integration on a relative coupling interval to control the actual extensive scalar susceptibility on a positive-measure set."
+    },
+    {
+      "url": "https://github.com/dovvnloading/yang-mills-scale-transfer./blob/47b65dbd3449f849f7fc4a72b75d325327ae3eb8/research/conditional-variance.md",
+      "locator": "Sections 1-3, uniform spherical covariance lower bound and radial large-tilt asymptotic",
+      "known": "Pointwise one-link conditional variance lower bound and longitudinal asymptotic under actual Wilson law.",
+      "delta": "Use a positive-density set of independent temporal links entirely away from all removed I plaquettes, which couples to every signed time-profile scalar score and survives exact W integration."
+    }
+  ],
+  "advance": "A nonzero uniform Rayleigh lower bound for a growing-dimensional subspace of the actual curvature-bearing W complement; the full complement and the tuning remain open. A fixed small set of plaquettes or another transport estimate is not sufficient.",
+  "falsification": "Check symmetric half-spatial weight ownership in time-step insertions; correct finite-torus trace for adjacent steps; conditional independence of selected temporal links and no I-staple dependence; exact per-time count; actual coupling-window integration, not pointwise use of convexity; dense-projection removal with no volume loss. Non-positive transfer, asymmetric insertion or a narrow forced window are adverse controls.",
+  "validation": "Exact geometry on (L,b)=(8,4),(12,4),(16,8): 542,208 faces including signed half-slice weights and deleted-path exclusion, 3,844 safe links and 8,704 normalized block incidences. 648 independent direct finite periodic trace/profile comparisons, negative-eigenvalue and asymmetric-insertion adverse controls, 3 derivative-spike window controls. Actual measure derivation is handwritten; these tests do not establish a physical spectral gap. Local Lean build completed successfully (23 jobs); existing kernel library unchanged.",
+  "limitations": "Handwritten actual-measure candidate; finite controls not a formal theorem. Only the linear scalar score sector, selected coupling subset, no general arbitrary L2 curvature gap or compatible physical tuning."
+}

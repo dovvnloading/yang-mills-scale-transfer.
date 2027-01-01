@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "active": "F-COARSE",
+  "root": "PHYSICAL",
+  "states": [
+    "open",
+    "analytic_candidate",
+    "refuted",
+    "closed"
+  ],
+  "obligations": [
+    {
+      "id": "MATHLIB",
+      "title": "Pinned real-analysis toolchain",
+      "state": "open",
+      "kind": "infrastructure",
+      "depends_on": [],
+      "statement": "Build isolated Mathlib v4.37.0 probe through full unchanged paranoid gate before adding dependencies.",
+      "evidence": [
+        "research/PROOF_PROGRAM.md"
+      ],
+      "stop_condition": "Resolve resources; never bypass the gate."
+    },
+    {
+      "id": "LAW",
+      "title": "Real canonical conditional Wilson law",
+      "state": "analytic_candidate",
+      "kind": "proof",
+      "depends_on": [
+        "MATHLIB"
+      ],
+      "statement": "Measure-preserving Haar canonical coordinates, unrestricted Wilson density, fixed-V disintegration, exterior conditional projections in L², physical form nesting.",
+      "evidence": [
+        "research/buffered-transfer.md",
+        "research/nonlinear-fibre.md"
+      ],
+      "stop_condition": "A formal surrogate or assumed disintegration does not close LAW."
+    },
+    {
+      "id": "F-ANNULI",
+      "title": "Eligible-annulus joint transport",
+      "state": "analytic_candidate",
+      "kind": "proof",
+      "depends_on": [
+        "LAW"
+      ],
+      "statement": "Unrestricted updated block coupling on eligible separating annuli for log(m+1)≤β^p with history-uniform TV and cost O(L^4(1+b)^4).",
+      "evidence": [
+        "research/clean-collar-block-coupling.md"
+      ],
+      "stop_condition": "Reject invalid history conditioning, separator or unstated coarse/collar hypothesis."
+    },
+    {
+      "id": "F-DIRTY",
+      "title": "Weighted overspoiled-band penalty",
+      "state": "analytic_candidate",
+      "kind": "proof",
+      "depends_on": [
+        "LAW",
+        "F-ANNULI"
+      ],
+      "statement": "Under explicit local coarse-good V, bound concentrated test mass on overspoiled annuli by actual cube energy and small variance term using disjoint deterministic witness updates.",
+      "evidence": [
+        "research/clean-collar-block-coupling.md"
+      ],
+      "stop_condition": "No unconditional rarity or omitted overlap; arbitrary V remains."
+    },
+    {
+      "id": "F-COMPARE",
+      "title": "Normalized auxiliary sweep comparison",
+      "state": "analytic_candidate",
+      "kind": "proof",
+      "depends_on": [
+        "LAW"
+      ],
+      "statement": "Actual stationary shifted colored sweeps with t partitions satisfy D(f)=E(||f||²−||S f||²)≤64t Φ_m(f|V), independent of number of cells.",
+      "evidence": [
+        "research/sweep-closure-interface.md"
+      ],
+      "stop_condition": "Reject interacting same-color blocks or factor N/m."
+    },
+    {
+      "id": "F-COVER",
+      "title": "Deterministic balanced repair cover",
+      "state": "analytic_candidate",
+      "kind": "proof",
+      "depends_on": [
+        "F-COMPARE",
+        "F-DIRTY"
+      ],
+      "statement": "Sixteen shifted balanced partitions with uniform global offset cover each deterministic padded repair cube at a cell interior when 2a0<floor(floor(N/q)/2), with fixed layer count.",
+      "evidence": [
+        "research/sweep-closure-interface.md"
+      ],
+      "stop_condition": "Coverage is not temporal cleanliness or bounded overlap; reject using it as an L² contraction."
+    },
+    {
+      "id": "F-LAYOUT",
+      "title": "Deterministic repair/update layout",
+      "state": "analytic_candidate",
+      "kind": "proof",
+      "depends_on": [
+        "F-ANNULI",
+        "F-DIRTY",
+        "F-COMPARE",
+        "F-COVER"
+      ],
+      "statement": "Candidate finite shifted repair schedule maintains a shrinking local protected ball at increasing small-field thresholds under explicit globally local coarse curvature bounds; exact real color heat baths, arbitrary initial fine state, no whole-lattice union.",
+      "evidence": [
+        "research/sweep-closure-interface.md",
+        "research/PROOF_PROGRAM.md",
+        "research/repaired-palindrome.md"
+      ],
+      "stop_condition": "If repaired collar can be overwritten without control or overlap grows, change schedule."
+    },
+    {
+      "id": "F-SWEEP",
+      "title": "All-L² dissipative comparison",
+      "state": "analytic_candidate",
+      "kind": "proof",
+      "depends_on": [
+        "F-LAYOUT"
+      ],
+      "statement": "Candidate reversible worst-case Hamming contraction of repaired palindromic small/medium heat baths and normalized target-width conditional product grouping imply all-L² F_good on explicitly coarse-good V for stated widths. Review all local analytic inputs. Alternative LOCAL-ERROR remains unproved.",
+      "evidence": [
+        "research/sweep-closure-interface.md",
+        "research/repaired-palindrome.md"
+      ],
+      "stop_condition": "Average or warm-start contraction and rare-sector omission insufficient."
+    },
+    {
+      "id": "F-COARSE",
+      "title": "Remove rough coarse-sector restriction",
+      "state": "open",
+      "kind": "proof",
+      "depends_on": [
+        "F-SWEEP"
+      ],
+      "statement": "Remove explicit globally local reference-curvature premise of repaired-palindrome F_good and cover intended remaining widths, or find actual essential-uniform sector obstruction and derive valid alternative blocking/split. Explicit central coarse flux forces positive-density fine noncentrality; next compare actual normalized cube Rayleigh tests or control those rough conditional sectors directly. Exact handwritten ground-action minimum and uniform scalar staggered stop bound exclude beta-independent normalized scalar order at weak coupling. Handwritten transported orientation rigidity and invariant positive-mass physical exterior predictor give normalized Rayleigh O((m+1)^2(1+log β)/β); unrestricted all-width extension obstructed for m=o(sqrt(β/(1+log β))). Exponential tuned widths or a joint coarse/fine split remain open. Alternative joint sector charge gives near-unit split on explicit narrow central-cap conjunction E and volume-free two-sided gluing; complement actual split and coarse BP remain open, no uniform F claimed. Actual raw joint cube flux-boundary obstruction: positive-mass exterior neighborhood sustains moderate coarse roughness at polylog widths without fixed V. Larger joint repair gives uniform high-density tail and pervasive dense-sector supported split; sparse defects and boundary flux response remain.",
+      "evidence": [
+        "research/PROOF_PROGRAM.md",
+        "research/repaired-palindrome.md",
+        "research/coarse-cap-obstruction.md",
+        "research/frustrated-center-sector.md",
+        "research/spectral-certificate-interface.md",
+        "research/frustrated-equilibrium-probe.md",
+        "research/frustrated-orientation-obstruction.md",
+        "research/joint-frustrated-sector-charge.md",
+        "research/flux-boundary-repair-obstruction.md"
+      ],
+      "stop_condition": "Coarse-measurable defect cannot be erased with fixed-V fine heat bath. Actual fresh Wilson global coarse-good event vanishes as log N/√β→∞; reject global cutoff or gauge-only elimination of true coarse curvature. No uniform short joint cleaning under arbitrary raw exterior; larger repair density is not all-L² control of sparse islands."
+    },
+    {
+      "id": "F",
+      "title": "Full normalized fibre variance",
+      "state": "open",
+      "kind": "proof",
+      "depends_on": [
+        "F-SWEEP",
+        "F-COARSE"
+      ],
+      "statement": "For unrestricted fibre every admissible β,N,m, μ_c-a.e. V, every L² f, Var≤C_F Φ_m with one finite uniform C_F. Deep actual fibre lower bound now pays within-W,V variance, and controls actual F for bounded discarded-coordinate support and arbitrary coarse dependence; global latent variance remains.",
+      "evidence": [
+        "research/sweep-closure-interface.md",
+        "research/deep-latent-split.md"
+      ],
+      "stop_condition": "No chart/sector or unresolved scale-volume loss."
+    },
+    {
+      "id": "X",
+      "title": "Unrestricted buffered exterior information",
+      "state": "open",
+      "kind": "proof",
+      "depends_on": [
+        "F",
+        "LAW"
+      ],
+      "statement": "Σ||u_x||²≤ε S0 for arbitrary coarse L² under actual unrestricted law, with summable loss. Handwritten candidate deep-stage local X with conditional surface/interior chi-square, coarse-only energy and summable loss for input depth b>=A k²; shallow levels and aggregate D remain. Selected diagonal direct raw length-b aligned X now controlled via full path conditional smoothing.",
+      "evidence": [
+        "research/restricted-buffered-collective.md",
+        "research/deep-exterior-information.md",
+        "research/aligned-jump-residual.md"
+      ],
+      "stop_condition": "Must cover rough test concentration and chart-label disclosure."
+    },
+    {
+      "id": "D",
+      "title": "Collective discarded response",
+      "state": "open",
+      "kind": "proof",
+      "depends_on": [
+        "X",
+        "F"
+      ],
+      "statement": "Volume-independent joint sum bound on generated discarded responses in same actual law with summable normalized loss. Deep product-conditioned joint inequality pays within-W,V fluctuations and conditional coarse form with normalized near-unit prefactor; remaining latent defect is ell variance and its averaged W-conditioned coarse energy. Absorption still open. Selected diagonal collective cross paid by exponentially small raw X beating polynomial normalized cube count; leaves ordinary coarse-centered raw residual.",
+      "evidence": [
+        "research/restricted-buffered-collective.md",
+        "research/deep-latent-split.md",
+        "research/aligned-jump-residual.md"
+      ],
+      "stop_condition": "Individual TV, incompatible charts and bulk overlap insufficient."
+    },
+    {
+      "id": "SPLIT",
+      "title": "Fresh Wilson one-step transfer",
+      "state": "open",
+      "kind": "proof",
+      "depends_on": [
+        "F",
+        "X",
+        "D"
+      ],
+      "statement": "Actual split with bounded fibre coefficient and summable coarse loss, or valid replacement. Alternative selected-diagonal JUMP target: one raw-to-length-b(k) map b~k² with uniformly positive fibre and coarse coefficients; no near-unit product needed if one jump, unproved. Aligned JUMP coarse term and cross controlled; remaining RESIDUAL ordinary aligned raw gap on ker Q, equivalent in purpose (with a buffer) to gap of explicit finite-range W marginal after eliminating independent path interiors.",
+      "evidence": [
+        "research/buffered-transfer.md",
+        "research/diagonal-physical-transfer.md",
+        "research/aligned-jump-residual.md"
+      ],
+      "stop_condition": "Abstract algebra with open premises not a proof."
+    },
+    {
+      "id": "EFFECTIVE",
+      "title": "Actual effective-law iteration",
+      "state": "open",
+      "kind": "proof",
+      "depends_on": [
+        "SPLIT"
+      ],
+      "statement": "Needed locality and estimates for actual recursively pushed-forward measures along physical tuning. Narrow-cap conjunction charge now inherited through actual straight-path pushforwards in a handwritten candidate; full complement and terminal margin remain open.",
+      "evidence": [
+        "research/ROADMAP.md",
+        "research/joint-frustrated-sector-charge.md"
+      ],
+      "stop_condition": "Do not replace effective interaction with fresh Wilson law."
+    },
+    {
+      "id": "COARSE-START",
+      "title": "Terminal coarse-scale gap",
+      "state": "open",
+      "kind": "proof",
+      "depends_on": [
+        "EFFECTIVE"
+      ],
+      "statement": "Uniform start estimate for actual tuning and terminal law. Known density comparison gives the intermediate start on a selected polynomially growing physical-volume diagonal; not a fixed-cutoff unbounded-torus start.",
+      "evidence": [
+        "research/ROADMAP.md",
+        "research/diagonal-physical-transfer.md"
+      ],
+      "stop_condition": "Finite size or unrelated trajectory insufficient."
+    },
+    {
+      "id": "PHYSICAL",
+      "title": "Physical Yang–Mills mass gap",
+      "state": "open",
+      "kind": "proof",
+      "depends_on": [
+        "EFFECTIVE",
+        "COARSE-START"
+      ],
+      "statement": "Nontrivial continuum construction, physical observable/Hamiltonian correspondence and strictly positive gap with no outstanding hypotheses. Alternative diagonal covariance-to-spectrum criterion from raw BP on selected tori and compatible OS-dense local approximants with bounded lattice L2; nontrivial compatible continuum remains open. Finite-torus reflection interpolation weakens bounded Euclidean norms to log norm o(physical time circumference); actual source ordered-limit compatibility, dense separated test convergence and mixture-to-selected-phase passage remain open.",
+      "evidence": [
+        "research/ROADMAP.md",
+        "research/PRIOR_ART.md",
+        "research/diagonal-physical-transfer.md",
+        "research/diagonal-reflection-interpolation.md"
+      ],
+      "stop_condition": "Conditional or auxiliary finite-lattice result not physical gap."
+    }
+  ]
+}
