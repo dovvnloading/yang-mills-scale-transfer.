@@ -123,8 +123,117 @@ def gaussian_fixed_width_control():
     print("fixed-width Gaussian adverse control: five exact positive mean responses; absolute sum <= 1/3")
 
 
+def annular_separator_geometry():
+    # Exhaustive support check on a seam-containing, perforated update
+    # with a frozen changed link. Integer bands chosen for a finite
+    # geometry fixture, not asymptotic beta parameters.
+    N=24; j=(23,0,0,0); origin=(0,21,21,21); mside=12
+    dist=lambda a,b:max(min((u-v)%N,(v-u)%N) for u,v in zip(a,b))
+    rho=lambda e:dist(e[0],j)
+    B={(x,d) for x in product(range(N),repeat=4)
+       if all((a-b)%N<mside for a,b in zip(x,origin))
+       for d in range(4) if score.kind(x,d)=="free" and (sum(x)+d)%7}
+    P={p for e in B for p in score.incident(e,N)}
+    rows=0
+    for R in (1,4,8,10):
+        for p in P:
+            A=[e for e in local.edges(p,N) if e in B]
+            if A:
+                require(not (min(map(rho,A))<R<max(map(rho,A))),
+                        "plaquette bypasses a pinned separator")
+            rows+=1
+    # Any path/incident tail required during growth stays in the
+    # expanded band; distinct trial windows cannot see previous pins.
+    small_h=2; radius=2; pad=2; sep=2*(small_h+radius+pad)+2
+    checked=0; previous=1
+    for R in (previous+sep,previous+2*sep):
+        for rho_seed in range(R-small_h-pad,R+small_h+pad+1):
+            for d in range(-radius-2,radius+3):
+                require(abs(rho_seed+d-previous)>0,"previous ring enters required band")
+                checked+=1
+        previous=R
+    print(f"annular Markov separation: {rows} exact plaquette rows; {checked} prior-pin band controls")
+
+
+def skipped_annulus_control():
+    # Histories deliberately change subsequent failure rates. Each
+    # eligible attempt has uniform conditional failure <=1/2, while
+    # skipped rings are never attempted. Exact rational enumeration.
+    eligible=[1,3,5,6,9]; skipped=4
+    live={():F(1)}; successes=defaultdict(F)
+    def H(i):return 4*(2*i+1)**4
+    for k,i in enumerate(eligible,1):
+        require(i<=k+skipped,"ineligible ring bookkeeping")
+        require(sum(live.values())<=F(1,2)**(k-1),"conditional failure tail")
+        nxt=defaultdict(F)
+        for hist,w in live.items():
+            # Two distinct failure histories, no independence assumed.
+            fail=F(1,2) if sum(hist)%2==0 else F(1,4)
+            successes[i]+=w*(1-fail)
+            nxt[hist+(0,)]+=w*fail*F(1,3)
+            nxt[hist+(1,)]+=w*fail*F(2,3)
+        live=nxt
+    miss=sum(live.values())
+    require(sum(successes.values())+miss==1 and miss<=F(1,2)**len(eligible),
+            "conditional failure accumulation")
+    cost=sum(H(i)*w for i,w in successes.items())+H(100)*miss
+    bound=sum(H(k+skipped)*F(1,2)**(k-1) for k in range(1,len(eligible)+1))+H(100)*F(1,2)**len(eligible)
+    require(cost<=bound,"first successful ring cost bound")
+    print("sequential annulus control: five eligible attempts, four dirty skips, exact history-dependent failure bound")
+
+
+def disjoint_dirty_band_weight_control():
+    # Actual periodic radial distances, with disjoint expanded bands.
+    N=128; j=N-3; H=4; Rd=3; L=2*(H+Rd)+2
+    rho=lambda x:min((x-j)%N,(j-x)%N)
+    bands=[]; rows=0
+    for i in (1,2,3):
+        R=i*L
+        E={x for x in range(N) if abs(rho(x)-R)<=H}
+        D={x for x in range(N) if abs(rho(x)-R)<=H+Rd}
+        require(all(not(D&old) for old in bands),"dirty witness updates overlap")
+        bands.append(D)
+        for x in E:
+            for step in range(-Rd,Rd+1):
+                require((x+step)%N in D,"dirty witness escaped its deterministic band")
+                rows+=1
+    # Exact correlated three-band distribution; check successive
+    # conditional rarity bounds without independence, and the weighted
+    # defect for a rare-concentrated test with an outside variable.
+    states=[]
+    for outside in (0,1):
+        for e in product((0,1),repeat=3):
+            k=sum(e);w=F(1,2**(k*k+(2+outside)*k))
+            states.append((outside,e,w))
+    Z=sum(w for _,_,w in states)
+    states=[(g,e,w/Z) for g,e,w in states]
+    p=F(1,4)
+    for i in range(3):
+        groups=defaultdict(lambda:[F(0),F(0)])
+        for g,e,w in states:
+            c=groups[g,e[:i]+e[i+1:]];c[0]+=w;c[1]+=w*e[i]
+        require(all(a and b/a<=p for a,b in groups.values()),"conditional band bound")
+    eps=3*p*p
+    for g in (0,1):
+        rows_g=[(e,w) for x,e,w in states if x==g]
+        mass=sum(w for e,w in rows_g)
+        prob=sum(w for e,w in rows_g if sum(e)>=2)/mass
+        require(prob<=eps,"conditional union beyond product bound")
+        vals=[(F(1000) if sum(e)>=2 else F(0),w/mass) for e,w in rows_g]
+        mean=sum(f*w for f,w in vals); two=sum(f*f*w for f,w in vals)
+        var=two-mean*mean
+        # Whole norm lives on a rare event. The conditional-energy term,
+        # not rarity alone, controls this test.
+        require(two>0 and two>eps*two and two<=2*var+2*eps*two,
+                "weighted conditional penalty failed")
+    print(f"dirty-band weighted control: {rows} disjoint periodic witness rows; correlated exact conditional product and concentrated-test penalty")
+
+
 if __name__=="__main__":
     clipped_geometry()
     growth_budget()
     coupled_joint_control()
     gaussian_fixed_width_control()
+    annular_separator_geometry()
+    skipped_annulus_control()
+    disjoint_dirty_band_weight_control()
