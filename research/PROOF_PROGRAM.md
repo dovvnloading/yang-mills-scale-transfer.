@@ -61,3 +61,7 @@ A draft statement or a Lean structure assuming F is not a proof. Unfinished targ
 ## Closure and reporting
 
 Every obligation records its object, quantifiers, scale/volume regime, dependencies, theorem evidence and falsification condition. The ledger checker catches metadata/status inconsistencies; it cannot judge mathematical correctness or whether a Lean theorem proves the intended statement. Only exact statement review plus the full proof gate closes an obligation. Do not count declarations or test numbers as progress; report the new inequality, limitations and exact next gap.
+
+## Alternative physical closure route: selected cutoff/volume diagonal
+
+[Diagonal physical transfer](diagonal-physical-transfer.md) narrows the target conditionally: a specified growing-volume diagonal admits near-Haar BP at intermediate straight path length b of order k² by prior-art smoothing; one direct raw-to-intermediate JUMP with two uniformly positive coefficients (or O(log k) shallow transfers with controlled product) would supply raw BP. A bounded-degree actual Wilson projection sweep and polynomial light-cone comparison then give support-size-free Euclidean covariance decay on the chosen diagonal, passing to a physical gap for an OS-dense family with compatible continuum limits and bounded centered lattice norms. JUMP and the compatible nontrivial continuum/local approximation are OPEN. This bypasses deep collective and unbounded fixed-cutoff terminal estimates only for that diagonal criterion; no proof ledger node is closed or superseded for the all-torus route.

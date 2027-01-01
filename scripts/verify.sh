@@ -23,4 +23,5 @@ python3 research/check-joint-frustrated-sector-charge.py
 python3 research/check-flux-boundary-repair.py
 python3 research/check-deep-exterior-information.py
 python3 research/check-deep-latent-split.py
+python3 research/check-diagonal-physical-transfer.py
 lake check --paranoid

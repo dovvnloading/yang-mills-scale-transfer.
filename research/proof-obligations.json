@@ -208,9 +208,10 @@
         "X",
         "D"
       ],
-      "statement": "Actual split with bounded fibre coefficient and summable coarse loss, or valid replacement.",
+      "statement": "Actual split with bounded fibre coefficient and summable coarse loss, or valid replacement. Alternative selected-diagonal JUMP target: one raw-to-length-b(k) map b~k² with uniformly positive fibre and coarse coefficients; no near-unit product needed if one jump, unproved.",
       "evidence": [
-        "research/buffered-transfer.md"
+        "research/buffered-transfer.md",
+        "research/diagonal-physical-transfer.md"
       ],
       "stop_condition": "Abstract algebra with open premises not a proof."
     },
@@ -237,9 +238,10 @@
       "depends_on": [
         "EFFECTIVE"
       ],
-      "statement": "Uniform start estimate for actual tuning and terminal law.",
+      "statement": "Uniform start estimate for actual tuning and terminal law. Known density comparison gives the intermediate start on a selected polynomially growing physical-volume diagonal; not a fixed-cutoff unbounded-torus start.",
       "evidence": [
-        "research/ROADMAP.md"
+        "research/ROADMAP.md",
+        "research/diagonal-physical-transfer.md"
       ],
       "stop_condition": "Finite size or unrelated trajectory insufficient."
     },
@@ -252,10 +254,11 @@
         "EFFECTIVE",
         "COARSE-START"
       ],
-      "statement": "Nontrivial continuum construction, physical observable/Hamiltonian correspondence and strictly positive gap with no outstanding hypotheses.",
+      "statement": "Nontrivial continuum construction, physical observable/Hamiltonian correspondence and strictly positive gap with no outstanding hypotheses. Alternative diagonal covariance-to-spectrum criterion from raw BP on selected tori and compatible OS-dense local approximants with bounded lattice L2; nontrivial compatible continuum remains open.",
       "evidence": [
         "research/ROADMAP.md",
-        "research/PRIOR_ART.md"
+        "research/PRIOR_ART.md",
+        "research/diagonal-physical-transfer.md"
       ],
       "stop_condition": "Conditional or auxiliary finite-lattice result not physical gap."
     }
