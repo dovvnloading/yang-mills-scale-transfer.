@@ -257,11 +257,12 @@
         "EFFECTIVE",
         "COARSE-START"
       ],
-      "statement": "Nontrivial continuum construction, physical observable/Hamiltonian correspondence and strictly positive gap with no outstanding hypotheses. Alternative diagonal covariance-to-spectrum criterion from raw BP on selected tori and compatible OS-dense local approximants with bounded lattice L2; nontrivial compatible continuum remains open.",
+      "statement": "Nontrivial continuum construction, physical observable/Hamiltonian correspondence and strictly positive gap with no outstanding hypotheses. Alternative diagonal covariance-to-spectrum criterion from raw BP on selected tori and compatible OS-dense local approximants with bounded lattice L2; nontrivial compatible continuum remains open. Finite-torus reflection interpolation weakens bounded Euclidean norms to log norm o(physical time circumference); actual source ordered-limit compatibility, dense separated test convergence and mixture-to-selected-phase passage remain open.",
       "evidence": [
         "research/ROADMAP.md",
         "research/PRIOR_ART.md",
-        "research/diagonal-physical-transfer.md"
+        "research/diagonal-physical-transfer.md",
+        "research/diagonal-reflection-interpolation.md"
       ],
       "stop_condition": "Conditional or auxiliary finite-lattice result not physical gap."
     }

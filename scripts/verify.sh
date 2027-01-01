@@ -25,4 +25,5 @@ python3 research/check-deep-exterior-information.py
 python3 research/check-deep-latent-split.py
 python3 research/check-diagonal-physical-transfer.py
 python3 research/check-aligned-jump-residual.py
+python3 research/check-diagonal-reflection-interpolation.py
 lake check --paranoid

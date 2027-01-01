@@ -1,0 +1,39 @@
+{
+  "id": "diagonal-reflection-interpolation",
+  "status": "review_ready",
+  "kind": "necessary_integration",
+  "paths": [
+    "research/diagonal-reflection-interpolation.md",
+    "research/check-diagonal-reflection-interpolation.py"
+  ],
+  "artifact_sha256": {
+    "research/diagonal-reflection-interpolation.md": "90ce362a6e62304b5e73e70a538aa6c0a02e397625eb3b294454dfcd87f0cbd9",
+    "research/check-diagonal-reflection-interpolation.py": "55435f7805b5831dfc5080502236703202603fec92152b03e42f75e886f4a057"
+  },
+  "target": "For the selected-diagonal physical criterion, remove the uniform Euclidean L2 norm hypothesis for renormalized local tests whose log norm is sublinear in physical time circumference. Use finite even-torus site-reflection positivity to interpolate reflected covariances from a fixed separated anchor to a macroscopic separation controlled by actual raw BP. Audit the existing October construction's ordered limit, mixture/selected phase and local insertion interface, and give a conditional mixture-to-phase spectral passage with precise positivity/continuity requirements.",
+  "existing_repo_check": "diagonal-physical-transfer obtains support-size-free L2 covariance but assumes bounded centered Euclidean L2 norms and a compatible continuum limit. Raw residual W gap remains the main unresolved analytic input. The new step addresses the independent physical continuum interface, not rewriting the W gap.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7",
+      "locator": "v7 Theorem 66 and Corollary 166 following discussion, Proposition 669, Lemma 672, Proposition 210",
+      "known": "Lattice reflection positivity, spectral covariance decay and log-convexity for infinite-time positive transfer laws; simultaneous cutoff/volume route left open.",
+      "delta": "Use finite periodic site-reflection Gram positivity before passing to limit. Interpolate at even ticks to cancel cutoff-growing Euclidean norm without assuming finite-torus physical spectral gap or monotonicity."
+    },
+    {
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/main/PublicWilson.lean",
+      "locator": "WilsonFamily.Converges, finiteMoment, smear, ordered mesh then volume",
+      "known": "Existing verified source provides ordered separated-test moments with mesh and period chosen by the construction.",
+      "delta": "Separate ordered existence from the simultaneous diagonal required here; identify exact growth and convergence compatibility, and show ordered convergence alone cannot supply it."
+    },
+    {
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/main/ChallengeSpec.lean",
+      "locator": "JointExistence, WilsonRegularity, Hierarchy.Reconstructed.mixture and characterContinuity, selected root",
+      "known": "One chosen Wilson family and refined volume order; local gauge-invariant stencils, mixture table, continuous separated character correlations, selected physical reconstruction.",
+      "delta": "Provide explicit conditional phase passage via positive centered spectral measures and full-support continuity rather than assume unselected finite-torus moments equal the selected physical sector."
+    }
+  ],
+  "advance": "Weakens continuum approximation hypothesis from uniformly bounded Euclidean L2 to subexponential norm growth relative to torus time extent; covers polynomial cutoff renormalizations on sufficiently large diagonals. Pinpoint compatibility with existing construction and phase issue. No new raw W gap asserted.",
+  "falsification": "Reject if finite torus shifted functions touch the reflection seam, if odd ticks are assumed by site reflection, if log-convex interpolation mishandles zeros or time rounding, if growth divided by T does not vanish, or if phase positivity/density/continuity are not supplied. Include order-of-limits and measure-zero phase negative controls.",
+  "validation": "2944 exact rational finite-periodic positive trace interpolation comparisons; zero/nonpositive Gram negative, 15 exact growth exponent controls plus linear-growth and ordered-limit adverse; positive phase spectral/mean-variance and exceptional phase discontinuity negative. Read public October PublicWilson.lean and ChallengeSpec.lean comparator and both October/November README statements; no upstream proof replay. Local Lean build 23 jobs passed.",
+  "limitations": "Conditional continuum step given actual raw BP and suitable local approximants/convergence. Source audit does not prove agreement of chosen dyadic diagonal and existing phase, quantitative norm growth, or full OS-dense approximation. No physical mass gap or global W block gap proved."
+}
