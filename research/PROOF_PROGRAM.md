@@ -77,3 +77,8 @@ Every obligation records its object, quantifiers, scale/volume regime, dependenc
 ### Off-path W gap: dense transport sector excluded
 
 [Dense W transport](off-path-dense-transport.md) proves a candidate uniform block-energy bound for the whole off-grid straight-segment product algebra, covering b^3-1 times as many paths as the original sparse coarse map. Conditioning on one path at a time handles shared plaquettes; the aggregate all-L2 cross budget vanishes on the chosen diagonal. Any unit-norm W slow mode can therefore be replaced by an H-centered slow mode. The actual local curvature packets with bounded intersections per path have their entire asymptotic L2 signal in that residual. The remaining critical inequality is positive W relaxation on this curvature-bearing complement, not more long-path smoothing. No full ledger obligation is marked closed.
+
+
+### Off-path W gap: actual scalar curvature-score subspace
+
+[Curvature-score relaxation](curvature-score-relaxation.md) obtains a candidate uniform W block gap on the L-dimensional H-centered scalar energy-score subspace for arbitrary signed time profiles. A genuine Wilson susceptibility estimate on a positive-measure subset of each relative weak-coupling window, positive finite periodic transfer trace, and independent safe temporal links yield the energy estimate; the dense transport projection has negligible effect on the energy. The lower dissipation bound holds at every sufficiently large beta, the normalized score gap only on those good coupling subsets. A given physical tuning is not known to belong to them. Couplings to arbitrary other nonlinear curvature tests and the full W gap remain open. No full ledger obligation is closed.
