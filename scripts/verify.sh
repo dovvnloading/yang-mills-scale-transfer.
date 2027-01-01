@@ -28,4 +28,5 @@ python3 research/check-aligned-jump-residual.py
 python3 research/check-diagonal-reflection-interpolation.py
 python3 research/check-off-path-dense-transport.py
 python3 research/check-curvature-score-relaxation.py
+python3 research/check-spacetime-curvature-score.py
 lake check --paranoid

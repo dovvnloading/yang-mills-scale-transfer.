@@ -82,3 +82,8 @@ Every obligation records its object, quantifiers, scale/volume regime, dependenc
 ### Off-path W gap: actual scalar curvature-score subspace
 
 [Curvature-score relaxation](curvature-score-relaxation.md) obtains a candidate uniform W block gap on the L-dimensional H-centered scalar energy-score subspace for arbitrary signed time profiles. A genuine Wilson susceptibility estimate on a positive-measure subset of each relative weak-coupling window, positive finite periodic transfer trace, and independent safe temporal links yield the energy estimate; the dense transport projection has negligible effect on the energy. The lower dissipation bound holds at every sufficiently large beta, the normalized score gap only on those good coupling subsets. A given physical tuning is not known to belong to them. Couplings to arbitrary other nonlinear curvature tests and the full W gap remain open. No full ledger obligation is closed.
+
+
+### Off-path W gap: volume-dimensional scalar curvature sector
+
+[Spacetime curvature-score relaxation](spacetime-curvature-score.md) extends the time-profile estimate to a growing subspace of dimension at least L^4/64 (asymptotically L^4/8). One hypercube-centered scalar is reflection-symmetric in every axis, so the same total isotropic susceptibility bounds all its Fourier modes. Exact odd-transverse safe-link sampling and signed staple-deficit control give uniform actual W block energy on low-spatial-band and arbitrary temporal profiles; dense transport projection removal retains the bound. No anisotropic change of law is required. The same isotropic good coupling windows, not a prescribed trajectory, apply. Arbitrary nonlinear W relaxation and coupling to other residual tests are still open; the full ledger remains unclosed.
