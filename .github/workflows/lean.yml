@@ -14,6 +14,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Require fresh research admission
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        env:
+          RESEARCH_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: python3 scripts/check_research_admission.py --base "$RESEARCH_BASE"
       - name: Enable the Lean sandbox on this disposable runner
         run: |
           sudo apt-get update

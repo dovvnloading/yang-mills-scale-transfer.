@@ -46,3 +46,7 @@ The existing Actions workflow separately runs the three deliberate invalid-proof
 4. Address the independent coarse-start hypothesis, continuum construction and physical spectral interpretation.
 
 The prior unbuffered leakage witness may motivate the buffered alternative; it is not a counterexample to every scale transfer.
+
+## Active milestone — restricted nonlinear collective response
+
+See [roadmap](ROADMAP.md) and the [admitted candidate](restricted-buffered-collective.md): a direct exterior posterior-score estimate for a common restricted chart, deriving an all-L² collective response with collar overlap. The conditional identities and finite geometric fixtures are checked, but the general analytic argument is a research draft. The restricted law is not the unrestricted or iterated Wilson law. Prior-art checks and one-active-PR workflow are required by [research policy](RESEARCH_POLICY.md).

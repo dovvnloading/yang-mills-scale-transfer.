@@ -4,6 +4,10 @@ Research infrastructure for rigorous multiscale investigations of the four-dimen
 
 [Research status and verification boundaries](research/STATUS.md) distinguishes finite Lean proofs, exact executable certificates, numerical diagnostics, and unformalized analytic research. The latter remain explicitly research drafts even when archived on `main`.
 
+## Research admission
+
+Read [AGENTS.md](AGENTS.md), [research policy](research/RESEARCH_POLICY.md), the [prior-art map](research/PRIOR_ART.md), and [roadmap](research/ROADMAP.md) before deriving new mathematical results. New research artifacts require a fresh admission record mapped to their exact contents, with the intended contribution and limitations described. CI enforces record coverage, not novelty itself.
+
 ## Proof acceptance policy
 
 - Lean is pinned to a released toolchain. `lake check --paranoid` builds, exports and independently rechecks the library through the bundled kernels, accepting only the standard Lean axioms.

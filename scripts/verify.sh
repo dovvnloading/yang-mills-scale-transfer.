@@ -2,9 +2,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 scripts/check_layout.py
+python3 scripts/check_research_admission.py
+python3 scripts/test_research_admission.py
 python3 research/verify-relative-response.py research/relative-response.json YangMillsScaleTransfer/RelativeResponse.lean
 python3 research/check-canonical-bridge.py
 python3 research/check-nonlinear-fibre.py
 python3 research/check-local-defect.py
 python3 research/check-adaptive-defect.py
+python3 research/check-restricted-buffered-score.py
 lake check --paranoid

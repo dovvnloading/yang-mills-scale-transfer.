@@ -1,0 +1,45 @@
+{
+  "id": "restricted-buffered-collective",
+  "status": "review_ready",
+  "kind": "new_estimate",
+  "paths": [
+    "research/restricted-buffered-collective.md",
+    "research/check-restricted-buffered-score.py"
+  ],
+  "artifact_sha256": {
+    "research/restricted-buffered-collective.md": "4dbde125f1f722079932de76ce7cfa67662057bdc18bda43c0e5a9b096b8884a",
+    "research/check-restricted-buffered-score.py": "5fe18baa206ee46f2db6fbf5f182ba7df65bb196f97d487ffd627ee93226dfde"
+  },
+  "target": "For a joint coarse product-chart restriction and nonlinear canonical Wilson fibre box with a common flat or small-curvature coarse reference, prove the buffered exterior-information and collective discarded-response estimates in all L², uniformly in torus size and with summable buffer loss; explicitly state the restricted law and all scale assumptions. The collective term must charge a surface collar rather than all far sets.",
+  "existing_repo_check": "Main 4ca6deac: buffered-transfer §5 closes the collective score only for the proper additive Gaussian; nonlinear-fibre §§3–4 give restricted heat-bath and smooth covariance only; adaptive-defect §6 gives TV for a fixed coarse fibre central fine observable. None closes nonlinear coarse-to-far all-L² collective response. Prior global-chart obstruction explicitly precludes extending the resulting chart result by rarity.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=68",
+      "locator": "Bhattacharjee et al. v7, Theorem 114, Remark 123 (printed p. 68), and §X R at printed p. 93",
+      "known": "Abstract split from (F), (X), (D); concrete strong-coupling versions and Gaussian score covariance; uniform weak-coupling split and decay in actual blocked laws explicitly remain unknown.",
+      "delta": "Do not reprove the abstract split. Supply a direct collective posterior-score bound for the specified nonlinear restricted canonical law in our buffered fields, with an overlap factor of surface order and no volume factor."
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=264",
+      "locator": "Bhattacharjee et al. v7, Theorem 485 and Corollary 486 (printed pp. 264–266)",
+      "known": "Calm-layer log cross-ratios and label covariance from derivatives of local partition functions and covariance localization; the mixed derivative identity and restricted chart locality are established techniques.",
+      "delta": "Use the known covariance/score method, not claim it as a new identity. Here differentiate far marginal *scores* across inner coarse values and use their exact canonical collar support to control the jointly generated w_x sum for arbitrary L² coarse tests; target the missing buffered split rather than label covariance."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1508.06025#page=5",
+      "locator": "Polyanskiy & Wu, Theorem 1 and Eq. (9), p. 5",
+      "known": "TV contracts chi-square and bounds maximal squared correlation on a channel, so TV-to-L² is standard.",
+      "delta": "No standalone formalization of this known general bridge. Use a likelihood ratio bound from the stronger derivative-score estimate or cite the existing contraction theorem to close exterior information."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.30552",
+      "locator": "Shabir, Gunara, Faizal v1, abstract and §1.1 conditional theorem",
+      "known": "Conditional transport of matching-scale spectral estimates with discarded-sector control, with uniform Wilson inputs still open.",
+      "delta": "No new continuum spectral assembly. The targeted output is a specific restricted fresh-Wilson operator estimate upstream of any transport."
+    }
+  ],
+  "advance": "Close both buffered coarse exterior information and the collective discarded-response term for a genuine interacting restricted measure, building directly on the existing nonlinear fibre bound rather than another generic covariance estimate. This defines exactly the nonlinear mechanism that would need extension past chart restrictions.",
+  "falsification": "Reject if far marginal score differences are not identically collar-supported; if interpolation exits the rectangle; if near conditional Hessian or weighted bound is invalid; if the collective estimate incurs full torus size or controls smooth g only; if an existing cited theorem already supplies this exact all-L² buffered collective estimate for the same law. Do not treat a restricted-law bound as actual unrestricted mixing.",
+  "validation": "Exact geometry across 32 fine-origin phases and 1,637,488 collar score rows, including periodic placements; exact exclusion of shared coarse-source/far plaquettes. Finite nonlinear conditional midpoint quadrature: nonzero mixed covariance −2919004.5, relative derivative discrepancy 1.11e−10; rare-prior posterior covariance 0.22315527 vs finite difference 0.22315516. Existing generic identities cited; no new Lean theorem and no proof by numerical fixture.",
+  "limitations": "Global restrictions on coarse and fine Cartesian charts are essential; they have small probability in large volume. No extension to rough coarse sectors, unrestricted fibre, iterated pushed-forward laws, coarse start, or physical mass gap. Analytic statements require review and formalization."
+}
