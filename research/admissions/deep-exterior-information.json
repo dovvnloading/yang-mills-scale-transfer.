@@ -1,0 +1,33 @@
+{
+  "id": "deep-exterior-information",
+  "status": "review_ready",
+  "kind": "new_estimate",
+  "paths": [
+    "research/deep-exterior-information.md",
+    "research/check-deep-exterior-information.py"
+  ],
+  "artifact_sha256": {
+    "research/deep-exterior-information.md": "b4eadad73073ec8665d12ce29c382d50c5eae2c7b4445132b5c75f73d9e5ab22",
+    "research/check-deep-exterior-information.py": "bb4368a3b7b297e0f6bf644f7bd7f7118874fdddbfdca486b5ccb45cb804e7da"
+  },
+  "target": "Actual length-b straight-path pushforward of original SU(2) Wilson law at beta. Bound the local X operator for every coarse L2 test at actual unaugmented physical exterior and all coarse paths touched by a cube, and normalized coarse-only energy comparison. Use known conditional product representation to distinguish wholly and partly updated next-stage paths and exploit sequential chi-square rather than a whole-region density ratio. Sum the loss at deep levels of the actual tuned tower; rule out deriving the joint split from this smoothing alone with translation/gauge-invariant discarded-label variant of the published near-Haar counterexample even with exact Haar coarse marginal.",
+  "existing_repo_check": "PR #10 has narrow and dense sector charges and restricted buffered score; no X estimate with unrestricted actual deep-stage law. Earlier near-Haar smoothing was cited only for cap probability. H-SPLIT and F remain open.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7",
+      "locator": "v7 Theorems 119, 160–161, Lemma 163, Proposition 133(ii), Remark 169",
+      "known": "Strong-coupling X and coarse-only energy, raw path interior independence mixture, individual near-Haar densities, and a near-Haar mixture counterexample to uniform BP.",
+      "delta": "Use actual product mixture to control X for deep effective laws even on arbitrary tori; distinct surface and interior losses. Adapt the published phase mixture to demonstrate failure of joint split despite Haar terminal coarse law and symmetries, rather than repeat the BP example."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1508.06025",
+      "locator": "Polyanskiy and Wu, Theorem 1 and Eq. (9)",
+      "known": "Information-channel contraction and chi-square/maximal correlation operator bridge.",
+      "delta": "Apply conditional chi-square bounds to actual touched path products using sequential densities and surface/interior geometry, not a new generic contraction theorem."
+    }
+  ],
+  "advance": "Remove the individual exterior-information premise on most deep tuned transitions with summable loss uniformly in volume; distinguish remaining collective lost-mode obstruction from a mere weak local density estimate.",
+  "falsification": "Reject conditioning on a mark in physical exterior, treating mixture as globally product, invalid convolution on partially observed paths, ambient volume dependence, incorrect tower orientation or claiming F/H-SPLIT from X. Check parity/wrap geometry, dependent finite conditional chain, exact Haar cancellation in counterexample.",
+  "validation": "324 periodic origin/width cases, 365256 touched path rows, exact surface/containment; 20 exact rational dependent-prefix chi-square controls and partial-path adverse; 893952 face/phase checks with 9312 selected off-path marks and 884640 unselected unused Haar edges. Local Lean build 23 jobs passed. Analytic actual measure bounds are handwritten, tests establish geometry and finite identities only.",
+  "limitations": "Handwritten scoped actual-law X only; not global F, D, H-SPLIT, coarse BP or continuum proof. Counterexample is auxiliary non-Wilson, cited adaptation, not an actual Wilson obstruction."
+}

@@ -174,9 +174,10 @@
         "F",
         "LAW"
       ],
-      "statement": "Σ||u_x||²≤ε S0 for arbitrary coarse L² under actual unrestricted law, with summable loss.",
+      "statement": "Σ||u_x||²≤ε S0 for arbitrary coarse L² under actual unrestricted law, with summable loss. Handwritten candidate deep-stage local X with conditional surface/interior chi-square, coarse-only energy and summable loss for input depth b>=A k²; shallow levels and aggregate D remain.",
       "evidence": [
-        "research/restricted-buffered-collective.md"
+        "research/restricted-buffered-collective.md",
+        "research/deep-exterior-information.md"
       ],
       "stop_condition": "Must cover rough test concentration and chart-label disclosure."
     },
