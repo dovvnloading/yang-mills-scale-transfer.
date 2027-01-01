@@ -17,3 +17,5 @@ At every stage, review and attempt to falsify the exact statement before formali
 The present candidate is step 1 on the specified restricted nonlinear law. The difficult unrestricted work begins at step 2. Even a success through step 3 would not automatically prove the later blocked-law or physical statements.
 
 The same-PR review also isolates a local defective exterior-information inequality in step 1 (restricted inner/near charts; arbitrary distant exterior). Step 2 must control both that weighted coarse-information defect and the existing fibre defect, plus the chart-label/interface contribution to the collective bound. These are distinct obligations; a small bad-window probability is not sufficient.
+
+Stop condition confirmed on the fixed-window product chart: the existing uniform one-link cap estimate forces its good-window mass below one half eventually for doubling sizes with polynomial coupling growth in the step index. Step 2 must replace—not simply enlarge—this single box with sparse-defect-tolerant localization.
