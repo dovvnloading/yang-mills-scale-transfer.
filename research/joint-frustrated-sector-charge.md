@@ -1,6 +1,6 @@
 # Joint cube energy pays for the frustrated-sector obstruction
 
-**Status:** handwritten analytic candidate on the actual fresh Wilson law and its straight coarse marginal. It removes the exact previously constructed rare-sector obstacle from *an alternative joint split*, not the unrestricted fixed-V fibre bound F. The remaining complement split is explicitly unproved. Exact finite controls are separate from any Lean formalization.
+**Status:** handwritten analytic candidate on the actual straight-path tower of one raw Wilson law. It removes the exact previously constructed rare-sector obstacle from *an alternative joint split*, not the unrestricted fixed-V fibre bound F. The remaining complement split is explicitly unproved. Exact finite controls are separate from any Lean formalization.
 
 ## 1. Which part of the state space is being paid for?
 
@@ -141,7 +141,7 @@ D_f(f) >= (a'-d)||f-Qf||² + (b' s-d/omega)D_c(Qf),
 
 provided both shown coefficients are positive. This is precisely the alternative split with full measure and explicit error, conditional on complement split and the coarse starting inequality. It shows how the specific known obstruction can be paid without requiring F there.
 
-Set epsilon_f=sqrt(q_f), epsilon_c=sqrt(q_c) when 0<q_f,q_c<1. The relative losses in a',b' and d are O(sqrt(q_f)+sqrt(q_c)), with constants from B_f,B_c independent of N; q_f,q_c shrink rapidly when widths grow, as powers of the single-cap upper bound. If n is comparable to m, s stays above a fixed positive constant. On sequences for which the q-losses are summable, existing lower coarse BP and complement constants bounded away from zero allow summably small degradation of the coarse coefficient. This is a conditional statement, not a proof of summable losses for the recursively pushed-forward laws: the CAP estimate was proved on the fresh fine Wilson law and its first actual pushforward only.
+Set epsilon_f=sqrt(q_f), epsilon_c=sqrt(q_c) when 0<q_f,q_c<1. The relative losses in a',b' and d are O(sqrt(q_f)+sqrt(q_c)), with constants from B_f,B_c independent of N; q_f,q_c shrink rapidly when widths grow, as powers of the single-cap upper bound. If n is comparable to m, s stays above a fixed positive constant. On sequences for which the q-losses are summable, existing lower coarse BP and complement constants bounded away from zero allow summably small degradation of the coarse coefficient. Section 8 carries the narrow-cap probability and the corresponding unabsorbed losses to every actual straight-path marginal. The complement split is still an independent input.
 
 ## 6. Local conjunction variant
 
@@ -155,6 +155,152 @@ For a local conjunction, Lambda_act need not equal the normalization Lambda_f, s
 
 - It directly controls the explicit almost-central frustrated sector carrying the previous short-width invariant fibre obstruction in the full physical split, even for tests concentrated wholly inside it. The gluing handles cross terms with arbitrary complement functions without paying the number of ambient cubes.
 - It does not resolve every rough configuration. Near-central caps of radius O(1/beta) are narrow; a fixed positive-radius bad region can be probable under some adversarial conditional law. A general union of sector neighborhoods can have large conditional probability and lose the one-violated-witness overlap property. No statement treating all rough data as negligible is valid.
-- The remaining target is (H-SPLIT) on the complement, in particular less globally structured rough configurations at actual widths. It must be proved with the unrestricted physical projections, not by extrapolating the controlled-coarse fixed-fibre theorem. Alternatively develop a local defect cover with controlled overlap and genuine joint conditional probabilities for a broader class. No mass-gap, full F or Lean theorem is claimed.
+- The remaining target is (H-SPLIT) on the complement, in particular less globally structured rough configurations at actual widths. It must be proved with the unrestricted physical projections, not by extrapolating the controlled-coarse fixed-fibre theorem. Alternatively develop a local defect cover with controlled overlap and genuine joint conditional probabilities for a broader class. Section 8 removes the fresh-Wilson assumption for the narrow-cap charge only. No mass-gap, full F or Lean theorem is claimed.
 
 Prior art: [Bhattacharjee et al. v7, Theorem 114, Remark 123 and Corollary 74 proof](https://hexagonmath.org/pdf/2610.00341v7) gives the split interface and exact raw SU(2) one-link family. [Madras–Randall, Theorem 1.1](https://randall.math.gatech.edu/r-factor.pdf) gives general overlapping restriction/projection chain gap comparison. Here the key new scoped application is the explicit conditional cap and exterior support for a conjunction across the actual straight-product law, and the two-sided joint projection gluing. This is not a priority or independent-review claim.
+
+
+## 8. Straight-path tower: the narrow-cap charge at every actual scale
+
+Fix the original SU(2) Wilson law of section 2 at beta (the coefficient of
+the sum of normalized real traces). Let the finest side be L=2^k L0.
+For j=0,...,k, let U^(j) denote the straight-path products of length
+b_j=2^(k-j) on the raw lattice, with stage side L_j=2^j L0.
+Write mu_j for their actual law. By concatenation, the step j to j-1
+is the length-two product map; no action on mu_j is assumed Wilson.
+For the known composition see Bhattacharjee et al., v7, Lemma 128.
+Take n0>=2, stage widths m_j=2^j n0, n_j=m_j/2 as in their
+Corollary 102; assume L0 is even and L0>=2n0+4. In particular L_j>=2m_j+4,
+and the selected witness loops do not wind around the torus.
+
+On transition j define E_j using all the stage j-1 12 plaquettes and
+the SAME raw-beta radius r=log(2)/(12 beta). Each stage-j positive
+link (x,d) owns the raw links with tails b_j x+h e_d, direction d,
+0<=h<b_j (coordinates mod L). Ownership is unique: direction and
+the transverse coordinates identify the line, and division of the
+longitudinal coordinate into length-b_j intervals identifies the
+segment and offset. Other raw links need not have an owner. This
+also holds for the paths at j-1. The negative traversals are inverses
+of those same products, not additional raw coordinates.
+
+For a fine-stage cube C of side m_j choose the first even coordinate
+in each lifted axis and then step four, taking floor(m_j/4) positions
+per axis. The farthest point on a selected side-two plaquette is at most
+1+4(floor(m_j/4)-1)+2 <= m_j-1 from the cube origin. For a coarse-stage
+cube B of side n_j, start at its first coordinate and step two, taking
+floor(n_j/2) positions per axis; the farthest point is at most
+2(floor(n_j/2)-1)+1 <= n_j-1. Every selected perimeter lies wholly
+inside its respective updated tail cube. The perimeters are disjoint
+in stage coordinates and their raw lifts are disjoint by ownership.
+This sharper packing than section 2 also covers m_j=4, n_j=2.
+
+Choose one positive raw coordinate on one updated stage edge of each
+selected perimeter. For each mark e, the actual stage exterior is
+measurable in the raw off-e sigma field: no outside stage path owns e.
+Every other selected perimeter event is measurable in that sigma field
+as well. The chosen cap holonomy has the form A u_e^(+/-1) B with A,B
+off-e measurable. Therefore (CAP) for the ORIGINAL raw conditional
+law bounds its cap probability by q in that sigma field. Multiplying
+by the indicators of the other selected witnesses, conditioning first
+on that sigma field, then down to the stage exterior, removes one
+indicator at cost q; repeat. This does not condition on all other
+raw links simultaneously at every mark or assume the marks have a
+product law. The result on the actual mu_j and mu_(j-1) exteriors is
+
+~~~
+d_j = floor(n_j/2)^4 = floor(m_j/4)^4 >= 16^(j-1),
+p_j = q^d_j,
+P_C 1_Ej <= p_j,     R_B 1_Ej <= p_j.                       (TOWER-CAP)
+~~~
+
+Here and below pull back E_j when evaluating on mu_j. The exterior
+compatibility proof of section 4 is in **stage coordinates**: if a
+coarse witness fails and the exterior compatibility event holds,
+the cube must touch that witness's stage perimeter. Its stage
+diameter is two on the fine side and one on the coarse side,
+regardless of raw path length. Thus sections 3–5 apply to each
+actual transition with s=1, q_f=q_c=p_j, B_f,B_c<=16, including
+the smallest widths. There is no factor counting the raw links,
+the eliminated resolution, or the torus volume. The same argument
+also carries the deterministic local variant, with q per active
+cube rather than p_j unless it has a full packing.
+
+### Summation and conditional BP induction
+
+For q in (0,1) put t_j=sqrt(p_j) and use epsilon_f=epsilon_c=t_j.
+Because 16^(j-1)>=j,
+
+~~~
+sum_(j=1)^k t_j <= sqrt(q)/(1-sqrt(q)).
+~~~
+
+The sum of the two Young parameters is at most twice this; the additive errors have the explicit constants below.
+In particular when raw beta is large, q<=5 beta^(-3/2) and this
+bound is O(beta^(-3/4)), uniformly in k and L0. This is a bound
+on the charge of this explicit cap conjunction, not on a union of
+all rough regions. Also q=1 gives no useful charge.
+
+For clarity one can absorb the additive error by induction rather
+than postulate a BP lower bound on every intermediate law. Suppose
+the OPEN (H-SPLIT) on mu_j at its actual pair of widths holds with
+a_j>=a_*>0, 0<b_j^H<=1, a_j<=1. Write D_j for the normalized
+cube energy of width 2^j n0. Let 0<lambda_*<=min(1,a_*,omega0),
+where omega0 is an available actual terminal BP lower bound,
+and assume q<=1/4 (so t_j<=1/2). From (JOINT), at step j,
+
+~~~
+a'_j >= a_j-2t_j,
+b'_j >= b_j^H-2t_j,
+d_f + b'_j d_c <= 32t_j/(1-t_j^2) <= (128/3)t_j.
+~~~
+
+The coarse factor before its minimum is exactly
+(1-t_j)(1-p_j)/(1+t_j)=(1-t_j)^2. With a previous lower
+bound lambda in (0,lambda_*], orthogonality gives a new BP
+lower bound at least min(a'_j,b'_j lambda)-d. Indeed
+Var(f)=||f-Qf||²+Var(Qf), and D_(j-1)(Qf)>=lambda Var(Qf).
+Since a_j>=lambda_* and b_j^H<=1, this is at least
+b_j^H lambda-45t_j. Consequently the positive sequence
+
+~~~
+lambda_0=lambda_*,
+lambda_j=b_j^H lambda_(j-1)-45t_j
+~~~
+
+provides valid BP lower bounds whenever it stays positive. The
+explicit sufficient condition for all k steps is
+
+~~~
+lambda_* product_(j=1)^k b_j^H - 45 sqrt(q)/(1-sqrt(q)) > 0.  (BP-MARGIN)
+~~~
+
+Iteration proves the claimed lower bound since every b_j^H<=1,
+and the same final margin is a lower bound for every prefix.
+Thus no separately assumed intermediate gap is needed. A uniform
+positive lower bound for the complement product and terminal
+lambda_* would be sufficient for this part of the transfer along
+beta->infinity. Neither that product nor lambda_* has been
+established; an additive error summing to zero is not enough if
+the available starting/complement margin also vanishes.
+
+### A separate, already known smoothing input
+
+At deep stages, v7 Theorem 161 gives the uniform single-link
+conditional density bound 1+eta_b for the length-b straight
+pushforward (use its Wilson beta_W equal to our beta). When
+eta_b<=1, an effective link is in any chordal cap of radius 1/2
+with probability <=2 * 2(1/2)^3=1/2, uniformly given the other
+effective links. For the step with path lengths b and 2b require
+the density bound on both stages; then the same witness and
+compatibility argument applies to the **thicker** conjunction
+with q=1/2. Do not re-prove or claim novelty for this published
+single-link smoothing; it is not a bound on the complement or
+on the collective response. In particular it is not available
+at the raw level with the adverse staples of section 2.
+
+The new scope is the raw-mark inheritance and summable
+exterior-compatible charge for the narrow obstruction under
+the actual composed maps. The remaining complement estimate,
+other rough sectors, terminal BP and continuum identification
+remain open. This is a handwritten analytic extension, not a
+kernel-formalized probability theorem.

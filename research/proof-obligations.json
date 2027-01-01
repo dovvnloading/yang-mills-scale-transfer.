@@ -218,9 +218,10 @@
       "depends_on": [
         "SPLIT"
       ],
-      "statement": "Needed locality and estimates for actual recursively pushed-forward measures along physical tuning.",
+      "statement": "Needed locality and estimates for actual recursively pushed-forward measures along physical tuning. Narrow-cap conjunction charge now inherited through actual straight-path pushforwards in a handwritten candidate; full complement and terminal margin remain open.",
       "evidence": [
-        "research/ROADMAP.md"
+        "research/ROADMAP.md",
+        "research/joint-frustrated-sector-charge.md"
       ],
       "stop_condition": "Do not replace effective interaction with fresh Wilson law."
     },

@@ -239,8 +239,86 @@ def finite():
     require(invalid>D,'parity overlap negative control did not fail')
     print('joint gluing:',tests,'interacting exact L2 controls;',hpass,'JOINT implications; q_f=',qf,'q_c=',qc,'parity negative control')
 
+def tower_geometry():
+    # Independent direct owner: divide longitudinal tail coordinate
+    # by depth; an off-line link is not in any coarse straight path.
+    def raw_path(edge,b,N):
+        x,d=edge
+        a=tuple(b*v for v in x)
+        return [(shift(a,d,h,N),d) for h in range(b)]
+    def raw_owner(raw,b):
+        x,d=raw
+        if any(x[i]%b for i in range(4) if i!=d):return None
+        return tuple(v//b for v in x),d
+    rows=0;packs=0;controls=0
+    for n in (2,3,4,6):
+        m=2*n
+        K=2*n+4
+        M=2*K
+        for b in (1,2,4,8):
+            N=b*M
+            # The two sides use different lifts, with same original L.
+            for side,w,step,length,depth in ((M,m,4,2,b),(K,n,2,1,2*b)):
+                for o in product((0,1,side-1),repeat=4):
+                    start=tuple((v+(v%2 if length==2 else 0))%side for v in o)
+                    k=w//step
+                    all_marked=set();stage_seen=set();raw_seen=set()
+                    for idx in product(range(k),repeat=4):
+                        x=tuple((v+step*i)%side for v,i in zip(start,idx))
+                        P=perimeter(x,side,length)
+                        require(all(inside(v,o,w,side) and inside(shift(v,d,1,side),o,w,side)
+                                    for v,d in P),'tower perimeter crosses cube')
+                        require(not stage_seen.intersection(P),'tower stage overlap')
+                        stage_seen.update(P)
+                        raw=[]
+                        for e in P:
+                            path=raw_path(e,depth,N)
+                            require(all(raw_owner(z,depth)==e for z in path),'stage exterior owns witness')
+                            require(not raw_seen.intersection(path),'tower raw collision')
+                            raw_seen.update(path);raw.extend(path);rows+=len(path)
+                            if length==2:
+                                # Independent equality to actual composition into a
+                                # length-2b path checked later on the perimeter.
+                                require(len(path)==b,'fine path length')
+                        mark=raw[0];require(mark not in all_marked,'duplicate raw mark')
+                        all_marked.add(mark)
+                        require(raw_owner(mark,depth) in P,'mark not owned by updated edge')
+                        if length==2:
+                            coarse=perimeter(tuple(v//2 for v in x),side//2,1)
+                            lift={z for e in coarse for z in raw_path(e,depth*2,N)}
+                            require(set(raw)==lift,'two-step composition support mismatch')
+                        controls+=1
+                    require(k**4==len(all_marked) and k>=1,'smallest width packing')
+                    packs+=1
+    # Deliberate adverse control: a selected link on an outside stage path
+    # cannot be used even if the perimeter itself touches the updated cube.
+    o=(0,0,0,0);outside=((3,0,0,0),0);depth=4;N=32
+    mark=raw_path(outside,depth,N)[0]
+    require(not inside(raw_owner(mark,depth)[0],o,2,8),'outside mark negative control')
+    # Check induction constants and exact prefix bounds with rational t.
+    count=0
+    for t in (F(1,2),F(1,4),F(1,20),F(1,100)):
+        p=t*t
+        d=32*t/(1-p)
+        for a,b,lam in product((F(1,4),F(1,2),F(1)),repeat=3):
+            if lam>a:continue
+            ap=min(a,(1-t)*(1-p));bp=min(b,(1-t)*(1-p)/(1+t))
+            require(min(ap,bp*lam)-d>=b*lam-45*t,'tower induction rounding')
+            count+=1
+    for t0 in (F(1,1000),F(1,100),F(1,2)):
+        # Bound 16^(j-1)>=j without constructing huge exact powers.
+        require(all(16**(j-1)>=j for j in range(1,17)),'tower width exponent')
+        lam=F(1,2);prod_b=F(1);s=F(0)
+        for j in range(1,8):
+            b=1-F(1,2**(j+3));t=t0**j
+            lam=b*lam-45*t;prod_b*=b;s+=t
+            require(lam>=F(1,2)*prod_b-45*s,'prefix lower bound')
+            require(s<=t0/(1-t0),'tower error sum')
+    print('actual tower cap:',packs,'periodic cube/depth packs;',rows,'raw ownership rows;',controls,'perimeter marks/compositions;',count,'exact BP coefficient controls; exterior-mark negative control')
+
 if __name__=='__main__':
     geometry()
+    tower_geometry()
     overlap()
     cap_isometry()
     finite()
