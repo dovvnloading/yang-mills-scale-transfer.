@@ -136,12 +136,13 @@
       "depends_on": [
         "F-SWEEP"
       ],
-      "statement": "Remove explicit globally local reference-curvature premise of repaired-palindrome F_good and cover intended remaining widths, or find actual essential-uniform sector obstruction and derive valid alternative blocking/split. Explicit central coarse flux forces positive-density fine noncentrality; next compare actual normalized cube Rayleigh tests or control those rough conditional sectors directly.",
+      "statement": "Remove explicit globally local reference-curvature premise of repaired-palindrome F_good and cover intended remaining widths, or find actual essential-uniform sector obstruction and derive valid alternative blocking/split. Explicit central coarse flux forces positive-density fine noncentrality; next compare actual normalized cube Rayleigh tests or control those rough conditional sectors directly. Actual gauge-invariant staggered plaquette test is specified; establish structure-factor lower bound or use shared-exterior endpoint/controlled finite-bin Rayleigh certificates.",
       "evidence": [
         "research/PROOF_PROGRAM.md",
         "research/repaired-palindrome.md",
         "research/coarse-cap-obstruction.md",
-        "research/frustrated-center-sector.md"
+        "research/frustrated-center-sector.md",
+        "research/spectral-certificate-interface.md"
       ],
       "stop_condition": "Coarse-measurable defect cannot be erased with fixed-V fine heat bath. Actual fresh Wilson global coarse-good event vanishes as log N/√β→∞; reject global cutoff or gauge-only elimination of true coarse curvature."
     },

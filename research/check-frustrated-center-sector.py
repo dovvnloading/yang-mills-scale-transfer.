@@ -201,6 +201,17 @@ def exact_period_expansion():
     require(E0<F(21,5) and Eplus<F(81,20),"exact rational energy brackets")
     require(E0-Eplus>F(1,10) and Eplus==Eminus,"exact symmetric period-expanding descent")
     print("period-expanding descent: exact unit rational quaternions, 384 plaquettes per supercell; energy drop >1/10 per parity cell")
+    def stagger(t):
+        total=F(0)
+        for a,b in product(range(2),repeat=2):
+            x=(2*a,2*b,0,0)
+            u,v,w,z=field(x,0,t),field(shift1(x,0),1,t),field(shift1(x,1),0,t),field(x,1,t)
+            total+=(-1)**(a+b)*m4(m4(m4(u,v),inverse(w)),inverse(z))[0]
+        return total
+    st=stagger(F(1,16))
+    require(st>F(12,25) and stagger(-F(1,16))==-st,"rational staggered plaquette amplitude")
+    print("gauge-invariant staggered test: exact supercell amplitude >12/25, opposite sign under period shift")
+
 
 
 if __name__=="__main__":
