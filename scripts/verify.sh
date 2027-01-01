@@ -18,4 +18,5 @@ python3 research/check-coarse-cap-obstruction.py
 python3 research/check-frustrated-center-sector.py
 python3 research/check-spectral-certificate-interface.py
 python3 research/check-frustrated-ground-state.py
+python3 research/check-frustrated-orientation.py
 lake check --paranoid

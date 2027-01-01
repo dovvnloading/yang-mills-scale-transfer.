@@ -1,0 +1,33 @@
+{
+  "id": "frustrated-orientation-obstruction",
+  "status": "review_ready",
+  "kind": "obstruction",
+  "paths": [
+    "research/frustrated-orientation-obstruction.md",
+    "research/check-frustrated-orientation.py"
+  ],
+  "artifact_sha256": {
+    "research/frustrated-orientation-obstruction.md": "a9c7a265cec16a46c90f598e2769a3e827ae9be95624786a19ba8267b9168340",
+    "research/check-frustrated-orientation.py": "4e4451406d8477d494755882d2beb0f4dd818a9fd46fd93bbf1045f0bb54d3fa"
+  },
+  "target": "For the actual straight-product SU(2) Wilson sector V*, obtain a quantitative transported orientation rigidity bound from the exact ground-energy prism saturation, then an actual conditional normalized cube Rayleigh upper bound O((m+1)^2 log(beta)/beta) as beta grows, for N divisible by 8 and N>=4(m+8). Transfer the bound to the physical unaugmented fibre form with a gauge-invariant localized test on a positive-marginal-mass coarse neighborhood. This excludes an unrestricted all-width F constant for m=o(sqrt(beta/log(beta))), including polylogarithmic widths, not the exponential width trajectory.",
+  "existing_repo_check": "The ground-energy result proves scalar staggering vanishes, but no orientation alignment or spectral obstruction. The spectral-certificate note supplies an endpoint test and finite-bin comparison, not a true low quotient. The repaired-palindrome candidate requires globally coarse-good V. Its all-width extension is the specific target of this falsification.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=62",
+      "locator": "v7 Theorem 114(F), Remark 123, Corollary 102 (fixed physical width n_k=2^k n0)",
+      "known": "The integrated gauge-invariant fibre form is a sufficient split input, with cube sides n' >= bn; weak coupling remains open.",
+      "delta": "An explicit invariant test localized on nearby coarse sectors with the true exterior available and actual normalized small Rayleigh ratio for sub-square-root widths. Not a disproof for arbitrary widths or the split itself."
+    },
+    {
+      "url": "https://arxiv.org/pdf/math/0307336",
+      "locator": "Martinelli, Sinclair, Weitz, Sections 3.1–3.2, Definition 3.1 and Theorem 3.2",
+      "known": "Block conditional variance is a spectral-gap variational quantity; point-to-set correlations relate to spatial mixing and gaps.",
+      "delta": "Use those standard principles, rather than claim a new operator theorem. Actual nonabelian prism identity, quantitative near-equality and positive-mass gauge-invariant exterior predictors are the new candidate ingredients."
+    }
+  ],
+  "advance": "A true rough-sector obstruction at widths allowed by the earlier scoped repaired-palindrome construction would show why merely removing coarse goodness cannot succeed uniformly, forcing an alternative split or a targeted long-distance analysis.",
+  "falsification": "Reject if the ordered wall-word products do not telescope, reversed shared edge has wrong conjugation, near equality is only at minimizers without a quantitative rate, upper holonomy uses coarse pivots, exterior predictor relies on hidden tree transporters or test is not invariant, fixed point sector has zero marginal mass, or small-width failure is extrapolated to exponential widths.",
+  "validation": "Eight exact free-word cyclic basepoints with both ordered telescopings, shared inverse and adverse order controls; 384 exact rational noncommuting quaternion central-product checks, 48 gauge-covariant transported predictors and 48 untransported negative controls; 464 shared-corner neighboring-tile cases and 45,184 upper-edge support checks on N=8,12,16; 14,220 cyclic physical exterior interval checks and 316 near-predictor adverse controls. Handwritten spherical cosine and compact tangent estimates provide a linear slack bound (no unexplained stability exponent); local energy and equivariant sector localization derived in note. Neither the analytic proof nor its probability inequalities are Lean-formalized.",
+  "limitations": "Handwritten candidate genuine F obstruction in the sub-square-root width regime. No global order proof, no result at exponential tuned widths, no refutation of the joint split, and no physical mass-gap result. Gauge-invariant integrated test uses coarse localization, whose cost in the full fine Dirichlet form is not bounded here. The analytic reasoning needs independent review and formalization."
+}
