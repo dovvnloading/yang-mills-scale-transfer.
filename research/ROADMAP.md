@@ -15,3 +15,5 @@ The source map is PRIOR_ART.md; admission and evidence requirements are in RESEA
 At every stage, review and attempt to falsify the exact statement before formalizing its nontrivial new components. Use existing Lean or mathematical results for known steps. A numerical or finite certificate is admitted only when it verifies a consequential ingredient of the current missing estimate. Formalization and independent review are parts of each milestone, not a separate stream of superficial theorem counts.
 
 The present candidate is step 1 on the specified restricted nonlinear law. The difficult unrestricted work begins at step 2. Even a success through step 3 would not automatically prove the later blocked-law or physical statements.
+
+The same-PR review also isolates a local defective exterior-information inequality in step 1 (restricted inner/near charts; arbitrary distant exterior). Step 2 must control both that weighted coarse-information defect and the existing fibre defect, plus the chart-label/interface contribution to the collective bound. These are distinct obligations; a small bad-window probability is not sufficient.

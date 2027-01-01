@@ -132,6 +132,54 @@ The right sides are independent of β and N. For doubling n and r=ceil(sqrt(n)) 
 
 **Next real obligation:** find an unrestricted localization/integration principle which transfers this collective posterior-score estimate out of the restricted charts with a controlled, summable error, or prove a counterexample to that principle. It must handle arbitrary L² test concentration and the changed effective action under iteration. Do not devote new work to the known TV bridge, generic log-concavity, or another constant refinement of the present restricted estimate unless it closes that named obstacle.
 
+## 6. A local-chart extension of exterior information, with an explicit full-law defect
+
+**Review refinement, not a second collective result.** The global common chart used in §§1–5 is stronger than needed for the individual exterior prediction. The local chart covariance estimate itself is known (nonlinear-fibre §6 and the related [v7 Proposition 412, Theorem 485 and Lemma 489](https://hexagonmath.org/pdf/2610.00341v7#page=270)). The new interface targeted here is to carry the restricted coarse-to-far contraction on the exact augmented field to a *weighted local defect in the full fresh-Wilson exterior-information norm*. This is not yet absorption of that defect or an unrestricted collective inequality.
+
+Fix one cube x of the original geometry and the full fresh Wilson law, with G=G_x. Write v for the inner coarse links, A for the free-link tail indices in the enlarged cube and Y for **all raw canonical free exterior links**, not just those in a chart. Let C be the exterior one-site collar of A. Let P be the padded set of sites at periodic sup-norm distance at most two from the enlarged cube (including tails of A); restrict only free links whose tails belong to P. This padded box has at most (n'+4)^4 sites. Distant exterior links, and coarse plaquettes whose reference links are not needed below, remain unrestricted. The near-only Hessian estimate needs all plaquettes incident to A and all those used by the path reorderings for links of A; all their tails lie in P, by the local path geometry (nonlinear-fibre §6). Include fixed tree and pivot links in checking those plaquettes.
+
+For each fixed G choose a reference assignment for inner coarse values, for example a fixed reference center independent of G on those links. Fill in the other coarse values from G. Require that the reference-lift plaquettes needed for this near-only Hessian have chordal deficit at most δ/4 at that center. This is a condition on G alone; where it fails use no good chart. Wherever it holds, let L=1 mean that v is in the inner coarse Cartesian box of half side a_c of §1 and every free deviation q(u_e) with tail in P lies in its Cartesian box of half side a. At L=0 impose no restrictions. This defines a local measurable event on the original law: for the chosen center chart all conditions concern inner coarse variables, G and the padded fine window. A center may depend measurably on G, never on Y or on v. It need not cover every locally calm sector; using one center is only a sufficient test. If N is small the padding may cover the torus; as N increases with fixed x,n,r its size remains bounded.
+
+For fixed G with a good center and L=1, each allowed v varies the reference-lift plaquettes by at most 10a_c, and replacing the free reference links by all allowed P-deviations changes each needed plaquette by at most 10a. Thus the required deficits stay below δ for every point of the product rectangle. Conditional on v and Y, the joint field's conditional density on A is a *near* Wilson box with the Hessian and weighted covariance estimates of nonlinear-fibre §§2,4,6. Remote arbitrary fields cannot change these bounds because no requisite plaquette touches them. This observation must be applied to a local rectangle, not a global box that has vanishing mass at large N.
+
+### Exact far normalization with no chart on the distant exterior
+
+Fix G. Split the Wilson action into S_loc(v,z,Y_C) and S_far(Y,G), with z∈K_A. Include in S_loc every plaquette containing a near free link or an inner-coarse-dependent reference or pivot link. All latter links have tails in the inner two-cell footprint, strictly inside A; every far free link in S_loc lies in C by plaquette locality. The exterior reference lifts are determined by G. All remaining action terms are independent of v and z. The product Haar law and the padding restriction on Y are independent of v. Thus, given v,G,L=1, the exterior law has the positive density
+```
+p_v(Y)=K_v(Y_C)/Z_v     relative to the same measure λ_G(dY),
+K_v(Y_C)=∫_(K_A) exp(−β S_loc(v,z,Y_C)) J_A(z) dz,
+λ_G(dY)=1_(far padding chart) exp(−β S_far(Y,G)) Haar_far(dY),
+Z_v=∫ K_v(Y_C) λ_G(dY).
+```
+Here J_A is the near Haar chart Jacobian. The induced coarse prior given G,L=1 generally differs from the unrestricted prior, but this is precisely the prior used in the posterior identity. No product structure or absolute continuity of that prior is needed. λ_G can be unnormalized and has arbitrary dependence among remote variables. Far Haar coordinates outside P do not have to be written in a chart. Coarse normalization, near Jacobians and all distant action factors are accounted for explicitly.
+
+The derivative of log(K_v/K_v') with respect to the common exterior collar coordinates is the same conditional covariance calculation as in §2 (the Z terms do not depend on Y). On A the source and near-facing score supports remain separated by ℓ, and the local Hessian proof above supplies exactly the covariance hypothesis for each conditional rectangle. Therefore the norm of the collar log-ratio gradient is ≤D of (A). There is no dependence of that ratio on the other exterior coordinates. The collar chart is a convex product and the padding restriction does not identify its coordinates with any distant variables. Integrating the gradient gives oscillation ≤Δ from §3. Because p_v and p_v' normalize against the **same** λ_G, the likelihood-ratio bound remains exp(±Δ). In particular, an arbitrary L² coarse test centered given G,L=1 has squared prediction contraction at most ε=min(1,(exp(Δ)−1)²), uniformly in the distant exterior and in the total torus size. This is a local chart-conditioned X bound, not a new general window covariance theorem.
+
+### Full-law defect: the chart label must be paid for
+
+Use the original coarse-centered g_x=g−E[g|G]. At fixed G write p=P(L=1|G), q=1−p and m_i=E[g_x|G,L=i], with missing conditional means defined as zero on absent labels. Let u_x=E[g_x|G,Y], as in the original starred observation field. Adding L can only increase the squared projection norm, and the conditional mean on each label is orthogonal to its centered residual. Consequently, for p>0,
+```
+E[u_x²|G]
+ ≤ p m_1² + q m_0²
+   + ε E[1_(L=1)(g_x−m_1)²|G]
+   + E[1_(L=0)(g_x−m_0)²|G]
+ = ε E[1_(L=1) g_x²|G] + (1−ε)p m_1²
+   + E[1_(L=0) g_x²|G].
+```
+The conditional centering gives p m_1=−E[1_(L=0)g_x|G], so p m_1²≤(q/p)E[1_(L=0)g_x²|G]. If p≥1/2, this proves the local weighted-defect estimate
+```
+E[u_x²|G] ≤ ε E[g_x²|G]+(1/p) E[1_(L=0)g_x²|G].
+```
+For p<1/2 (including the absence of a good chart), use contractivity on the entire sector. Thus with D_x={p(G_x)<1/2} ∪ {L_x=0},
+```
+Σ_x ||u_x||² ≤ ε S0 + 2 Σ_x E[g_x² 1_(D_x)].          (X_local-defect)
+```
+The result is on the original **unrestricted** law and explicitly charges the weighted local exceptional coarse information. The label term is not discarded. Its constant and the smooth good-chart loss do not scale with N; this does **not** assert that the defect is small or absorbable. In fact a fixed reference center may make p very small, even on some calm data. Locality by itself is insufficient to bound the weighted defect, especially for concentrated tests. This is an exact variance-decomposition interface analogous to, but not the same obligation as, the earlier defective fibre bound (nonlinear-fibre §5). The next live question is whether a local, adaptively selected reference or chart decomposition can pay for these weighted exceptions with the actual cube energy.
+
+### Consequence for the review of the collective estimate
+
+This extension does not replace the common global-law assumption in §4. Chart labels now vary with x, and products of conditional label probabilities and chart-restricted posterior means need not possess the same smooth score-gradient bounds across chart boundaries. Even a good local (X_local-defect) estimate and an independently proved full-law fibre bound do not automatically bound the aggregate discarded responses. To extend §4 one must control the label-probability derivative and chart interfaces in a common full-law energy/gradient representation, or find a different direct collective argument. Do not sum local-chart Poincaré estimates as if they were one common measure. This is the explicit remaining collective obstruction.
+
 ## Adverse review controls: what a weaker result cannot establish
 
 These elementary examples are not new research results or Wilson configurations. They identify three failure modes for the proposed integration.
@@ -145,3 +193,5 @@ These elementary examples are not new research results or Wilson configurations.
 No new generic Lean theorem is added: the known analytic machinery is cited, and the finite geometric premises reuse the checked path/collar modules already in main. The independent checker exercises the new exact source-support separation and score derivative mechanism in all fine-origin phases, including periodic cases, and a separate nonlinear finite conditional quadrature of the mixed normalization derivative. These fixtures check the mechanism and an adverse design boundary, not the analytic all-L² inequality or a Wilson Monte Carlo ensemble. The full handwritten derivation, its relationship to the closest source theorems, and the unrestricted extension remain subject to review.
 
 The diagnostic checked 32 translated origin phases across two torus/width configurations and 1,637,488 exact collar score rows. In the separate finite conditional quadrature the nonzero mixed score covariance and finite difference agreed to relative error 1.11×10⁻¹⁰; a rare-prior posterior derivative also agreed (absolute discrepancy about 1.1×10⁻⁷). The deliberately excluded direct reference/far coupling is checked by exact plaquette incidence. These numbers validate identities in a finite fixture, not the general bound or a physical gap.
+
+The local review extension checks 1,284 exact path/incident tail rows and a seam-wrapping case with six genuinely rough distant plaquettes. Flipping the distant free link changes the exact Wilson action jet from (0,0,6) to (12,0,6) in the tested local direction. An exact finite normalization fixture uses unequal coarse normalizers and correlated remote weights; three rational fixtures test the two-label defect, including complete disclosure by the chart label and the low-good-mass fallback. These are support, normalization and algebra checks, not evidence of small weighted defects in the Wilson law.

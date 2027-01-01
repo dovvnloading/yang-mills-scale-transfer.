@@ -50,3 +50,5 @@ The prior unbuffered leakage witness may motivate the buffered alternative; it i
 ## Active milestone — restricted nonlinear collective response
 
 See [roadmap](ROADMAP.md) and the [admitted candidate](restricted-buffered-collective.md): a direct exterior posterior-score estimate for a common restricted chart, deriving an all-L² collective response with collar overlap. The conditional identities and finite geometric fixtures are checked, but the general analytic argument is a research draft. The restricted law is not the unrestricted or iterated Wilson law. Prior-art checks and one-active-PR workflow are required by [research policy](RESEARCH_POLICY.md).
+
+Same-PR review refinement: §6 of the admitted note derives a local defective X estimate on the full fresh Wilson law, with the calm window limited to a two-tail padding and the distant exterior unrestricted. Exact chart-label and normalization controls are recorded. The local weighted defect and collective chart-interface terms are not absorbed; this does not settle unrestricted X or D.

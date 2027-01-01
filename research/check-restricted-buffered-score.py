@@ -4,6 +4,7 @@ Exact geometry only for the all-phase support check; finite nonlinear
 conditional quadrature is a numerical diagnostic, not a spectral theorem.
 """
 from itertools import product
+from fractions import Fraction
 from math import exp, fsum, sqrt, prod
 from pathlib import Path
 from importlib.util import spec_from_file_location, module_from_spec
@@ -178,7 +179,131 @@ def mixed_score_diagnostic():
     print(f"rare-weight normalized posterior score: covariance={d:.8g}, finite difference={fd2:.8g}")
 
 
+def local_padding_and_rough_exterior():
+    # The two-tail padding is required by the actual path swaps, not
+    # just by the Wilson action's one-tail incidence.
+    N=8; total=0
+    for parity in product((0,1),repeat=4):
+        x=tuple(2+i for i in parity)
+        for d in range(4):
+            e=x,d
+            if kind(*e)!="free":
+                continue
+            for p in set(incident(e,N))|set(local.path_plaqs(e,N)):
+                for y,_ in local.edges(p,N):
+                    require(max(abs(a-b) for a,b in zip(x,y))<=2,
+                            "near Hessian requires a plaquette outside the local padding")
+                    total+=1
+    # A rough -1 link lies well outside a seam-wrapping padded cube.
+    # With reference V=1 its actual six plaquettes all have deficit 2,
+    # but none can meet any of the near variables or required path links.
+    N=20; width=12; origin=(18,18,18,18)
+    rel=lambda x:tuple((a-b)%N for a,b in zip(x,origin))
+    pad=lambda x:all(t<width+2 or t>=N-2 for t in rel(x))
+    remote=(tuple((a+15)%N for a in origin),0)
+    require(kind(*remote)=="free","remote witness is not a free link")
+    for p in incident(remote,N):
+        require(all(not pad(x) for x,d in local.edges(p,N)),
+                "dirty remote plaquette touches local padding")
+        U={b:(scale(-1,one) if b==remote else one,zero,zero)
+              for b in local.edges(p,N)}
+        value=m.plaq(U,*p,N)[0]
+        require(value==scale(-1,one),"rough exterior control is not exact")
+    # Exact Wilson action jet: the remote sign flip contributes a
+    # constant 12 to S but leaves a local nonzero Hessian unchanged.
+    near=(tuple((a+3)%N for a in origin),0)
+    require(kind(*near)=="free" and pad(near[0]),"local jet not free")
+    ps=set(incident(near,N))|set(incident(remote,N))
+    require(len(ps)==12,"local/remote incident plaquettes overlap")
+    def action_jet(rough):
+        S=dS=ddS=0
+        for p in ps:
+            U={b:((one,(0,1,0,0),(-1,0,0,0)) if b==near else
+                  (scale(-1,one),zero,zero) if rough and b==remote else m.Jone)
+                 for b in local.edges(p,N)}
+            q,dq,ddq=m.plaq(U,*p,N)
+            S+=1-q[0]; dS-=dq[0]; ddS-=ddq[0]
+        return S,dS,ddS
+    clean=action_jet(False); dirty=action_jet(True)
+    require(dirty==(clean[0]+12,clean[1],clean[2]) and clean[2]>0,
+            "remote rough configuration changed the local Wilson derivatives")
+    print(f"local Hessian padding: {total} exact path/incident tail rows; six remote negative plaquettes excluded; action jets {clean} -> {dirty}")
+
+
+def remote_normalizer_control():
+    # Arbitrary correlated distant-exterior weights. The normalized
+    # likelihood ratios must depend only on the collar, even though
+    # the absolute normalizers of the two coarse values differ.
+    F=Fraction
+    weights={(0,0):2,(0,1):13,(1,0):29,(1,1):3}
+    kernel={0:{0:5,1:7},1:{0:6,1:8}}
+    Z={v:sum(w*kernel[v][c] for (c,r),w in weights.items()) for v in kernel}
+    require(Z[0]!=Z[1],"normalizer control is degenerate")
+    def likelihood_ratio(c,r):
+        w=weights[c,r]
+        return F(w*kernel[0][c],Z[0])/F(w*kernel[1][c],Z[1])
+    require(all(likelihood_ratio(c,0)==likelihood_ratio(c,1) for c in (0,1)),
+            "normalized likelihood ratio depends on distant coordinate")
+    ratios=[likelihood_ratio(c,r) for c,r in weights]
+    cross=F(7*6,8*5)
+    require(max(ratios)/min(ratios)==cross and min(ratios)<=1<=max(ratios),
+            "common far base measure normalization mismatch")
+    print("local exterior normalization: exact unequal normalizers and correlated remote weights")
+
+
+def weighted_local_defect_controls():
+    # State tuples (coarse v, far Y, chart label, exact mass).
+    # These test the conditional-normalization and label algebra, not
+    # physical fields, probabilities or energy absorption.
+    F=Fraction
+    def check(rows,expected_p_high):
+        total=sum(w for _,_,_,w in rows)
+        rows=[(v,y,l,F(w,total)) for v,y,l,w in rows]
+        mean=sum(v*w for v,y,l,w in rows)
+        rows=[(F(v)-mean,y,l,w) for v,y,l,w in rows]
+        p=sum(w for g,y,l,w in rows if l==1)
+        require((p>=F(1,2))==expected_p_high,"unexpected chart mass")
+        def norm_projection(keys):
+            groups={}
+            for g,y,l,w in rows:
+                k=keys(y,l);a,b=groups.get(k,(0,0));groups[k]=a+w,b+w*g
+            return sum(b*b/a for a,b in groups.values() if a)
+        overall=sum(w*g*g for g,y,l,w in rows)
+        pred=norm_projection(lambda y,l:y)
+        augmented=norm_projection(lambda y,l:(y,l))
+        label=norm_projection(lambda y,l:l)
+        bad=sum(w*g*g for g,y,l,w in rows if not l)
+        good=[(g,y,w) for g,y,l,w in rows if l]
+        gc=sum(g*w for g,y,w in good)/p
+        gv=sum(w*(g-gc)**2 for g,y,w in good)
+        # exact squared maximal correlation for a finite two-valued g:
+        # conditional good-label prediction variance divided by gv
+        goodgroups={}
+        for g,y,w in good:
+            a,b=goodgroups.get(y,(0,0));goodgroups[y]=a+w,b+w*(g-gc)
+        gp=sum(b*b/a for a,b in goodgroups.values() if a)
+        eps=gp/gv if gv else F(0)
+        require(pred<=augmented<=overall,"conditional projection ordering")
+        if p>=F(1,2):
+            require(pred<=eps*overall+bad/p,"weighted X defect misses information")
+            require(pred<=eps*overall+2*bad,"uniform coefficient two failed")
+        else:
+            require(pred<=overall,"low chart-mass fallback failed")
+        return p,pred,label,eps,overall
+    a=check([(-1,0,1,40),(-1,1,1,40),(1,0,1,41),(1,1,1,39),
+             (-1,0,0,4),(1,1,0,12)],True)
+    b=check([(1,1,1,3),(-1,0,0,1)],True)
+    require(b[1]==b[2]==b[4]>0 and b[3]==0,
+            "label-only adverse control did not defeat within-label contraction")
+    c=check([(1,1,1,1),(-1,0,0,3)],False)
+    require(c[1]==c[4],"low chart-mass case should be fully predictable")
+    print("local exterior defect: three exact rational fixtures; label-only and low-mass adverse controls passed")
+
+
 if __name__=="__main__":
     cases=sum(phase_geometry(N,n,r) for N,n,r in ((16,2,4),(20,3,5)))
     print(f"exact buffered source/collar checks: {cases} all-phase configurations")
     mixed_score_diagnostic()
+    local_padding_and_rough_exterior()
+    remote_normalizer_control()
+    weighted_local_defect_controls()
