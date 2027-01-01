@@ -139,9 +139,10 @@
       "statement": "Remove explicit globally local reference-curvature premise of repaired-palindrome F_good and cover intended remaining widths, or find actual essential-uniform sector obstruction and derive valid alternative blocking/split.",
       "evidence": [
         "research/PROOF_PROGRAM.md",
-        "research/repaired-palindrome.md"
+        "research/repaired-palindrome.md",
+        "research/coarse-cap-obstruction.md"
       ],
-      "stop_condition": "Coarse-measurable defect cannot be erased with fixed-V fine heat bath."
+      "stop_condition": "Coarse-measurable defect cannot be erased with fixed-V fine heat bath. Actual fresh Wilson global coarse-good event vanishes as log N/√β→∞; reject global cutoff or gauge-only elimination of true coarse curvature."
     },
     {
       "id": "F",

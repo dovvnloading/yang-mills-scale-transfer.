@@ -1,0 +1,33 @@
+{
+  "id": "coarse-cap-obstruction",
+  "status": "review_ready",
+  "kind": "obstruction",
+  "paths": [
+    "research/coarse-cap-obstruction.md",
+    "research/check-coarse-cap-obstruction.py"
+  ],
+  "artifact_sha256": {
+    "research/coarse-cap-obstruction.md": "1a818837073203bca80eb0452852379ebb49aaf545accaa33da13e5391342448",
+    "research/check-coarse-cap-obstruction.py": "8b7a62ab649059420b153938e0ebf79cbf5c600f6e397f8e26f005a7c4e14097"
+  },
+  "target": "Show that the globally imposed reference-curvature condition in repaired-palindrome section 1 cannot be treated as a high-probability event under the actual fresh four-dimensional straight-blocked SU(2) Wilson law uniformly in N. Quantify abundance of disjoint coarse plaquette violations using raw one-link conditionals and a conditional Laplace bound. Also quantify unavoidable curvature in any reference lift preserving coarse products.",
+  "existing_repo_check": "Repaired-palindrome proves a candidate fine-state bound only in globally locally coarse-good V. Sweep interface proves stability of a fixed-sector low quotient but no witness. Prior product-chart stop test controls fine coordinate chart mass, not the probability of this coarse premise under the actual blocked marginal.",
+  "prior_art": [
+    {
+      "url": "https://arxiv.org/pdf/hep-lat/0308033#page=3",
+      "locator": "Kiskis, Narayanan and Neuberger, hep-lat/0308033, page 3, local action and staples",
+      "known": "Wilson one-link action is given by contraction with the staple sum; the SU(2) local Gibbs distribution is elementary.",
+      "delta": "Apply the raw conditional law to a straight coarse perimeter, with arbitrary surrounding raw fields; no effective Wilson action on coarse links is assumed."
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=294",
+      "locator": "Bhattacharjee et al. v7, Theorem 529 and Remark 534(a), and Section XII G",
+      "known": "Off-chart mass on large fine components can approach one, and rarity of coarse defects is a separate barrier.",
+      "delta": "Different event: the actual coarse marginal probability of the all-tails reference-curvature premise of the repaired palindrome. Derive an explicit count lower tail on disjoint coarse perimeter violations and therefore reject global high-probability truncation. No new generic chart mass theorem."
+    }
+  ],
+  "advance": "Quantitatively rule out whole-lattice coarse-good truncation on the relevant large-volume regime; require local defect accounting or genuine rough-sector proof.",
+  "falsification": "Reject if the coarse cap is not implied by the actual canonical reference curvature budget, if the chosen raw link affects another packed event, if any conditional step assumes independence or a coarse Wilson density, or if a probability statement is presented as a spectral bottleneck.",
+  "validation": "13,644 exact odd/odd lifted coarse face checks, 690 disjoint packed perimeters across five even torus widths and six orientations; 54 explicit free-group transported tiling identities including periodic seams; 25 exact conditional Laplace tests on dependent signs, zero-defect bound, explicit Haar-cap constant and beta coefficient arithmetic. These test geometry, support and conditional probability algebra only; analytic probability bound is handwritten.",
+  "limitations": "Actual fresh Wilson law only. Does not bound upper tail of local bad labels, prove a low Rayleigh quotient, refute F, prove a joint split, or establish continuum or Lean formal closure."
+}
