@@ -1,0 +1,33 @@
+{
+  "id": "flux-boundary-repair-obstruction",
+  "status": "review_ready",
+  "kind": "obstruction",
+  "paths": [
+    "research/flux-boundary-repair-obstruction.md",
+    "research/check-flux-boundary-repair.py"
+  ],
+  "artifact_sha256": {
+    "research/flux-boundary-repair-obstruction.md": "421abb204c00369be923e88579735b26155916a1e45ac2ce2495695198862780",
+    "research/check-flux-boundary-repair.py": "f3c949833c1ed0955dd8efa8a8b5f66e0b9a0fe11c96197a125b04ff3559e088"
+  },
+  "target": "Actual raw SU(2) Wilson joint tail-cube conditional law with no fixed coarse field, arbitrary raw exterior. Construct a positive-mass exterior neighborhood pinning moderate coherent 12 curvature at the polylogarithmic repair widths used in the repaired-palindrome candidate. Establish exact conditional minimum and an energy surplus per coarse face whose angle leaves [2 theta,6 theta], theta=beta^(-1/4)/20, under (m+1)^2 theta<=pi/2. Quantify the consequent conditional probability of rough coarse data tending to one. Reject the proposed extension of narrow-cap joint repair to uniform rare broad coarse roughness in such cubes. Also derive a matching-in-purpose, not sharp-in-scale, conditional upper bound for high interior rough-tile density after larger physical joint repairs, using a flat reset and exact boundary area. Identify an explicit polynomial beta width at which the density budget becomes uniformly attainable. Combine density estimate with actual two-sided joint gluing to pay the entire sector of pervasive high density of rough fields in large macro windows, without narrow-cap or central-background hypothesis. Keep arbitrary sparse-island complement open.",
+  "existing_repo_check": "coarse-cap-obstruction gives a tiny uniform lower probability of violation and global cutoff failure; joint-frustrated-sector-charge bounds narrow caps around -I and refutes a broad cap for a single raw edge. The new target would establish that arbitrary exteriors can sustain coherent moderate coarse curvature in the whole actual simultaneous fine/coarse repair cube, without conditioning on V, in the complement of the prior sector. It does not reprise the fixed-V orientation Rayleigh test.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7#page=259",
+      "locator": "Bhattacharjee et al. v7 Proposition 468, Theorem 476, Lemma 479 and Remarks 478/482",
+      "known": "Constant curvature multiplies under blocking, is a critical point, and limits first-order witnesses and chessboard estimates for coarse defects.",
+      "delta": "Reuse the constant-curvature background idea, but ask a different actual conditional Gibbs question: prove a finite raw tail-cube ground-action lower bound under that exterior and a quantitative energy surplus per calm coarse tile even allowing noncommuting interior fields. The cited stationary-field and global normalization obstruction does not itself show all-link heat-bath repair fails with conditional probability tending to one."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2006.16229v5#page=7",
+      "locator": "Chatterjee, A probabilistic mechanism for quark confinement, Definition 2.3 and Theorem 2.4",
+      "known": "The actual all-boundary conditional Wilson law is distinct from averaged and selected-boundary estimates; the stronger uniform decay yields a confinement criterion.",
+      "delta": "No decay or confinement result is reproduced. Test a stronger clean-repair premise on an explicit tail-cube exterior, not a claim about arbitrary-boundary decay at fixed beta."
+    }
+  ],
+  "advance": "Would rule out a concrete proposed H-SPLIT repair mechanism at existing polylog widths, requiring boundary-flux accounting or a genuinely larger joint update rather than treating broad rough labels as conditionally rare. Give a positive replacement for the failed local cleanliness premise: large raw blocks have uniformly small coarse rough density, with explicit tail and an all-L2 local penalty; sparse pinned defects still need relative accounting. The broad high-density conjunction is charged in full physical joint split at the larger widths, with volume-free gluing, not merely a field probability.",
+  "falsification": "Reject if a perimeter uses any updated raw edge, if the nonabelian rectangle word factorization or global angle tangent fails, if a noncommuting field reduces the claimed ground energy, if the entropy bound loses the polylog regime, or if the positive-measure perturbation leaks hidden gauge variables. Include adverse updated-bottom-edge and wrapped-angle controls.",
+  "validation": "Exact free group word checks across 100 mixed rectangle tilings and 6,200 coarse tiles, 463,080 affected faces including 315,456 fully updated and 147,624 mixed, 27,904 fixed perimeter edges, 2,680 seam-crossing coarse tiles, 32,885 rational tile-cost controls; deliberate missing-conjugator, updated interior perimeter and wrapped-angle failures. 80 packed raw repair cubes and 460,800 coarse exterior nonownership rows, verified overlap constants. Local Lean build 23 jobs passed. These validate geometry/constants, not formal proof of Gibbs estimates.",
+  "limitations": "Local conditional rarity obstruction, not integrated H-SPLIT counterexample or physical gap. Positive density control and pervasive dense-sector near-unit split on fresh law only. Sparse/isolated defects, joint charge across arbitrary union, boundary flux exterior response, full complement, recursive laws and terminal BP remain open. Analytic, not kernel formalized."
+}
