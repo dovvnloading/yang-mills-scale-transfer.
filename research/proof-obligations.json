@@ -159,9 +159,10 @@
         "F-SWEEP",
         "F-COARSE"
       ],
-      "statement": "For unrestricted fibre every admissible β,N,m, μ_c-a.e. V, every L² f, Var≤C_F Φ_m with one finite uniform C_F.",
+      "statement": "For unrestricted fibre every admissible β,N,m, μ_c-a.e. V, every L² f, Var≤C_F Φ_m with one finite uniform C_F. Deep actual fibre lower bound now pays within-W,V variance, and controls actual F for bounded discarded-coordinate support and arbitrary coarse dependence; global latent variance remains.",
       "evidence": [
-        "research/sweep-closure-interface.md"
+        "research/sweep-closure-interface.md",
+        "research/deep-latent-split.md"
       ],
       "stop_condition": "No chart/sector or unresolved scale-volume loss."
     },
@@ -190,9 +191,10 @@
         "X",
         "F"
       ],
-      "statement": "Volume-independent joint sum bound on generated discarded responses in same actual law with summable normalized loss.",
+      "statement": "Volume-independent joint sum bound on generated discarded responses in same actual law with summable normalized loss. Deep product-conditioned joint inequality pays within-W,V fluctuations and conditional coarse form with normalized near-unit prefactor; remaining latent defect is ell variance and its averaged W-conditioned coarse energy. Absorption still open.",
       "evidence": [
-        "research/restricted-buffered-collective.md"
+        "research/restricted-buffered-collective.md",
+        "research/deep-latent-split.md"
       ],
       "stop_condition": "Individual TV, incompatible charts and bulk overlap insufficient."
     },

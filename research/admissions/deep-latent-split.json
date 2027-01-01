@@ -1,0 +1,33 @@
+{
+  "id": "deep-latent-split",
+  "status": "review_ready",
+  "kind": "new_estimate",
+  "paths": [
+    "research/deep-latent-split.md",
+    "research/check-deep-latent-split.py"
+  ],
+  "artifact_sha256": {
+    "research/deep-latent-split.md": "1d1698ffd6269db1832b1332feec76d570cc423f8614b39135ffa9dff511d92d",
+    "research/check-deep-latent-split.py": "8fa7ba51aff3ce3aabd29f182136f14f8f284879bad858c487e0f3b4fc759c58"
+  },
+  "target": "For the actual deep straight-path marginal represented as conditionally independent stage links given raw off-interior W, obtain a normalized joint lower bound valid for all L2 f without assuming collective almost orthogonality. Separate the posterior latent defect explicitly and prove an unrestricted actual physical-fibre variance bound for arbitrary coarse dependence with at most s active discarded-coordinate groups, with loss O(s eta^2) rather than ambient volume. This is not a full all-support fibre gap.",
+  "existing_repo_check": "Deep exterior-information establishes X on deep stages and an auxiliary counterexample to smoothing alone. Restricted-buffered-collective supplies D only in calm charts; repaired-palindrome requires globally coarse-good data. No existing repo result gives product-conditioned all-L2 joint estimate with an actual latent-defect split and a volume-free actual local-support fibre estimate.",
+  "prior_art": [
+    {
+      "url": "https://hexagonmath.org/pdf/2610.00341v7",
+      "locator": "v7 Theorem 110, Proposition 109, Lemma 163, Theorem 164, Remark 169",
+      "known": "Haar refinement split, general fibre/coarse energy decomposition and actual conditional product representation of deeply blocked Wilson links; posterior mixed covariances remain open.",
+      "delta": "Do not reprove Haar refinement as research progress. Use the actual W product representation, which is not Haar, and physical cell containment/normalized product projections to extract an all-L2 contribution. Quantify loss of W conditioning for localized discarded support with arbitrary coarse tests."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1508.06025",
+      "locator": "Polyanskiy–Wu Theorem 1 and Eq. (9)",
+      "known": "Chi-square contraction as a conditional expectation operator bound.",
+      "delta": "Use the actual product fibre conditional densities and localized discarded group count to bound the latent posterior projection; no generic channel theorem claimed as new."
+    }
+  ],
+  "advance": "Pay the within-product discarded energy and coarse contribution jointly, without D or fixed-V global calmness, and control the true fibre variance for arbitrary functions of V plus a bounded number of discarded groups. Name the remaining global latent posterior energy defect precisely rather than assume it small.",
+  "falsification": "Reject treating W as observable, equating augmented/fine conditional energies, using global Haar density perturbation, dropping partial-cell normalization, or claiming support-local estimate for arbitrary extensive f. Test conditional dependence and non-Haar product group projection, rectangle overlap across periodic seams, and latent mixture adverse.",
+  "validation": "659488 exact complete-cell tails plus partial-cell negative and phase normalization; 3840 exact rectangle ANOVA coefficients; 128 non-Haar product conditional fixtures checking commuting projections and joint identity; 96 exact conditional fibre/posterior density comparisons. Local Lean build 23 jobs passed. Analytic statements not Lean formalized.",
+  "limitations": "Analytic deep-stage result, localized discarded support not all functions. Global latent posterior variance/energy control remains open, plus shallow and terminal inputs. Not an integrated H-SPLIT or formal mass gap proof."
+}
