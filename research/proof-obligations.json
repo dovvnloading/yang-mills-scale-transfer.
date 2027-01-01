@@ -136,7 +136,7 @@
       "depends_on": [
         "F-SWEEP"
       ],
-      "statement": "Remove explicit globally local reference-curvature premise of repaired-palindrome F_good and cover intended remaining widths, or find actual essential-uniform sector obstruction and derive valid alternative blocking/split. Explicit central coarse flux forces positive-density fine noncentrality; next compare actual normalized cube Rayleigh tests or control those rough conditional sectors directly. Exact handwritten ground-action minimum and uniform scalar staggered stop bound exclude beta-independent normalized scalar order at weak coupling. Handwritten transported orientation rigidity and invariant positive-mass physical exterior predictor give normalized Rayleigh O((m+1)^2(1+log β)/β); unrestricted all-width extension obstructed for m=o(sqrt(β/(1+log β))). Exponential tuned widths or a joint coarse/fine split remain open.",
+      "statement": "Remove explicit globally local reference-curvature premise of repaired-palindrome F_good and cover intended remaining widths, or find actual essential-uniform sector obstruction and derive valid alternative blocking/split. Explicit central coarse flux forces positive-density fine noncentrality; next compare actual normalized cube Rayleigh tests or control those rough conditional sectors directly. Exact handwritten ground-action minimum and uniform scalar staggered stop bound exclude beta-independent normalized scalar order at weak coupling. Handwritten transported orientation rigidity and invariant positive-mass physical exterior predictor give normalized Rayleigh O((m+1)^2(1+log β)/β); unrestricted all-width extension obstructed for m=o(sqrt(β/(1+log β))). Exponential tuned widths or a joint coarse/fine split remain open. Alternative joint sector charge gives near-unit split on explicit narrow central-cap conjunction E and volume-free two-sided gluing; complement actual split and coarse BP remain open, no uniform F claimed.",
       "evidence": [
         "research/PROOF_PROGRAM.md",
         "research/repaired-palindrome.md",
@@ -144,7 +144,8 @@
         "research/frustrated-center-sector.md",
         "research/spectral-certificate-interface.md",
         "research/frustrated-equilibrium-probe.md",
-        "research/frustrated-orientation-obstruction.md"
+        "research/frustrated-orientation-obstruction.md",
+        "research/joint-frustrated-sector-charge.md"
       ],
       "stop_condition": "Coarse-measurable defect cannot be erased with fixed-V fine heat bath. Actual fresh Wilson global coarse-good event vanishes as log N/√β→∞; reject global cutoff or gauge-only elimination of true coarse curvature."
     },

@@ -19,4 +19,5 @@ python3 research/check-frustrated-center-sector.py
 python3 research/check-spectral-certificate-interface.py
 python3 research/check-frustrated-ground-state.py
 python3 research/check-frustrated-orientation.py
+python3 research/check-joint-frustrated-sector-charge.py
 lake check --paranoid
