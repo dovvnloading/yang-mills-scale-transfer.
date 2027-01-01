@@ -13,4 +13,5 @@ python3 research/check-adaptive-defect.py
 python3 research/check-restricted-buffered-score.py
 python3 research/check-clean-collar-block-coupling.py
 python3 research/check-sweep-closure-interface.py
+python3 research/check-repaired-palindrome.py
 lake check --paranoid

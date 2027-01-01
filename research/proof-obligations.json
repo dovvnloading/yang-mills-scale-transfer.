@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": "F-LAYOUT",
+  "active": "F-COARSE",
   "root": "PHYSICAL",
   "states": [
     "open",
@@ -97,7 +97,7 @@
     {
       "id": "F-LAYOUT",
       "title": "Deterministic repair/update layout",
-      "state": "open",
+      "state": "analytic_candidate",
       "kind": "proof",
       "depends_on": [
         "F-ANNULI",
@@ -105,24 +105,26 @@
         "F-COMPARE",
         "F-COVER"
       ],
-      "statement": "Use the balanced 16-offset cover and specify temporal refresh order, conditional sigma fields and repair overlap; prove collar accounting survives intervening updates.",
+      "statement": "Candidate finite shifted repair schedule maintains a shrinking local protected ball at increasing small-field thresholds under explicit globally local coarse curvature bounds; exact real color heat baths, arbitrary initial fine state, no whole-lattice union.",
       "evidence": [
         "research/sweep-closure-interface.md",
-        "research/PROOF_PROGRAM.md"
+        "research/PROOF_PROGRAM.md",
+        "research/repaired-palindrome.md"
       ],
       "stop_condition": "If repaired collar can be overwritten without control or overlap grows, change schedule."
     },
     {
       "id": "F-SWEEP",
       "title": "All-L² dissipative comparison",
-      "state": "open",
+      "state": "analytic_candidate",
       "kind": "proof",
       "depends_on": [
         "F-LAYOUT"
       ],
-      "statement": "Derive the actual LOCAL-ERROR operator estimate (or rigorous alternative) paying exceptional events from orthogonal conditional cell increments of intermediate functions, then E||S f||²≤(1−γ+θ)||f||²+A D(f) with uniform γ>θ and bounded A,t.",
+      "statement": "Candidate reversible worst-case Hamming contraction of repaired palindromic small/medium heat baths and normalized target-width conditional product grouping imply all-L² F_good on explicitly coarse-good V for stated widths. Review all local analytic inputs. Alternative LOCAL-ERROR remains unproved.",
       "evidence": [
-        "research/sweep-closure-interface.md"
+        "research/sweep-closure-interface.md",
+        "research/repaired-palindrome.md"
       ],
       "stop_condition": "Average or warm-start contraction and rare-sector omission insufficient."
     },
@@ -134,9 +136,10 @@
       "depends_on": [
         "F-SWEEP"
       ],
-      "statement": "Uniform essential bound over coarse V in intended regime, or positive-mass sector obstruction and valid alternative blocking/split.",
+      "statement": "Remove explicit globally local reference-curvature premise of repaired-palindrome F_good and cover intended remaining widths, or find actual essential-uniform sector obstruction and derive valid alternative blocking/split.",
       "evidence": [
-        "research/PROOF_PROGRAM.md"
+        "research/PROOF_PROGRAM.md",
+        "research/repaired-palindrome.md"
       ],
       "stop_condition": "Coarse-measurable defect cannot be erased with fixed-V fine heat bath."
     },
